@@ -1,0 +1,8 @@
+
+.vscode
+
+*.o
+
+coding-style-reports.log
+
+wolf3d
