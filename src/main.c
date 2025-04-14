@@ -26,7 +26,7 @@ sfRenderWindow *init_window(unsigned int width,
     unsigned int height, const char *title)
 {
     sfRenderWindow *window;
-    sfVideoMode video_mode = (sfVideoMode){width, height, 32};
+    sfVideoMode video_mode = (sfVideoMode) {width, height, 32};
 
     window = sfRenderWindow_create(video_mode, title, sfDefaultStyle, NULL);
     sfRenderWindow_setFramerateLimit(window, 60);
@@ -40,12 +40,13 @@ void cleanup(sfRenderWindow *window)
 
 void render(sfRenderWindow *window)
 {
+    draw_floor_and_ceiling(window);
     sfRenderWindow_display(window);
 }
 
 int main(int ac, char **av)
 {
-    sfRenderWindow *window = init_window(800, 600, "wolf3d");
+    sfRenderWindow *window = init_window(WINDOW_X, WINDOW_Y, "wolf3d");
     sfEvent event;
 
     while (sfRenderWindow_isOpen(window)) {

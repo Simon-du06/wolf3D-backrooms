@@ -7,7 +7,7 @@
 
 #include "game.h"
 
-void init_player(player_t *player)                  // Initializes the player 's position and angle
+void init_player(player_t *player)
 {
     player->x = 1.5 * TILE_SIZE;
     player->y = 1.5 * TILE_SIZE;
@@ -31,8 +31,14 @@ void draw_floor_and_ceiling(sfRenderWindow *window)
 {
     sfRectangleShape *ceiling = sfRectangleShape_create();
     sfRectangleShape *floor = sfRectangleShape_create();
-    sfVector2f size = {WINDOW_Y, WINDOW_X};
+    sfVector2f size = {WINDOW_X, WINDOW_Y / 2};
 
     sfRectangleShape_setFillColor(ceiling, sfBlue);
     sfRectangleShape_setSize(ceiling, size);
+    sfRectangleShape_setPosition(ceiling, (sfVector2f) {0, 0});
+    sfRectangleShape_setFillColor(floor, sfGreen);
+    sfRectangleShape_setSize(floor, size);
+    sfRectangleShape_setPosition(floor, (sfVector2f) {0, size.y});
+    sfRenderWindow_drawRectangleShape(window, ceiling, NULL);
+    sfRenderWindow_drawRectangleShape(window, floor, NULL);
 }
