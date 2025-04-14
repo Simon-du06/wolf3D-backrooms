@@ -50,9 +50,10 @@ void render_wall_column(sfRenderWindow *window, int column, float wall_height,
 {
     float start_y = (WINDOW_Y - wall_height) / 2;
     sfRectangleShape *line = sfRectangleShape_create();
+    float column_width = WINDOW_X / NUM_RAYS;
 
     sfRectangleShape_setPosition(line, (sfVector2f) {column, start_y});
-    sfRectangleShape_setSize(line, (sfVector2f){1, wall_height});
+    sfRectangleShape_setSize(line, (sfVector2f){column_width, wall_height});
     sfRectangleShape_setFillColor(line, color);
     sfRenderWindow_drawRectangleShape(window, line, NULL);
     sfRectangleShape_destroy(line);

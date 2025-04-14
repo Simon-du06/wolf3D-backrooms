@@ -29,7 +29,7 @@
 
 #define FOV (M_PI / 3)
 #define NUM_RAYS 800
-#define MAX_RAY_DISTANCE 20
+#define MAX_RAY_DISTANCE 1280
 
 typedef struct
 {
