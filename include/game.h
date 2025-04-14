@@ -22,4 +22,20 @@
     #include <stdbool.h>
     #include <stdlib.h>
 
+typedef struct {
+    float x;
+    float y;
+    float angle;
+} player_t;
+
+#define TILE_SIZE 64
+#define MAP_WIDTH 8
+#define MAP_HEIGHT 8
+
+extern int map[MAP_HEIGHT][MAP_WIDTH];
+
+void init_player(player_t *player);                  // Initializes the player 's position and angle
+int is_wall(int x, int y);                           // Returns 1 if the position corresponds to a wall
+void draw_floor_and_ceiling(sfRenderWindow *window); // Draws the floor and ceiling of the screen
+
 #endif /* _WOLF_ */
