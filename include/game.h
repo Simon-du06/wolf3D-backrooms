@@ -21,14 +21,14 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
-#define WINDOW_Y 600
 #define WINDOW_X 800
+#define WINDOW_Y 600
 #define TILE_SIZE 64
 #define MAP_WIDTH 20
 #define MAP_HEIGHT 15
 
 #define FOV (M_PI / 3)
-#define NUM_RAYS 400
+#define NUM_RAYS 800
 #define MAX_RAY_DISTANCE 20
 
 typedef struct

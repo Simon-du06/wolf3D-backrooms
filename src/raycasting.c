@@ -36,7 +36,7 @@ void cast_all_rays(sfRenderWindow *window, player_t *player)
     for (int i = 0; i < NUM_RAYS; i++) {
         ray_angle = fmod(angle + (i * increment_angle), 2 * M_PI);
         distance = cast_single_ray(player, ray_angle, window);
-        wall_height = (TILE_SIZE / distance) * (WINDOW_X / 2);
-        render_wall_column(window, i, wall_height, sfRed);
+        wall_height =  (1 / distance) * (WINDOW_Y);
+        render_wall_column(window, i * (WINDOW_X / NUM_RAYS), wall_height, sfRed);
     }
 }
