@@ -19,7 +19,7 @@ int is_wall(int x, int y)
     int map_x = x / TILE_SIZE;
     int map_y = y / TILE_SIZE;
 
-    if (map_x > MAP_WIDTH || map_x < 0 || map_y < 0 || map_y > MAP_HEIGHT)
+    if (map_x >= MAP_WIDTH || map_x < 0 || map_y < 0 || map_y >= MAP_HEIGHT)
         return -1;
     if (map[map_y][map_x] == 1)
         return 1;
@@ -41,4 +41,17 @@ void draw_floor_and_ceiling(sfRenderWindow *window)
     sfRectangleShape_setPosition(floor, (sfVector2f) {0, size.y});
     sfRenderWindow_drawRectangleShape(window, ceiling, NULL);
     sfRenderWindow_drawRectangleShape(window, floor, NULL);
+}
+
+void render_wall_column(sfRenderWindow *window, int column, float wall_height,
+    sfColor color)
+{
+    float start_y = (WINDOW_Y - wall_height) / 2;
+    sfRectangleShape *line = sfRectangleShape_create();
+
+    sfRectangleShape_setPosition(line, (sfVector2f) {column, start_y});
+    sfRectangleShape_setSize(line, (sfVector2f){1, wall_height});
+    sfRectangleShape_setFillColor(line, color);
+    sfRenderWindow_drawRectangleShape(window, line, NULL);
+    sfRectangleShape_destroy(line);
 }

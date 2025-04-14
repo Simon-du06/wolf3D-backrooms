@@ -38,10 +38,11 @@ void cleanup(sfRenderWindow *window)
     sfRenderWindow_destroy(window);
 }
 
-void render(sfRenderWindow *window)
+void render(sfRenderWindow *window, player_t *player)
 {
     sfRenderWindow_clear(window, sfBlack);
     draw_floor_and_ceiling(window);
+    cast_all_rays(window, player);
     sfRenderWindow_display(window);
 }
 
@@ -56,8 +57,7 @@ int main(int ac, char **av)
     init_player(player);
     while (sfRenderWindow_isOpen(window)) {
         analyse_events(window, &event);
-        cast_all_rays(window, player);
-        render(window);
+        render(window, player);
     }
     cleanup(window);
     return 0;

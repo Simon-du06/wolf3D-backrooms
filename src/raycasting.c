@@ -16,11 +16,11 @@ float cast_single_ray(player_t *player, float ray_angle,
     float step = 0.1;
 
     while (distance < MAX_RAY_DISTANCE) {
-        if (is_wall(current_x, current_y))
-            break;
         current_x += step * cos(ray_angle);
         current_y += step * sin(ray_angle);
         distance += step;
+        if (is_wall(current_x, current_y))
+            break;
     }
     return distance * cos(player->angle - ray_angle);
 }
@@ -30,10 +30,13 @@ void cast_all_rays(sfRenderWindow *window, player_t *player)
     float increment_angle = (FOV / NUM_RAYS);
     float angle = player->angle - (FOV / 2);
     float ray_angle;
+    float wall_height;
     float distance;
 
     for (int i = 0; i < NUM_RAYS; i++) {
         ray_angle = fmod(angle + (i * increment_angle), 2 * M_PI);
         distance = cast_single_ray(player, ray_angle, window);
+        wall_height = (TILE_SIZE / distance) * (WINDOW_X / 2);
+        render_wall_column(window, i, wall_height, sfRed);
     }
 }
