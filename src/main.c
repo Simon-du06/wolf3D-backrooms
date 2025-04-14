@@ -45,7 +45,7 @@ void render(sfRenderWindow *window)
 
 int main(int ac, char **av)
 {
-    sfRenderWindow *window = init_window(1920, 1080, "wolf3d");
+    sfRenderWindow *window = init_window(800, 600, "wolf3d");
     sfEvent event;
 
     while (sfRenderWindow_isOpen(window)) {

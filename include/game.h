@@ -28,9 +28,11 @@ typedef struct {
     float angle;
 } player_t;
 
+#define WINDOW_Y = 800
+#define WINDOW_X = 600
 #define TILE_SIZE 64
-#define MAP_WIDTH 8
-#define MAP_HEIGHT 8
+#define MAP_WIDTH 20
+#define MAP_HEIGHT 15
 
 extern int map[MAP_HEIGHT][MAP_WIDTH];
 
