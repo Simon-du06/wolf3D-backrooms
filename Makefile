@@ -11,7 +11,7 @@ SRCS	=	$(wildcard ./src/*.c)
 
 OBJS	=	$(SRCS:.c=.o)
 
-CFLAGS  =	-Wall -Wextra -lcsfml-graphics -lcsfml-window -lcsfml-system \
+CFLAGS  =	-Wall -Wextra -Wno-unused -lcsfml-graphics -lcsfml-window -lcsfml-system \
 		 -lcsfml-audio -lm -I ./include
 
 $(NAME)	:	$(OBJS)

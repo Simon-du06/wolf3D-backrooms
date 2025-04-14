@@ -33,8 +33,9 @@ sfRenderWindow *init_window(unsigned int width,
     return window;
 }
 
-void cleanup(sfRenderWindow *window)
+void cleanup(sfRenderWindow *window, player_t *player)
 {
+    free(player);
     sfRenderWindow_destroy(window);
 }
 
@@ -59,6 +60,6 @@ int main(int ac, char **av)
         analyse_events(window, &event);
         render(window, player);
     }
-    cleanup(window);
+    cleanup(window, player);
     return 0;
 }

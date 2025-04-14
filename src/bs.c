@@ -41,6 +41,8 @@ void draw_floor_and_ceiling(sfRenderWindow *window)
     sfRectangleShape_setPosition(floor, (sfVector2f) {0, size.y});
     sfRenderWindow_drawRectangleShape(window, ceiling, NULL);
     sfRenderWindow_drawRectangleShape(window, floor, NULL);
+    sfRectangleShape_destroy(ceiling);
+    sfRectangleShape_destroy(floor);
 }
 
 void render_wall_column(sfRenderWindow *window, int column, float wall_height,
