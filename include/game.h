@@ -52,6 +52,9 @@ float cast_single_ray(player_t *player, float ray_angle,
 
 // Step 03
 void render_wall_column(sfRenderWindow *window, int column, float wall_height,
-    sfColor color);
+                        sfColor color);
+
+// Step 04
+void update_player(player_t *player);
 
 #endif /* _WOLF_ */

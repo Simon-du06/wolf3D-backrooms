@@ -58,6 +58,7 @@ int main(int ac, char **av)
     init_player(player);
     while (sfRenderWindow_isOpen(window)) {
         analyse_events(window, &event);
+        update_player(player);
         render(window, player);
     }
     cleanup(window, player);
