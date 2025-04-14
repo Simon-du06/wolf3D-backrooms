@@ -56,6 +56,7 @@ int main(int ac, char **av)
     init_player(player);
     while (sfRenderWindow_isOpen(window)) {
         analyse_events(window, &event);
+        cast_all_rays(window, player);
         render(window);
     }
     cleanup(window);
