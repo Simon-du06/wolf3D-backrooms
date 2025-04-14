@@ -28,6 +28,10 @@
     #define MAP_WIDTH 20
     #define MAP_HEIGHT 15
 
+    #define FOV (M_PI / 3)
+    #define NUM_RAYS 800
+    #define MAX_RAY_DISTANCE 20
+
 typedef struct {
     float x;
     float y;
@@ -36,8 +40,13 @@ typedef struct {
 
 extern int map[MAP_HEIGHT][MAP_WIDTH];
 
+//Step 01
 void init_player(player_t *player);
 int is_wall(int x, int y);
 void draw_floor_and_ceiling(sfRenderWindow *window);
+
+//Step 02
+void cast_all_rays(sfRenderWindow *window, player_t player);
+float cast_single_ray(player_t player, float ray_angle, sfRenderWindow *window);
 
 #endif /* _WOLF_ */

@@ -40,6 +40,7 @@ void cleanup(sfRenderWindow *window)
 
 void render(sfRenderWindow *window)
 {
+    sfRenderWindow_clear(window, sfBlack);
     draw_floor_and_ceiling(window);
     sfRenderWindow_display(window);
 }
@@ -48,10 +49,13 @@ int main(int ac, char **av)
 {
     sfRenderWindow *window = init_window(WINDOW_X, WINDOW_Y, "wolf3d");
     sfEvent event;
+    player_t *player = malloc(sizeof(player_t));
 
+    if (!player)
+        return 84;
+    init_player(player);
     while (sfRenderWindow_isOpen(window)) {
         analyse_events(window, &event);
-        sfRenderWindow_clear(window, sfBlack);
         render(window);
     }
     cleanup(window);
