@@ -59,9 +59,9 @@ void render_wall_column(sfRenderWindow *window, int column, float wall_height,
     sfRectangleShape_destroy(line);
 }
 
-update_player(player_t *player)
+void update_player(player_t *player)
 {
-    int move_speed = 10;
+    int move_speed = 7;
     float rotation_speed = 0.1;
 
     if (sfKeyboard_isKeyPressed(sfKeyZ)) {
