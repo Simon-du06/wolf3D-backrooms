@@ -26,33 +26,41 @@ sfRenderWindow *init_window(unsigned int width,
     unsigned int height, const char *title)
 {
     sfRenderWindow *window;
-    sfVideoMode video_mode = (sfVideoMode){width, height, 32};
+    sfVideoMode video_mode = (sfVideoMode) {width, height, 32};
 
     window = sfRenderWindow_create(video_mode, title, sfDefaultStyle, NULL);
     sfRenderWindow_setFramerateLimit(window, 60);
     return window;
 }
 
-void cleanup(sfRenderWindow *window)
+void cleanup(sfRenderWindow *window, player_t *player)
 {
+    free(player);
     sfRenderWindow_destroy(window);
 }
 
-void render(sfRenderWindow *window)
+void render(sfRenderWindow *window, player_t *player)
 {
+    sfRenderWindow_clear(window, sfBlack);
+    draw_floor_and_ceiling(window);
+    cast_all_rays(window, player);
     sfRenderWindow_display(window);
 }
 
 int main(int ac, char **av)
 {
-    sfRenderWindow *window = init_window(1920, 1080, "wolf3d");
+    sfRenderWindow *window = init_window(WINDOW_X, WINDOW_Y, "wolf3d");
     sfEvent event;
+    player_t *player = malloc(sizeof(player_t));
 
+    if (!player)
+        return 84;
+    init_player(player);
     while (sfRenderWindow_isOpen(window)) {
         analyse_events(window, &event);
-        sfRenderWindow_clear(window, sfBlack);
-        render(window);
+        update_player(player);
+        render(window, player);
     }
-    cleanup(window);
+    cleanup(window, player);
     return 0;
 }

@@ -1,0 +1,78 @@
+/*
+** EPITECH PROJECT, 2025
+** bootstrap
+** File description:
+** contain all function requested in bootstrap, we'll split it later
+*/
+
+#include "game.h"
+
+void init_player(player_t *player)
+{
+    player->x = 1.5 * TILE_SIZE;
+    player->y = 1.5 * TILE_SIZE;
+    player->angle = 0;
+}
+
+int is_wall(int x, int y)
+{
+    int map_x = x / TILE_SIZE;
+    int map_y = y / TILE_SIZE;
+
+    if (map_x >= MAP_WIDTH || map_x < 0 || map_y < 0 || map_y >= MAP_HEIGHT)
+        return -1;
+    if (map[map_y][map_x] == 1)
+        return 1;
+    else
+        return 0;
+}
+
+void draw_floor_and_ceiling(sfRenderWindow *window)
+{
+    sfRectangleShape *ceiling = sfRectangleShape_create();
+    sfRectangleShape *floor = sfRectangleShape_create();
+    sfVector2f size = {WINDOW_X, WINDOW_Y / 2};
+
+    sfRectangleShape_setFillColor(ceiling, sfBlue);
+    sfRectangleShape_setSize(ceiling, size);
+    sfRectangleShape_setPosition(ceiling, (sfVector2f) {0, 0});
+    sfRectangleShape_setFillColor(floor, sfGreen);
+    sfRectangleShape_setSize(floor, size);
+    sfRectangleShape_setPosition(floor, (sfVector2f) {0, size.y});
+    sfRenderWindow_drawRectangleShape(window, ceiling, NULL);
+    sfRenderWindow_drawRectangleShape(window, floor, NULL);
+    sfRectangleShape_destroy(ceiling);
+    sfRectangleShape_destroy(floor);
+}
+
+void render_wall_column(sfRenderWindow *window, int column, float wall_height,
+    sfColor color)
+{
+    float start_y = (WINDOW_Y - wall_height) / 2;
+    sfRectangleShape *line = sfRectangleShape_create();
+    float column_width = WINDOW_X / NUM_RAYS;
+
+    sfRectangleShape_setPosition(line, (sfVector2f) {column, start_y});
+    sfRectangleShape_setSize(line, (sfVector2f){column_width, wall_height});
+    sfRectangleShape_setFillColor(line, color);
+    sfRenderWindow_drawRectangleShape(window, line, NULL);
+    sfRectangleShape_destroy(line);
+}
+
+void update_player(player_t *player)
+{
+    int move_speed = 7;
+    float rotation_speed = 0.1;
+
+    if (sfKeyboard_isKeyPressed(sfKeyZ)) {
+        player->x += move_speed * cos(player->angle);
+        player->y += move_speed * sin(player->angle);
+    } else if (sfKeyboard_isKeyPressed(sfKeyS)) {
+        player->x -= move_speed * cos(player->angle);
+        player->y -= move_speed * sin(player->angle);
+    }
+    if (sfKeyboard_isKeyPressed(sfKeyQ))
+        player->angle -= rotation_speed;
+    else if (sfKeyboard_isKeyPressed(sfKeyD))
+        player->angle += rotation_speed;
+}
