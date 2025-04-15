@@ -61,18 +61,32 @@ void render_wall_column(sfRenderWindow *window, int column, float wall_height,
 
 void update_player(player_t *player)
 {
-    int move_speed = 7;
-    float rotation_speed = 0.1;
+    int move_speed = 2;
+    float rotation_speed = 0.03;
+    float tmp_x;
+    float tmp_y;
 
-    if (sfKeyboard_isKeyPressed(sfKeyZ)) {
-        player->x += move_speed * cos(player->angle);
-        player->y += move_speed * sin(player->angle);
-    } else if (sfKeyboard_isKeyPressed(sfKeyS)) {
-        player->x -= move_speed * cos(player->angle);
-        player->y -= move_speed * sin(player->angle);
+    if (sfKeyboard_isKeyPressed(sfKeyZ) || 
+    sfKeyboard_isKeyPressed(sfKeyUp)) {
+        tmp_x = player->x + move_speed * cos(player->angle);
+        tmp_y = player->y + move_speed * sin(player->angle);
+        if (!is_wall(tmp_x, tmp_y)) {
+            player->x = tmp_x;
+            player->y = tmp_y;
+        }
+    } else if (sfKeyboard_isKeyPressed(sfKeyS) ||
+    sfKeyboard_isKeyPressed(sfKeyDown)) {
+        tmp_x = player->x - move_speed * cos(player->angle);
+        tmp_y = player->y - move_speed * sin(player->angle);
+        if (!is_wall(tmp_x, tmp_y)) {
+            player->x = tmp_x;
+            player->y = tmp_y;
+        }
     }
-    if (sfKeyboard_isKeyPressed(sfKeyQ))
+    if (sfKeyboard_isKeyPressed(sfKeyQ) ||
+    sfKeyboard_isKeyPressed(sfKeyLeft))
         player->angle -= rotation_speed;
-    else if (sfKeyboard_isKeyPressed(sfKeyD))
+    else if (sfKeyboard_isKeyPressed(sfKeyD) || 
+    sfKeyboard_isKeyPressed(sfKeyRight))
         player->angle += rotation_speed;
 }
