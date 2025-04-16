@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** bootstrap
 ** File description:
-** contain all function requested in bootstrap, we'll split it later
+** contain all function requested in bootstrap we'll split it later
 */
 
 #include "game.h"
