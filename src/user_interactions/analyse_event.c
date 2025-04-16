@@ -9,7 +9,7 @@
 
 void check_click(game_t *game, sfEvent *event)
 {
-    if (click_on_button(game, event))
+    if (click_on_button(game))
         return;
 }
 
@@ -22,28 +22,7 @@ void analyse_events(sfRenderWindow *window, sfEvent *event, game_t *game)
     if (sfKeyboard_isKeyPressed(sfKeyEscape))
         sfRenderWindow_close(window);
     if (sfMouse_isButtonPressed(sfMouseLeft) &&
-        is_clock_good(&game->game_variable.click_clock, 0.1)) {
+        is_clock_good(&game->game_variable.click_clock, 0.2)) {
         check_click(game, event);
     }
 }
-
-// void are_buttons_value_pressed(game_info_t *game, sfVector2i *new)
-// {
-//     button_t *buttons[] = {&game->ui.minus_power, &game->ui.minus_range,
-//     &game->ui.plus_power, &game->ui.plus_range, NULL};
-//     void (*ptr[])(game_info_t *) = {minus_power, minus_range, add_power,
-//         add_range};
-//     sfFloatRect button;
-
-//     for (int i = 0; buttons[i]; i++) {
-//         button = sfRectangleShape_getGlobalBounds(buttons[i]->rect);
-//         if (sfFloatRect_contains(&button, new->x, new->y)) {
-//             buttons[i]->color = PRESSED_C;
-//             sfRectangleShape_setFillColor(buttons[i]->rect, buttons[i]->color);
-//             (*ptr[i])(game);
-//             sfMusic_play(game->ui.sound_effct);
-//             reset_button_color(buttons, i);
-//             update_button_values(game);
-//         }
-//     }
-// }

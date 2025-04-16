@@ -23,9 +23,6 @@ void render_main_menu(game_t *game)
     sfRenderWindow *window = game->game_variable.window;
     main_menu_t *menu = &game->ui.main_menu;
 
-    if (menu->background_t && menu->background_s) {
-        sfRenderWindow_drawSprite(window, menu->background_s, NULL);
-    }
     if (menu->title)
         sfRenderWindow_drawText(window, menu->title, NULL);
 
@@ -40,12 +37,50 @@ void render_main_menu(game_t *game)
     sfRenderWindow_drawText(window, menu->quit.text, NULL);
 }
 
+void render_settings_menu(game_t *game)
+{
+    sfRenderWindow *window = game->game_variable.window;
+    settings_ui_t *set_ui = &game->ui.settings_ui;
+
+    // Affiche le panel de fond
+    if (set_ui->panel)
+        sfRenderWindow_drawRectangleShape(window, set_ui->panel, NULL);
+
+    // Affiche le titre
+    if (set_ui->title)
+        sfRenderWindow_drawText(window, set_ui->title, NULL);
+
+    // Affiche les boutons
+    sfRenderWindow_drawRectangleShape(window, set_ui->volume.rect, NULL);
+    sfRenderWindow_drawText(window, set_ui->volume.text, NULL);
+
+    sfRenderWindow_drawRectangleShape(window, set_ui->sensitivity.rect, NULL);
+    sfRenderWindow_drawText(window, set_ui->sensitivity.text, NULL);
+
+    sfRenderWindow_drawRectangleShape(window, set_ui->fullscreen.rect, NULL);
+    sfRenderWindow_drawText(window, set_ui->fullscreen.text, NULL);
+
+    sfRenderWindow_drawRectangleShape(window, set_ui->back.rect, NULL);
+    sfRenderWindow_drawText(window, set_ui->back.text, NULL);
+}
+
+void wich_main_menu(game_t *game)
+{
+    sfRenderWindow_drawSprite(game->game_variable.window,
+        game->ui.main_menu.background_s, NULL);
+    if (game->ui.main_menu.selected_option == MAIN_OPTIONS)
+        render_main_menu(game);
+    if (game->ui.main_menu.selected_option == MAIN_OPTION_SETTINGS) {
+        render_settings_menu(game);
+    }
+}
+
 void wich_render(game_t *game)
 {
     if (game->level > 0) {
         render_level(game);
     } else {
-        render_main_menu(game);
+        wich_main_menu(game);
     }
 }
 

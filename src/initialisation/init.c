@@ -21,6 +21,7 @@ sfRenderWindow *init_window(unsigned int width,
 void init_ui(game_t *game)
 {
     game->ui = (ui_manager_t){0};
+    game->ui.font = sfFont_createFromFile("./assets/font/backroom_font.ttf");
     init_main_menu(game);
     init_inventory_menu(game);
     init_pause_menu(game);

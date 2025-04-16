@@ -23,8 +23,8 @@
 // ─────────────────────────────────────────────────────
 
     #define MAX_QUESTS 6
-    #define WINDOW_X 800
-    #define WINDOW_Y 600
+    #define WINDOW_X 1920
+    #define WINDOW_Y 1080
     #define TILE_SIZE 16
     #define MAP_WIDTH 256
     #define MAP_HEIGHT 256
@@ -84,8 +84,7 @@ typedef enum {
     EVENT_CHANGE_LEVEL,
     EVENT_ENEMY_TRIGGER,
     EVENT_CHANGE_STATE,
-    EVENT_ADD_OBJECTIVE,
-    EVENT_QUIT_GAME,
+    EVENT_ADD_OBJECTIVE
 } event_type_t;
 
 typedef enum {
@@ -96,9 +95,8 @@ typedef enum {
 } pause_menu_option_t;
 
 typedef enum {
-    MAIN_OPTION_PLAY,
-    MAIN_OPTION_SETTINGS,
-    MAIN_OPTION_QUIT,
+    MAIN_OPTIONS,
+    MAIN_OPTION_SETTINGS
 } main_menu_option_t;
 
 typedef enum {
@@ -421,6 +419,6 @@ int is_event_5_is_finished(void *game);
 int is_event_6_is_finished(void *game);
 
 // Step 06 - User interaction
-int click_on_button(game_t *game, sfEvent *event);
+int click_on_button(game_t *game);
 
 #endif /* _WOLF_ */

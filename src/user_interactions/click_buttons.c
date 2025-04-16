@@ -20,8 +20,7 @@ static void start_game(game_t *game)
 
 static void open_settings(game_t *game)
 {
-    // game->ui.settings_ui.is_visible = true;
-    // game->level = SETTINGS_MENU;
+    game->ui.main_menu.selected_option = MAIN_OPTION_SETTINGS;
 }
 
 static void quit_game(game_t *game)
@@ -29,7 +28,12 @@ static void quit_game(game_t *game)
     sfRenderWindow_close(game->game_variable.window);
 }
 
-int click_on_button(game_t *game, sfEvent *event)
+static void back_to_main_menu(game_t *game)
+{
+    game->ui.main_menu.selected_option = MAIN_OPTIONS;
+}
+
+int main_menu_button(game_t *game)
 {
     sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(game->game_variable.window);
     button_t *buttons[] = {&game->ui.main_menu.play, &game->ui.main_menu.settings,
@@ -42,6 +46,39 @@ int click_on_button(game_t *game, sfEvent *event)
         if (sfFloatRect_contains(&button_bounds, mouse_pos.x, mouse_pos.y)) {
             sfMusic_play(game->sound_effects.click);
             ptr[i](game);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+static int click_on_button_settings(game_t *game)
+{
+    sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(game->game_variable.window);
+    button_t *buttons[] = {&game->ui.settings_ui.volume, &game->ui.settings_ui.sensitivity,
+        &game->ui.settings_ui.fullscreen, &game->ui.settings_ui.back, NULL};
+    void (*ptr[])(game_t *) = {back_to_main_menu, back_to_main_menu, back_to_main_menu, back_to_main_menu};
+
+    for (int i = 0; buttons[i]; i++) {
+        sfFloatRect button_bounds = sfRectangleShape_getGlobalBounds(buttons[i]->rect);
+        if (sfFloatRect_contains(&button_bounds, mouse_pos.x, mouse_pos.y)) {
+            sfMusic_play(game->sound_effects.click);
+            ptr[i](game);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+int click_on_button(game_t *game)
+{
+    if (game->level == MAIN_MENU) {
+        if (game->ui.main_menu.selected_option == MAIN_OPTIONS
+            && main_menu_button(game)) {
+            return 1;
+        }
+        if (game->ui.main_menu.selected_option == MAIN_OPTION_SETTINGS
+            && click_on_button_settings(game)) {
             return 1;
         }
     }
