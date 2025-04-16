@@ -349,6 +349,6 @@ void update_player(player_t *player);
 int get_map_coo(int map_y, int map_x);
 
 // From minimap.c
-void display_minimap(sfRenderWindow *window, int x, int y);
+void display_minimap(sfRenderWindow *window, player_t *player);
 
 #endif /* _WOLF_ */
