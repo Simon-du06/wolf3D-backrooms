@@ -1,0 +1,59 @@
+/*
+** EPITECH PROJECT, 2025
+** init
+** File description:
+** structures and prototypes for Wolf3D (Backrooms)
+*/
+
+#include "game.h"
+
+sfRenderWindow *init_window(unsigned int width,
+    unsigned int height, const char *title)
+{
+    sfRenderWindow *window;
+    sfVideoMode video_mode = (sfVideoMode) {width, height, 32};
+
+    window = sfRenderWindow_create(video_mode, title, sfResize | sfClose, NULL);
+    sfRenderWindow_setFramerateLimit(window, 60);
+    return window;
+}
+
+void init_ui(game_t *game)
+{
+    game->ui = (ui_manager_t){0};
+    init_main_menu(game);
+    init_inventory_menu(game);
+    init_pause_menu(game);
+}
+
+void init_player(game_t *game)
+{
+    game->player = malloc(sizeof(player_t));
+    game->player->x = 1.5 * TILE_SIZE;
+    game->player->y = 1.5 * TILE_SIZE;
+    game->player->angle = 0;
+}
+
+void init_game_variable(game_t *game)
+{
+    game->game_variable = (game_variable_t){0};
+    game->game_variable.window = init_window(WINDOW_X, WINDOW_Y, "wolf3d");
+    game->game_variable.event = (sfEvent){0};
+    game->game_variable.health = 100;
+    game->game_variable.stamina = 100;
+    game->game_variable.sanity = 100;
+    game->game_variable.click_clock = sfClock_create();
+}
+
+game_t *init_game(void)
+{
+    game_t *game = malloc(sizeof(game_t));
+
+    init_game_variable(game);
+    init_ui(game);
+    init_player(game);
+    game->level = MAIN_MENU;
+    init_narrative_manager(game);
+    init_sound(game);
+    return game;
+}

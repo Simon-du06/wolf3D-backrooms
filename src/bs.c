@@ -7,13 +7,6 @@
 
 #include "game.h"
 
-void init_player(player_t *player)
-{
-    player->x = 1.5 * TILE_SIZE;
-    player->y = 1.5 * TILE_SIZE;
-    player->angle = 0;
-}
-
 int is_wall(int x, int y)
 {
     int map_x = x / TILE_SIZE;

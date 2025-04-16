@@ -9,6 +9,12 @@ NAME	= 	wolf3d
 
 SRCS	=	$(wildcard ./src/*.c)
 SRCS	+=	$(wildcard ./src/map_generation/*.c)
+SRCS	+=	$(wildcard ./src/initialisation/*.c)
+SRCS	+=	$(wildcard ./src/display/*.c)
+SRCS	+=	$(wildcard ./src/scenario/*.c)
+SRCS	+=	$(wildcard ./src/utils/*.c)
+SRCS	+=	$(wildcard ./src/user_interactions/*.c)
+SRCS	+=	$(wildcard ./src/my_malloc/*.c)
 
 OBJS	=	$(SRCS:.c=.o)
 

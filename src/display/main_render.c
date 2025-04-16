@@ -13,15 +13,31 @@ void render_map(sfRenderWindow *window, game_t *game)
     cast_all_rays(window, game->player);
 }
 
-void render_level(game_t *game, sfRenderWindow *window)
+void render_level(game_t *game)
 {
-    render_map(window, game);
-    // Add other level rendering functions here
+    render_map(game->game_variable.window, game);
 }
 
 void render_main_menu(game_t *game)
 {
-    // Add main menu rendering functions here
+    sfRenderWindow *window = game->game_variable.window;
+    main_menu_t *menu = &game->ui.main_menu;
+
+    if (menu->background_t && menu->background_s) {
+        sfRenderWindow_drawSprite(window, menu->background_s, NULL);
+    }
+    if (menu->title)
+        sfRenderWindow_drawText(window, menu->title, NULL);
+
+    // Affiche les boutons (Play, Settings, Quit)
+    sfRenderWindow_drawRectangleShape(window, menu->play.rect, NULL);
+    sfRenderWindow_drawText(window, menu->play.text, NULL);
+
+    sfRenderWindow_drawRectangleShape(window, menu->settings.rect, NULL);
+    sfRenderWindow_drawText(window, menu->settings.text, NULL);
+
+    sfRenderWindow_drawRectangleShape(window, menu->quit.rect, NULL);
+    sfRenderWindow_drawText(window, menu->quit.text, NULL);
 }
 
 void wich_render(game_t *game)
@@ -33,9 +49,9 @@ void wich_render(game_t *game)
     }
 }
 
-void render(sfRenderWindow *window, game_t *game)
+void render(game_t *game)
 {
-    sfRenderWindow_clear(window, sfBlack);
+    sfRenderWindow_clear(game->game_variable.window, sfBlack);
     wich_render(game);
-    sfRenderWindow_display(window);
+    sfRenderWindow_display(game->game_variable.window);
 }
