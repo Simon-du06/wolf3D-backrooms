@@ -30,6 +30,9 @@
     #define MAX_RAY_DISTANCE 512
     #define MAX_INVENTORY_ITEMS 10
     #define NB_WALL_TYPES 14
+    #define ROOM_PROBAB 4 // higher = less rooms
+    #define ROOM_SIZE 8
+    #define GOD_MODE 1
 
 // ─────────────────────────────────────────────────────
 // ▶ Enums
@@ -337,7 +340,7 @@ void draw_floor_and_ceiling(sfRenderWindow *window);
 // Step 02 - Raycasting
 void cast_all_rays(sfRenderWindow *window, player_t *player);
 float cast_single_ray(player_t *player, float ray_angle,
-    sfRenderWindow *window);
+    sfRenderWindow *window, int *material);
 
 // Step 03 - Rendering
 void render_wall_column(sfRenderWindow *window, int column,
@@ -346,6 +349,12 @@ void render_wall_column(sfRenderWindow *window, int column,
 // Step 04 - Update
 void update_player(player_t *player);
 
-int get_map_coo(int map_y, int map_x);
+int get_map_material(int map_y, int map_x);
+int add_room(int x, int y);
+float dot(float x, float y, float a, float b);
+float noise(float x, float y);
+float sign_norm(float x);
+float fract(float x);
+void rotate(float x, float y, float angle, float *result_x, float *result_y);
 
 #endif /* _WOLF_ */

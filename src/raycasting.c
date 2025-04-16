@@ -39,6 +39,7 @@ static void init_dda_params(player_t *player, float *ray_dir,
 static int perform_dda(dda_params_t *params, int *side)
 {
     int hit = 0;
+    int material_type = 0;
 
     while (hit == 0) {
         if (params->side_dist_x < params->side_dist_y) {
@@ -50,14 +51,16 @@ static int perform_dda(dda_params_t *params, int *side)
             params->map_y += params->step_y;
             *side = 1;
         }
-        if (is_wall(params->map_x * TILE_SIZE, params->map_y * TILE_SIZE))
-            hit = 1;
+        hit = is_wall(params->map_x * TILE_SIZE, params->map_y * TILE_SIZE);
+        if (hit) {
+            material_type = get_map_material(params->map_y, params->map_x);
+        }
         if ((params->map_x < 0 || params->map_y < 0) ||
             (params->side_dist_x * TILE_SIZE > MAX_RAY_DISTANCE &&
                 params->side_dist_y * TILE_SIZE > MAX_RAY_DISTANCE))
             break;
     }
-    return hit;
+    return material_type;
 }
 
 float calculate_wall_distance(player_t *player, dda_params_t *params, int side,
@@ -75,7 +78,7 @@ float calculate_wall_distance(player_t *player, dda_params_t *params, int side,
 }
 
 float cast_single_ray(player_t *player, float ray_angle,
-    sfRenderWindow *window)
+    sfRenderWindow *window, int *material)
 {
     float ray_dir[2];
     dda_params_t params;
@@ -83,7 +86,7 @@ float cast_single_ray(player_t *player, float ray_angle,
 
     init_ray_direction(ray_angle, ray_dir);
     init_dda_params(player, ray_dir, &params);
-    perform_dda(&params, &side);
+    *material = perform_dda(&params, &side);
     return calculate_wall_distance(player, &params, side, ray_dir, ray_angle);
 }
 
@@ -105,14 +108,20 @@ void cast_all_rays(sfRenderWindow *window, player_t *player)
     float wall_height;
     float distance;
     int color;
+    int material;
 
     for (int i = 0; i < NUM_RAYS; i++) {
         ray_angle = fmod(start_angle + (i * increment_angle), 2 * M_PI);
         if (ray_angle < 0)
             ray_angle += 2 * M_PI;
-        distance = cast_single_ray(player, ray_angle, window);
+        distance = cast_single_ray(player, ray_angle, window, &material);
         calculate_wall_rendering(distance, &wall_height, &color);
-        render_wall_column(window, i * (WINDOW_X / NUM_RAYS), wall_height,
-            sfColor_fromRGB(color, color, 0));
+        if (material == 2) {
+            render_wall_column(window, i * (WINDOW_X / NUM_RAYS), wall_height,
+                sfColor_fromRGB(color/3, color/3, color));
+        } else {
+            render_wall_column(window, i * (WINDOW_X / NUM_RAYS), wall_height,
+                sfColor_fromRGB(color, color, 0));
+        }
     }
 }

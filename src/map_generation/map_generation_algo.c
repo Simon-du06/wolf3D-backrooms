@@ -8,26 +8,6 @@
 #include "game.h"
 #include <math.h>
 
-static float dot(float x, float y, float a, float b)
-{
-    return x * a + y * b;
-}
-
-static float noise(float x, float y)
-{
-    return fmod(sin(dot(x, y, 12.8943, 4.3423)) * 43242.32432, 1.0);
-}
-
-static float sign_norm(float x)
-{
-    return (x < 0.0) ? -1.0 : 1.0;
-}
-
-static float fract(float x)
-{
-    return x - floor(x);
-}
-
 static float maze(float u, float v)
 {
     float a_x = floor(u);
@@ -40,23 +20,20 @@ static float maze(float u, float v)
     return stripe;
 }
 
-static void rotate(float x, float y, float angle, float *result_x, float *result_y)
-{
-    float c = cos(angle);
-    float s = sin(angle);
-
-    *result_x = x * c - y * s;
-    *result_y = x * s + y * c;
-}
-
-int get_map_coo(int map_y, int map_x)
+int get_map_material(int map_y, int map_x)
 {
     float u = (float)map_x + 1.0 / 1.0;
     float v = (float)map_y / 5.0;
     float map_u = u;
     float map_v = v;
     float cell;
+    int room_material = add_room(u, v);
 
+    if (room_material != 0) {
+        if (room_material == -1)
+            return 0;
+        return room_material;
+    }
     map_u *= 0.5;
     map_v *= 0.5;
     rotate(map_u, map_v, M_PI / 4.0, &map_u, &map_v);

@@ -9,8 +9,8 @@
 
 void init_player(player_t *player)
 {
-    player->x = 1.5 * TILE_SIZE;
-    player->y = 1.5 * TILE_SIZE;
+    player->x = 1000.5 * TILE_SIZE;
+    player->y = 1000.5 * TILE_SIZE;
     player->angle = 0;
 }
 
@@ -19,10 +19,7 @@ int is_wall(int x, int y)
     int map_x = x / TILE_SIZE;
     int map_y = y / TILE_SIZE;
 
-    if (get_map_coo(map_y, map_x) == 1)
-        return 1;
-    else
-        return 0;
+    return get_map_material(map_y, map_x);
 }
 
 void draw_floor_and_ceiling(sfRenderWindow *window)
@@ -68,7 +65,7 @@ void update_player(player_t *player)
     sfKeyboard_isKeyPressed(sfKeyUp)) {
         tmp_x = player->x + move_speed * cos(player->angle);
         tmp_y = player->y + move_speed * sin(player->angle);
-        if (!is_wall(tmp_x, tmp_y)) {
+        if (!is_wall(tmp_x, tmp_y) || GOD_MODE) {
             player->x = tmp_x;
             player->y = tmp_y;
         }
@@ -76,7 +73,7 @@ void update_player(player_t *player)
     sfKeyboard_isKeyPressed(sfKeyDown)) {
         tmp_x = player->x - move_speed * cos(player->angle);
         tmp_y = player->y - move_speed * sin(player->angle);
-        if (!is_wall(tmp_x, tmp_y)) {
+        if (!is_wall(tmp_x, tmp_y) || GOD_MODE) {
             player->x = tmp_x;
             player->y = tmp_y;
         }
