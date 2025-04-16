@@ -33,10 +33,10 @@ void draw_floor_and_ceiling(sfRenderWindow *window)
     sfRectangleShape *floor = sfRectangleShape_create();
     sfVector2f size = {WINDOW_X, WINDOW_Y / 2};
 
-    sfRectangleShape_setFillColor(ceiling, sfBlue);
+    sfRectangleShape_setFillColor(ceiling, sfColor_fromRGB(56*2, 56*2, 0));
     sfRectangleShape_setSize(ceiling, size);
     sfRectangleShape_setPosition(ceiling, (sfVector2f) {0, 0});
-    sfRectangleShape_setFillColor(floor, sfGreen);
+    sfRectangleShape_setFillColor(floor, sfColor_fromRGB(56*2, 56*2, 0));
     sfRectangleShape_setSize(floor, size);
     sfRectangleShape_setPosition(floor, (sfVector2f) {0, size.y});
     sfRenderWindow_drawRectangleShape(window, ceiling, NULL);

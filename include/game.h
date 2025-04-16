@@ -28,8 +28,8 @@
     #define MAP_WIDTH 256
     #define MAP_HEIGHT 256
     #define FOV (M_PI / 3)
-    #define NUM_RAYS 160
-    #define MAX_RAY_DISTANCE 1280
+    #define NUM_RAYS 400
+    #define MAX_RAY_DISTANCE 512
     #define MAX_INVENTORY_ITEMS 10
     #define NB_WALL_TYPES 14
 

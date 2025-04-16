@@ -35,7 +35,7 @@ static float maze(float u, float v)
     float b_x = fract(u);
     float b_y = fract(v);
     float d = sign_norm(noise(a_x, a_y) - 0.5);
-    float stripe = (1.0 - fabs(fract(b_y + d * b_x) - 0.5)) / 1.3;
+    float stripe = (1.0 - fabs(fract(b_y + d * b_x) - 0.5)) / 1.;
 
     return stripe;
 }
@@ -51,8 +51,8 @@ static void rotate(float x, float y, float angle, float *result_x, float *result
 
 int get_map_coo(int map_y, int map_x)
 {
-    float u = (float)map_x / 1.0;
-    float v = (float)map_y / 1.0;
+    float u = (float)map_x + 1.0 / 1.0;
+    float v = (float)map_y / 5.0;
     float map_u = u;
     float map_v = v;
     float cell;
