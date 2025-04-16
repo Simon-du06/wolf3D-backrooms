@@ -7,27 +7,27 @@
 
 #include "game.h"
 
-static void init_ray_direction(float ray_angle, float *ray_dir_x, float *ray_dir_y)
+static void init_ray_direction(float ray_angle, float *ray_dir)
 {
-    *ray_dir_x = cos(ray_angle);
-    *ray_dir_y = sin(ray_angle);
+    ray_dir[0] = cos(ray_angle);
+    ray_dir[1] = sin(ray_angle);
 }
 
-static void init_dda_params(player_t *player, float ray_dir_x, float ray_dir_y,
+static void init_dda_params(player_t *player, float *ray_dir,
     dda_params_t *params)
 {
     params->map_x = (int)(player->x / TILE_SIZE);
     params->map_y = (int)(player->y / TILE_SIZE);
-    params->delta_dist_x = (ray_dir_x == 0) ? 1e30 : fabs(1 / ray_dir_x);
-    params->delta_dist_y = (ray_dir_y == 0) ? 1e30 : fabs(1 / ray_dir_y);
-    if (ray_dir_x < 0) {
+    params->delta_dist_x = (ray_dir[0] == 0) ? 1e30 : fabs(1 / ray_dir[0]);
+    params->delta_dist_y = (ray_dir[1] == 0) ? 1e30 : fabs(1 / ray_dir[1]);
+    if (ray_dir[0] < 0) {
         params->step_x = -1;
         params->side_dist_x = ((player->x / TILE_SIZE) - params->map_x) * params->delta_dist_x;
     } else {
         params->step_x = 1;
         params->side_dist_x = (params->map_x + 1.0 - (player->x / TILE_SIZE)) * params->delta_dist_x;
     }
-    if (ray_dir_y < 0) {
+    if (ray_dir[1] < 0) {
         params->step_y = -1;
         params->side_dist_y = ((player->y / TILE_SIZE) - params->map_y) * params->delta_dist_y;
     } else {
@@ -60,32 +60,31 @@ static int perform_dda(dda_params_t *params, int *side)
     return hit;
 }
 
-static float calculate_wall_distance(player_t *player, dda_params_t *params, int side,
-    float ray_dir_x, float ray_dir_y)
+float calculate_wall_distance(player_t *player, dda_params_t *params, int side,
+    float *ray_dir, float ray_angle)
 {
     float perp_wall_dist;
 
     if (side == 0)
         perp_wall_dist = (params->map_x - player->x / TILE_SIZE +
-            (1 - params->step_x) / 2) / ray_dir_x;
+            (1 - params->step_x) / 2) / ray_dir[0];
     else
         perp_wall_dist = (params->map_y - player->y / TILE_SIZE +
-            (1 - params->step_y) / 2) / ray_dir_y;
-    return perp_wall_dist * TILE_SIZE;
+            (1 - params->step_y) / 2) / ray_dir[1];
+    return perp_wall_dist * TILE_SIZE * cos(ray_angle - player->angle);
 }
 
 float cast_single_ray(player_t *player, float ray_angle,
     sfRenderWindow *window)
 {
-    float ray_dir_x;
-    float ray_dir_y;
+    float ray_dir[2];
     dda_params_t params;
     int side;
 
-    init_ray_direction(ray_angle, &ray_dir_x, &ray_dir_y);
-    init_dda_params(player, ray_dir_x, ray_dir_y, &params);
+    init_ray_direction(ray_angle, ray_dir);
+    init_dda_params(player, ray_dir, &params);
     perform_dda(&params, &side);
-    return calculate_wall_distance(player, &params, side, ray_dir_x, ray_dir_y);
+    return calculate_wall_distance(player, &params, side, ray_dir, ray_angle);
 }
 
 static void calculate_wall_rendering(float distance, float *wall_height, int *color)
