@@ -44,6 +44,7 @@ void render(sfRenderWindow *window, player_t *player)
     sfRenderWindow_clear(window, sfBlack);
     draw_floor_and_ceiling(window);
     cast_all_rays(window, player);
+    display_minimap(window, player->x, player->y);
     sfRenderWindow_display(window);
 }
 
