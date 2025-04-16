@@ -24,13 +24,14 @@
 
     #define WINDOW_X 800
     #define WINDOW_Y 600
-    #define TILE_SIZE 64
-    #define MAP_WIDTH 20
-    #define MAP_HEIGHT 15
+    #define TILE_SIZE 16
+    #define MAP_WIDTH 256
+    #define MAP_HEIGHT 256
     #define FOV (M_PI / 3)
     #define NUM_RAYS 800
     #define MAX_RAY_DISTANCE 1280
     #define MAX_INVENTORY_ITEMS 10
+    #define NB_WALL_TYPES 14
 
     // ─────────────────────────────────────────────────────
     // ▶ Enums
@@ -337,5 +338,7 @@
 
     // Step 04 - Update
     void update_player(player_t *player);
+
+    int get_map_coo(int map_y, int map_x);
 
 #endif /* _WOLF_ */

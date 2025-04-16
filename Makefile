@@ -8,6 +8,7 @@
 NAME	= 	wolf3d
 
 SRCS	=	$(wildcard ./src/*.c)
+SRCS	+=	$(wildcard ./src/map_generation/*.c)
 
 OBJS	=	$(SRCS:.c=.o)
 
