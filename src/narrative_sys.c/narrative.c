@@ -1,0 +1,64 @@
+/*
+** EPITECH PROJECT, 2025
+** bootstrap
+** File description:
+** contain all function requested in bootstrap, we'll split it later
+*/
+
+#include "game.h"
+
+void update_run_level(game_t *game)
+{
+
+}
+
+void update_pool_rooms(game_t *game)
+{
+
+}
+
+void update_level_1(game_t *game)
+{
+
+}
+
+void update_elevator_start(game_t *game)
+{
+
+}
+
+void update_real_world(game_t *game)
+{
+    if (game->narrative.is_paused)
+        return;
+    
+}
+
+void update_scenario(game_t *game)
+{
+    switch (game->level) {
+        case REAL_WORLD:
+            update_real_world(game);
+        case IN_ELEVATOR_START:
+            update_elevator_start(game);
+            break;
+        case LEVEL_1:
+            update_level_1(game);
+            break;
+        case POOL_ROOMS:
+            update_pool_rooms(game);
+            break;
+        case RUN_LEVEL:
+            update_run_level(game);
+            break;
+        case IN_ELEVATOR_END:
+            update_elevator_end(game);
+        default:
+            break;
+    }
+}
+
+void narrative(game_t *game)
+{
+    update_scenario(game);
+}

@@ -67,11 +67,11 @@
         SETTINGS,
         TRANSITION,
         REAL_WORLD,
-        IN_ELEVATOR,
+        IN_ELEVATOR_START,
         LEVEL_1,
         POOL_ROOMS,
         RUN_LEVEL,
-        GAME_OVER,
+        IN_ELEVATOR_END,
         PAUSE,
     } game_state_t;
 
@@ -83,6 +83,7 @@
         EVENT_ENEMY_TRIGGER,
         EVENT_CHANGE_STATE,
         EVENT_ADD_OBJECTIVE,
+        EVENT_JUMPSCARE,
     } event_type_t;
 
     typedef enum {
@@ -151,8 +152,7 @@
     
     typedef struct objective {
         char *title;
-        bool is_main_objective;
-        char *required_item;
+        int (*is_complete)(game_t *game);
         objective_step_t *steps;
         struct objective *next;
     } objective_t;
@@ -286,7 +286,6 @@
         chunk_t *active_chunks;
         enemy_t *enemies;
         event_t *events;
-        objective_t *objectives;
     } level_t;
 
     typedef struct narrative_event {
@@ -299,8 +298,7 @@
     
     typedef struct {
         narrative_event_t *events;
-        int current_chapter;
-        float time_in_chapter;
+        objective_t *objectives;
         bool is_paused;
     } narrative_manager_t;
     
