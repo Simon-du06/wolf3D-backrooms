@@ -39,28 +39,21 @@ void cleanup(sfRenderWindow *window, player_t *player)
     sfRenderWindow_destroy(window);
 }
 
-void render(sfRenderWindow *window, player_t *player)
-{
-    sfRenderWindow_clear(window, sfBlack);
-    draw_floor_and_ceiling(window);
-    cast_all_rays(window, player);
-    sfRenderWindow_display(window);
-}
-
 int main(int ac, char **av)
 {
     sfRenderWindow *window = init_window(WINDOW_X, WINDOW_Y, "wolf3d");
     sfEvent event;
-    player_t *player = malloc(sizeof(player_t));
+    game_t *game = malloc(sizeof(game_t));
 
-    if (!player)
+    game->player = malloc(sizeof(player_t));
+    if (!game)
         return 84;
-    init_player(player);
+    init_player(game->player);
     while (sfRenderWindow_isOpen(window)) {
         analyse_events(window, &event);
-        update_player(player);
-        render(window, player);
+        update_player(game->player);
+        render(window, game);
     }
-    cleanup(window, player);
+    cleanup(window, game->player);
     return 0;
 }

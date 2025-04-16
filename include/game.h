@@ -307,9 +307,11 @@ typedef struct {
 
 typedef struct {
     level_t *map;
+    player_t *player;
     game_state_t level;
     ui_manager_t ui;
     narrative_manager_t narrative;
+    event_t *events;
 } game_t;
 
 // ─────────────────────────────────────────────────────
