@@ -19,8 +19,6 @@ int is_wall(int x, int y)
     int map_x = x / TILE_SIZE;
     int map_y = y / TILE_SIZE;
 
-    if (map_x >= MAP_WIDTH || map_x < 0 || map_y < 0 || map_y >= MAP_HEIGHT)
-        return -1;
     if (get_map_coo(map_y, map_x) == 1)
         return 1;
     else

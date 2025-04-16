@@ -25,10 +25,8 @@
     #define WINDOW_X 800
     #define WINDOW_Y 600
     #define TILE_SIZE 16
-    #define MAP_WIDTH 256
-    #define MAP_HEIGHT 256
     #define FOV (M_PI / 3)
-    #define NUM_RAYS 400
+    #define NUM_RAYS 800
     #define MAX_RAY_DISTANCE 512
     #define MAX_INVENTORY_ITEMS 10
     #define NB_WALL_TYPES 14
@@ -313,10 +311,19 @@ typedef struct {
 } game_t;
 
 // ─────────────────────────────────────────────────────
-// ▶ Global Map ( TEST ONLY )
+// ▶ Utils
 // ─────────────────────────────────────────────────────
 
-extern int map[MAP_HEIGHT][MAP_WIDTH];
+typedef struct dda_params_s {
+    int map_x;
+    int map_y;
+    float side_dist_x;
+    float side_dist_y;
+    float delta_dist_x;
+    float delta_dist_y;
+    int step_x;
+    int step_y;
+} dda_params_t;
 
 // ─────────────────────────────────────────────────────
 // ▶ Prototypes
