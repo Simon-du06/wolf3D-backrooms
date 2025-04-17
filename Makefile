@@ -35,7 +35,7 @@ fclean	:	clean
 
 re		:	fclean all
 
-val		:	
+val		:
 			gcc $(SRCS) $(CFLAGS) -o $(NAME) -g3
 			valgrind ./$(NAME)
 			rm -rf $(NAME)

@@ -1,23 +1,34 @@
+/*
+** EPITECH PROJECT, 2025
+** destroy_ui
+** File description:
+** Functions to destroy UI elements for Wolf3D (Backrooms)
+*/
+
 #include "game.h"
 
-// Détruit un bouton (rectangle, texte, help)
 void destroy_button(button_t *btn)
 {
-    if (!btn) return;
-    if (btn->rect) sfRectangleShape_destroy(btn->rect);
-    if (btn->text) sfText_destroy(btn->text);
-    if (btn->help_text) sfText_destroy(btn->help_text);
-    if (btn->help_rect) sfRectangleShape_destroy(btn->help_rect);
+    if (!btn)
+        return;
+    if (btn->rect)
+        sfRectangleShape_destroy(btn->rect);
+    if (btn->text)
+        sfText_destroy(btn->text);
+    if (btn->help_text)
+        sfText_destroy(btn->help_text);
+    if (btn->help_rect)
+        sfRectangleShape_destroy(btn->help_rect);
     btn->rect = NULL;
     btn->text = NULL;
     btn->help_text = NULL;
     btn->help_rect = NULL;
 }
 
-// Main menu
 void destroy_main_menu(game_t *game)
 {
     main_menu_t *menu = &game->ui.main_menu;
+
     sfSprite_destroy(menu->background_s);
     sfTexture_destroy(menu->background_t);
     sfText_destroy(menu->title);
@@ -29,76 +40,92 @@ void destroy_main_menu(game_t *game)
     destroy_button(&menu->quit);
 }
 
-// Pause menu & objectives
 void destroy_pause_menu(game_t *game)
 {
     objective_ui_t *obj = &game->ui.objective_ui;
-    if (obj->panel) sfRectangleShape_destroy(obj->panel);
-    if (obj->title) sfText_destroy(obj->title);
-    // Ajoute ici la destruction des éléments du vrai pause_menu_ui si tu en ajoutes plus tard
+
+    if (obj->panel)
+        sfRectangleShape_destroy(obj->panel);
+    if (obj->title)
+        sfText_destroy(obj->title);
 }
 
-// Settings menu
 void destroy_settings_menu(game_t *game)
 {
     settings_ui_t *set = &game->ui.settings_ui;
-    if (set->panel) sfRectangleShape_destroy(set->panel);
-    if (set->title) sfText_destroy(set->title);
+
+    if (set->panel)
+        sfRectangleShape_destroy(set->panel);
+    if (set->title)
+        sfText_destroy(set->title);
     destroy_button(&set->volume);
     destroy_button(&set->sensitivity);
     destroy_button(&set->resolution);
     destroy_button(&set->back);
 }
 
-// Resolution menu
 void destroy_resolution_menu(game_t *game)
 {
     resolution_ui_t *res = &game->ui.resolution_ui;
-    if (res->panel) sfRectangleShape_destroy(res->panel);
-    if (res->title) sfText_destroy(res->title);
+
+    if (res->panel)
+        sfRectangleShape_destroy(res->panel);
+    if (res->title)
+        sfText_destroy(res->title);
     destroy_button(&res->res_1920);
     destroy_button(&res->res_800);
 }
 
-// Volume menu
 void destroy_volume_menu(game_t *game)
 {
     volume_ui_t *vol = &game->ui.volume_ui;
-    if (vol->panel) sfRectangleShape_destroy(vol->panel);
-    if (vol->title) sfText_destroy(vol->title);
-    if (vol->sfx_label) sfText_destroy(vol->sfx_label);
-    if (vol->value_text) sfText_destroy(vol->value_text);
-    if (vol->sfx_value_text) sfText_destroy(vol->sfx_value_text);
+
+    if (vol->panel)
+        sfRectangleShape_destroy(vol->panel);
+    if (vol->title)
+        sfText_destroy(vol->title);
+    if (vol->sfx_label)
+        sfText_destroy(vol->sfx_label);
+    if (vol->value_text)
+        sfText_destroy(vol->value_text);
+    if (vol->sfx_value_text)
+        sfText_destroy(vol->sfx_value_text);
     destroy_button(&vol->minus);
     destroy_button(&vol->plus);
     destroy_button(&vol->sfx_minus);
     destroy_button(&vol->sfx_plus);
 }
 
-// Sensitivity menu
 void destroy_sensitivity_menu(game_t *game)
 {
     sensitivity_ui_t *sens = &game->ui.sensitivity_ui;
-    if (sens->panel) sfRectangleShape_destroy(sens->panel);
-    if (sens->title) sfText_destroy(sens->title);
-    if (sens->value_text) sfText_destroy(sens->value_text);
+
+    if (sens->panel)
+        sfRectangleShape_destroy(sens->panel);
+    if (sens->title)
+        sfText_destroy(sens->title);
+    if (sens->value_text)
+        sfText_destroy(sens->value_text);
     destroy_button(&sens->minus);
     destroy_button(&sens->plus);
 }
 
-// Inventory menu
 void destroy_inventory_menu(game_t *game)
 {
     inventory_ui_t *inv = &game->ui.inventory_ui;
-    if (inv->panel) sfRectangleShape_destroy(inv->panel);
-    for (int i = 0; i < MAX_INVENTORY_ITEMS; i++) {
-        if (inv->ui_items[i].icon) sfSprite_destroy(inv->ui_items[i].icon);
-        if (inv->ui_items[i].text_label) sfText_destroy(inv->ui_items[i].text_label);
+    int i;
+
+    if (inv->panel)
+        sfRectangleShape_destroy(inv->panel);
+    for (i = 0; i < MAX_INVENTORY_ITEMS; i++) {
+        if (inv->ui_items[i].icon)
+            sfSprite_destroy(inv->ui_items[i].icon);
+        if (inv->ui_items[i].text_label)
+            sfText_destroy(inv->ui_items[i].text_label);
         destroy_button(&inv->all_inv[i]);
     }
 }
 
-// Appelle toutes les fonctions de destruction
 void destroy_all_ui_menus(game_t *game)
 {
     destroy_main_menu(game);
