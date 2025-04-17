@@ -7,21 +7,45 @@
 
 #include "game.h"
 #include <math.h>
+#include <dirent.h>
+#include <string.h>
 
-int add_room(int u, int v)
+int count_files_in_rooms_folder(void)
+{
+    DIR *dir;
+    struct dirent *entry;
+    int count = 0;
+    
+    dir = opendir("assets/rooms");
+    if (dir == NULL)
+        return -1;
+    while ((entry = readdir(dir)) != NULL) {
+        if (strcmp(entry->d_name, ".") != 0 && strcmp(entry->d_name, "..") != 0)
+            count++;
+    }
+    closedir(dir);
+    return count;
+}
+
+int choose_room(room_manager_t *manager, int local_u, int local_v, int random)
+{
+    if (!manager || manager->room_count <= 0)
+        return 0;
+        
+    int room = random % manager->room_count;
+    return get_room_tile(manager, room, local_u, local_v);
+}
+
+int add_room(room_manager_t *manager, float u, float v)
 {
     int cell_x = u / ROOM_SIZE;
     int cell_y = v / ROOM_SIZE;
-    int local_u = u % ROOM_SIZE;
-    int local_v = v % ROOM_SIZE;
+    int local_u = (int) u % ROOM_SIZE;
+    int local_v = (int) v % ROOM_SIZE;
     
     srand(cell_x * 2000 + cell_y);
     if (rand() % ROOM_PROBAB == 0) {
-        if (local_u == 0 || local_u == ROOM_SIZE - 1 || 
-            local_v == 0 || local_v == ROOM_SIZE - 1) {
-            return -1;
-        }
-        return 2;
+        return choose_room(manager, local_u, local_v, rand());
     }
     return 0;
 }

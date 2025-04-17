@@ -17,6 +17,10 @@
     #include <math.h>
     #include <stdbool.h>
     #include <stdlib.h>
+    #include <dirent.h>
+    #include <string.h>
+    #include <stdio.h>
+    #include <stdlib.h>
 
 // ─────────────────────────────────────────────────────
 // ▶ Constants
@@ -24,15 +28,15 @@
 
     #define WINDOW_X 800
     #define WINDOW_Y 600
-    #define TILE_SIZE 16
+    #define TILE_SIZE 32
     #define FOV (M_PI / 3)
     #define NUM_RAYS 800
-    #define MAX_RAY_DISTANCE 512
+    #define MAX_RAY_DISTANCE 2048
     #define MAX_INVENTORY_ITEMS 10
     #define NB_WALL_TYPES 14
     #define ROOM_PROBAB 4 // higher = less rooms
-    #define ROOM_SIZE 8
-    #define GOD_MODE 1
+    #define ROOM_SIZE 16
+    #define GOD_MODE 0
 
 // ─────────────────────────────────────────────────────
 // ▶ Enums
@@ -127,6 +131,11 @@ typedef struct {
     float y;
     float angle;
 } player_t;
+
+typedef struct {
+    int ***room_layouts;
+    int room_count;
+} room_manager_t;
 
 typedef struct {
     game_state_t state;
@@ -307,10 +316,14 @@ typedef struct {
 } narrative_manager_t;
 
 typedef struct {
+    sfRenderWindow *window;
+    sfEvent event;
+    player_t *player;
     level_t *map;
     game_state_t level;
     ui_manager_t ui;
     narrative_manager_t narrative;
+    room_manager_t *room_manager;
 } game_t;
 
 // ─────────────────────────────────────────────────────
@@ -333,28 +346,38 @@ typedef struct dda_params_s {
 // ─────────────────────────────────────────────────────
 
 // Step 01 - Initialisation
+int init_game(game_t *game);
+void destroy_game(game_t *game);
 void init_player(player_t *player);
-int is_wall(int x, int y);
+int is_wall(room_manager_t *manager, int x, int y);
 void draw_floor_and_ceiling(sfRenderWindow *window);
 
 // Step 02 - Raycasting
-void cast_all_rays(sfRenderWindow *window, player_t *player);
-float cast_single_ray(player_t *player, float ray_angle,
-    sfRenderWindow *window, int *material);
+void cast_all_rays(game_t *game);
+float cast_single_ray(game_t *game, float ray_angle, int *material);
 
 // Step 03 - Rendering
 void render_wall_column(sfRenderWindow *window, int column,
     float wall_height, sfColor color);
 
 // Step 04 - Update
-void update_player(player_t *player);
+void update_player(game_t *game, player_t *player);
 
-int get_map_material(int map_y, int map_x);
-int add_room(int x, int y);
+int get_map_material(room_manager_t *manager, int map_y, int map_x);
+int add_room(room_manager_t *manager, float u, float v);
 float dot(float x, float y, float a, float b);
 float noise(float x, float y);
 float sign_norm(float x);
 float fract(float x);
 void rotate(float x, float y, float angle, float *result_x, float *result_y);
+int **parse_room_file(int i);
+
+// Room Manager
+room_manager_t *create_room_manager(void);
+int load_all_rooms(room_manager_t *manager);
+void destroy_room_manager(room_manager_t *manager);
+void free_room_layout(int **layout);
+int get_room_tile(room_manager_t *manager, int room_index, int x, int y);
+int count_files_in_rooms_folder(void);
 
 #endif /* _WOLF_ */

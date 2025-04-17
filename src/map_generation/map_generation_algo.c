@@ -20,14 +20,14 @@ static float maze(float u, float v)
     return stripe;
 }
 
-int get_map_material(int map_y, int map_x)
+int get_map_material(room_manager_t *manager, int map_y, int map_x)
 {
-    float u = (float)map_x + 1.0 / 1.0;
-    float v = (float)map_y / 5.0;
+    float u = (float)map_x - 1.0 / 2.0;
+    float v = (float)map_y - 1.0 / 2.0;
     float map_u = u;
     float map_v = v;
     float cell;
-    int room_material = add_room(u, v);
+    int room_material = add_room(manager, u, v);
 
     if (room_material != 0) {
         if (room_material == -1)
