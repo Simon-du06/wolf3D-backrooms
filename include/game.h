@@ -125,6 +125,19 @@ typedef enum {
     JS_COMBINED
 } jumpscare_type_t;
 
+typedef enum {
+    RESOLUTION_1920x1080,
+    RESOLUTION_800x600,
+} resolution_t;
+
+typedef enum {
+    SETTINGS_IN,
+    SETTINGS_VOLUME,
+    SETTINGS_SENSITIVITY,
+    SETTINGS_RESOLUTION,
+    SETTINGS_BACK,
+} settings_option_t;
+
 // ─────────────────────────────────────────────────────
 // ▶ Core Structures
 // ─────────────────────────────────────────────────────
@@ -230,7 +243,7 @@ typedef struct screen_msg {
 typedef struct {
     float music_volume;
     float sfx_volume;
-    bool fullscreen;
+    resolution_t resolution;
     float mouse_sensitivity;
 } settings_t;
 
@@ -249,12 +262,39 @@ typedef struct {
 
 typedef struct {
     sfText *title;
+    button_t res_1920;
+    button_t res_800;
+    sfRectangleShape *panel;
+} resolution_ui_t;
+
+typedef struct {
+    sfText *title;
+    button_t minus;
+    button_t plus;
+    button_t sfx_minus;
+    button_t sfx_plus;
+    sfText *sfx_label;
+    sfText *sfx_value_text;
+    sfText *value_text;
+    sfRectangleShape *panel;
+} volume_ui_t;
+
+typedef struct {
+    sfText *title;
+    button_t minus;
+    button_t plus;
+    sfText *value_text;
+    sfRectangleShape *panel;
+} sensitivity_ui_t;
+
+typedef struct {
+    sfText *title;
     button_t volume;
     button_t sensitivity;
-    button_t fullscreen;
+    button_t resolution;
     button_t back;
     sfRectangleShape *panel;
-    bool is_visible;
+    settings_option_t selected_option;
 } settings_ui_t;
 
 typedef struct {
@@ -293,6 +333,9 @@ typedef struct {
     inventory_ui_t inventory_ui;
     objective_ui_t objective_ui;
     settings_ui_t settings_ui;
+    resolution_ui_t resolution_ui;
+    volume_ui_t volume_ui;
+    sensitivity_ui_t sensitivity_ui;
     main_menu_t main_menu;
     sfFont *font;
 } ui_manager_t;
@@ -393,6 +436,9 @@ void init_player(game_t *game);
 void init_main_menu(game_t *game);
 void init_inventory_menu(game_t *game);
 void init_sound(game_t *game);
+void init_resolution_menu(game_t *game);
+void init_volume_menu(game_t *game);
+void init_sensitivity_menu(game_t *game);
 
 // Step 02 - Raycasting
 void cast_all_rays(sfRenderWindow *window, player_t *player);

@@ -25,6 +25,9 @@ void init_ui(game_t *game)
     init_main_menu(game);
     init_inventory_menu(game);
     init_pause_menu(game);
+    init_resolution_menu(game);
+    init_volume_menu(game);
+    init_sensitivity_menu(game);
 }
 
 void init_player(game_t *game)

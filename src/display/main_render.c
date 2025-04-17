@@ -57,11 +57,97 @@ void render_settings_menu(game_t *game)
     sfRenderWindow_drawRectangleShape(window, set_ui->sensitivity.rect, NULL);
     sfRenderWindow_drawText(window, set_ui->sensitivity.text, NULL);
 
-    sfRenderWindow_drawRectangleShape(window, set_ui->fullscreen.rect, NULL);
-    sfRenderWindow_drawText(window, set_ui->fullscreen.text, NULL);
+    sfRenderWindow_drawRectangleShape(window, set_ui->resolution.rect, NULL);
+    sfRenderWindow_drawText(window, set_ui->resolution.text, NULL);
 
     sfRenderWindow_drawRectangleShape(window, set_ui->back.rect, NULL);
     sfRenderWindow_drawText(window, set_ui->back.text, NULL);
+}
+
+void render_resolution_menu(game_t *game)
+{
+    sfRenderWindow *window = game->game_variable.window;
+    resolution_ui_t *res_ui = &game->ui.resolution_ui;
+
+    if (res_ui->panel)
+        sfRenderWindow_drawRectangleShape(window, res_ui->panel, NULL);
+    if (res_ui->title)
+        sfRenderWindow_drawText(window, res_ui->title, NULL);
+
+    sfRenderWindow_drawRectangleShape(window, res_ui->res_1920.rect, NULL);
+    sfRenderWindow_drawText(window, res_ui->res_1920.text, NULL);
+
+    sfRenderWindow_drawRectangleShape(window, res_ui->res_800.rect, NULL);
+    sfRenderWindow_drawText(window, res_ui->res_800.text, NULL);
+}
+
+void render_volume_menu(game_t *game)
+{
+    sfRenderWindow *window = game->game_variable.window;
+    volume_ui_t *vol_ui = &game->ui.volume_ui;
+
+    if (vol_ui->panel)
+        sfRenderWindow_drawRectangleShape(window, vol_ui->panel, NULL);
+    if (vol_ui->title)
+        sfRenderWindow_drawText(window, vol_ui->title, NULL);
+    if (vol_ui->sfx_label)
+        sfRenderWindow_drawText(window, vol_ui->sfx_label, NULL);
+
+    // Music volume
+    sfRenderWindow_drawRectangleShape(window, vol_ui->minus.rect, NULL);
+    sfRenderWindow_drawText(window, vol_ui->minus.text, NULL);
+    sfRenderWindow_drawRectangleShape(window, vol_ui->plus.rect, NULL);
+    sfRenderWindow_drawText(window, vol_ui->plus.text, NULL);
+    if (vol_ui->value_text)
+        sfRenderWindow_drawText(window, vol_ui->value_text, NULL);
+
+    // SFX volume
+    sfRenderWindow_drawRectangleShape(window, vol_ui->sfx_minus.rect, NULL);
+    sfRenderWindow_drawText(window, vol_ui->sfx_minus.text, NULL);
+    sfRenderWindow_drawRectangleShape(window, vol_ui->sfx_plus.rect, NULL);
+    sfRenderWindow_drawText(window, vol_ui->sfx_plus.text, NULL);
+    if (vol_ui->sfx_value_text)
+        sfRenderWindow_drawText(window, vol_ui->sfx_value_text, NULL);
+}
+
+void render_sensitivity_menu(game_t *game)
+{
+    sfRenderWindow *window = game->game_variable.window;
+    sensitivity_ui_t *sens_ui = &game->ui.sensitivity_ui;
+
+    if (sens_ui->panel)
+        sfRenderWindow_drawRectangleShape(window, sens_ui->panel, NULL);
+    if (sens_ui->title)
+        sfRenderWindow_drawText(window, sens_ui->title, NULL);
+
+    sfRenderWindow_drawRectangleShape(window, sens_ui->minus.rect, NULL);
+    sfRenderWindow_drawText(window, sens_ui->minus.text, NULL);
+
+    sfRenderWindow_drawRectangleShape(window, sens_ui->plus.rect, NULL);
+    sfRenderWindow_drawText(window, sens_ui->plus.text, NULL);
+
+    if (sens_ui->value_text)
+        sfRenderWindow_drawText(window, sens_ui->value_text, NULL);
+}
+
+static void wich_settings_menu(game_t *game)
+{
+    switch (game->ui.settings_ui.selected_option) {
+    case SETTINGS_IN:
+        render_settings_menu(game);
+        return;
+    case SETTINGS_VOLUME:
+        render_volume_menu(game);
+        return;
+    case SETTINGS_SENSITIVITY:
+        render_sensitivity_menu(game);
+        return;
+    case SETTINGS_RESOLUTION:
+        render_resolution_menu(game);
+        return;
+    default:
+        return;
+    }
 }
 
 void wich_main_menu(game_t *game)
@@ -70,9 +156,8 @@ void wich_main_menu(game_t *game)
         game->ui.main_menu.background_s, NULL);
     if (game->ui.main_menu.selected_option == MAIN_OPTIONS)
         render_main_menu(game);
-    if (game->ui.main_menu.selected_option == MAIN_OPTION_SETTINGS) {
-        render_settings_menu(game);
-    }
+    if (game->ui.main_menu.selected_option == MAIN_OPTION_SETTINGS)
+        wich_settings_menu(game);
 }
 
 void wich_render(game_t *game)
