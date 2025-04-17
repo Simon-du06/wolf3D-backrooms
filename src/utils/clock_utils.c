@@ -21,3 +21,19 @@ int is_clock_good(sfClock **clock, float delay)
         return 0;
     }
 }
+
+void init_texture(sfSprite **sprite, sfTexture **texture,
+    const char *path, sfRenderWindow *window)
+{
+    sfVector2u win_size = sfRenderWindow_getSize(window);
+    sfVector2u tex_size;
+    sfVector2f scale;
+
+    *sprite = sfSprite_create();
+    *texture = sfTexture_createFromFile(path, NULL);
+    tex_size = sfTexture_getSize(*texture);
+    scale.x = (float)win_size.x / tex_size.x;
+    scale.y = (float)win_size.y / tex_size.y;
+    sfSprite_setTexture(*sprite, *texture, sfTrue);
+    sfSprite_setScale(*sprite, scale);
+}

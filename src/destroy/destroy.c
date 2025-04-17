@@ -64,7 +64,7 @@ void destroy_settings_menu(game_t *game)
     destroy_button(&set->back);
 }
 
-void destroy_resolution_menu(game_t *game)
+static void destroy_resolution_menu(game_t *game)
 {
     resolution_ui_t *res = &game->ui.resolution_ui;
 
@@ -76,7 +76,7 @@ void destroy_resolution_menu(game_t *game)
     destroy_button(&res->res_800);
 }
 
-void destroy_volume_menu(game_t *game)
+static void destroy_volume_menu(game_t *game)
 {
     volume_ui_t *vol = &game->ui.volume_ui;
 
@@ -96,7 +96,7 @@ void destroy_volume_menu(game_t *game)
     destroy_button(&vol->sfx_plus);
 }
 
-void destroy_sensitivity_menu(game_t *game)
+static void destroy_sensitivity_menu(game_t *game)
 {
     sensitivity_ui_t *sens = &game->ui.sensitivity_ui;
 
@@ -110,7 +110,7 @@ void destroy_sensitivity_menu(game_t *game)
     destroy_button(&sens->plus);
 }
 
-void destroy_inventory_menu(game_t *game)
+static void destroy_inventory_menu(game_t *game)
 {
     inventory_ui_t *inv = &game->ui.inventory_ui;
     int i;

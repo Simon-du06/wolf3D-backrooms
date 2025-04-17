@@ -51,22 +51,6 @@ void init_settings(game_t *game)
     game->ui.settings_ui.selected_option = SETTINGS_IN;
 }
 
-void init_texture(sfSprite **sprite, sfTexture **texture,
-    const char *path, sfRenderWindow *window)
-{
-    sfVector2u win_size = sfRenderWindow_getSize(window);
-    sfVector2u tex_size;
-    sfVector2f scale;
-
-    *sprite = sfSprite_create();
-    *texture = sfTexture_createFromFile(path, NULL);
-    tex_size = sfTexture_getSize(*texture);
-    scale.x = (float)win_size.x / tex_size.x;
-    scale.y = (float)win_size.y / tex_size.y;
-    sfSprite_setTexture(*sprite, *texture, sfTrue);
-    sfSprite_setScale(*sprite, scale);
-}
-
 void setup_panel(sfRectangleShape **panel, panel_info_t *info)
 {
     *panel = sfRectangleShape_create();

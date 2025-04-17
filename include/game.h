@@ -17,6 +17,7 @@
     #include <math.h>
     #include <stdbool.h>
     #include <stdlib.h>
+    #include <stdio.h>
 
 // ─────────────────────────────────────────────────────
 // ▶ Constants
@@ -126,8 +127,8 @@ typedef enum {
 } jumpscare_type_t;
 
 typedef enum {
-    RESOLUTION_1920x1080,
-    RESOLUTION_800x600,
+    RESOLUTION_1920X1080,
+    RESOLUTION_800X600,
 } resolution_t;
 
 typedef enum {
@@ -464,7 +465,8 @@ void init_texture(sfSprite **sprite, sfTexture **texture,
     const char *path, sfRenderWindow *window);
 void setup_panel(sfRectangleShape **panel, panel_info_t *info);
 void setup_title(sfText **title, panel_info_t *info);
-panel_info_t create_panel_info(game_t *game, sfVector2f ratio, const char *title_text, unsigned int size_div);
+panel_info_t create_panel_info(game_t *game, sfVector2f ratio,
+    const char *title_text, unsigned int size_div);
 
 /* Menu initialization functions */
 void init_resolution_menu(game_t *game);
@@ -474,6 +476,8 @@ void init_sensitivity_menu(game_t *game);
 void init_main_menu(game_t *game);
 void init_some_button(game_t *game);
 void init_other_button(game_t *game);
+void init_settings_buttons(settings_ui_t *set_ui,
+    game_t *game, panel_info_t *info);
 
 // Step 02 - Raycasting
 void cast_all_rays(sfRenderWindow *window, player_t *player);
@@ -486,10 +490,15 @@ void draw_floor_and_ceiling(sfRenderWindow *window);
 void render(game_t *game);
 void render_wall_column(sfRenderWindow *window, int column,
     float wall_height, sfColor color);
+void wich_main_menu(game_t *game);
 
 // Step 04 - Update
 void update_player(player_t *player);
 int get_map_coo(int map_y, int map_x);
+int click_on_button_resolution(game_t *game);
+int click_on_button_sensitivity(game_t *game);
+int click_on_button_settings(game_t *game);
+int click_on_button_volume(game_t *game);
 
 // Step 05 - Check_if_event_finished
 void check_event_list(game_t *game);
