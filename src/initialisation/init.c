@@ -23,11 +23,11 @@ void init_ui(game_t *game)
     game->ui = (ui_manager_t){0};
     game->ui.font = sfFont_createFromFile("./assets/font/backroom_font.ttf");
     init_main_menu(game);
-    init_inventory_menu(game);
     init_pause_menu(game);
     init_resolution_menu(game);
     init_volume_menu(game);
     init_sensitivity_menu(game);
+    init_inventory_menu(game);
 }
 
 void init_player(game_t *game)
@@ -41,12 +41,14 @@ void init_player(game_t *game)
 void init_game_variable(game_t *game)
 {
     game->game_variable = (game_variable_t){0};
-    game->game_variable.window = init_window(WINDOW_X, WINDOW_Y, "wolf3d");
+    game->game_variable.size_window = (sfVector2u){WINDOW_X, WINDOW_Y};
+    game->game_variable.window = init_window(game->game_variable.size_window.x, game->game_variable.size_window.y, "wolf3d");
     game->game_variable.event = (sfEvent){0};
     game->game_variable.health = 100;
     game->game_variable.stamina = 100;
     game->game_variable.sanity = 100;
     game->game_variable.click_clock = sfClock_create();
+    game->game_variable.event_clock = sfClock_create();
 }
 
 game_t *init_game(void)

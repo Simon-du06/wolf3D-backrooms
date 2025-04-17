@@ -108,6 +108,7 @@ void add_quest_to_narrative(game_t *game, int quest_id)
 
 void init_narrative_manager(game_t *game)
 {
+    game->events_manager = NULL;
     game->narrative.quest = NULL;
     game->narrative.current_chapter = 0;
     for (int i = -1; i < MAX_QUESTS; i++) {

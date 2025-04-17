@@ -15,6 +15,7 @@ SRCS	+=	$(wildcard ./src/scenario/*.c)
 SRCS	+=	$(wildcard ./src/utils/*.c)
 SRCS	+=	$(wildcard ./src/user_interactions/*.c)
 SRCS	+=	$(wildcard ./src/my_malloc/*.c)
+SRCS	+=	$(wildcard ./src/destroy/*.c)
 
 OBJS	=	$(SRCS:.c=.o)
 

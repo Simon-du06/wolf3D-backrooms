@@ -10,13 +10,8 @@
 
 static void start_game(game_t *game)
 {
-    // game->ui.main_menu.is_visible = false;
-    // game->level = LEVEL_1;
-    // game->ui.inventory_ui.is_visible = true;
-    // game->ui.pause_menu_ui.is_active = false;
-    // game->ui.objective_ui.is_visible = true;
-    // game->ui.settings_ui.is_visible = false;
-
+    game_state_t new_state = LEVEL_1;
+    create_and_add_event(game, (void *)new_state, 0.0f, EVENT_CHANGE_LEVEL);
 }
 
 static void open_settings(game_t *game)
@@ -111,7 +106,6 @@ static int click_on_button_volume(game_t *game)
                 game->settings.sfx_volume += 5;
             if (i == 3 && game->settings.sfx_volume > 0)
                 game->settings.sfx_volume -= 5;
-
             char buffer[8];
             snprintf(buffer, sizeof(buffer), "%d", (int)game->settings.music_volume);
             sfText_setString(game->ui.volume_ui.value_text, buffer);
@@ -152,14 +146,22 @@ static int click_on_button_resolution(game_t *game)
 {
     sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(game->game_variable.window);
     button_t *buttons[] = {&game->ui.resolution_ui.res_1920, &game->ui.resolution_ui.res_800, NULL};
+    sfVector2u new_size = {0, 0};
 
     for (int i = 0; buttons[i]; i++) {
         sfFloatRect button_bounds = sfRectangleShape_getGlobalBounds(buttons[i]->rect);
         if (sfFloatRect_contains(&button_bounds, mouse_pos.x, mouse_pos.y)) {
             if (i == 0) {
-                //sfRenderWindow_setSize(game->game_variable.window, (sfVector2u){1920, 1080});
+                new_size = (sfVector2u){1920, 1080};
             } else if (i == 1) {
-                //sfRenderWindow_setSize(game->game_variable.window, (sfVector2u){800, 600});
+                new_size = (sfVector2u){800, 600};
+            }
+            if (new_size.x != 0 && new_size.y != 0) {
+                sfRenderWindow_destroy(game->game_variable.window);
+                game->game_variable.window = init_window(new_size.x, new_size.y, "wolf3d");
+                game->game_variable.size_window = sfRenderWindow_getSize(game->game_variable.window);
+                destroy_all_ui_menus(game);
+                init_ui(game);
             }
             sfMusic_play(game->sound_effects.click);
             return 1;

@@ -25,4 +25,7 @@ void analyse_events(sfRenderWindow *window, sfEvent *event, game_t *game)
         is_clock_good(&game->game_variable.click_clock, 0.2)) {
         check_click(game, event);
     }
+    if (is_clock_good(&game->game_variable.event_clock, 0.1)) {
+        check_event_list(game);
+    }
 }

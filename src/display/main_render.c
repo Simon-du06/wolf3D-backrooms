@@ -42,24 +42,16 @@ void render_settings_menu(game_t *game)
     sfRenderWindow *window = game->game_variable.window;
     settings_ui_t *set_ui = &game->ui.settings_ui;
 
-    // Affiche le panel de fond
     if (set_ui->panel)
         sfRenderWindow_drawRectangleShape(window, set_ui->panel, NULL);
-
-    // Affiche le titre
     if (set_ui->title)
         sfRenderWindow_drawText(window, set_ui->title, NULL);
-
-    // Affiche les boutons
     sfRenderWindow_drawRectangleShape(window, set_ui->volume.rect, NULL);
     sfRenderWindow_drawText(window, set_ui->volume.text, NULL);
-
     sfRenderWindow_drawRectangleShape(window, set_ui->sensitivity.rect, NULL);
     sfRenderWindow_drawText(window, set_ui->sensitivity.text, NULL);
-
     sfRenderWindow_drawRectangleShape(window, set_ui->resolution.rect, NULL);
     sfRenderWindow_drawText(window, set_ui->resolution.text, NULL);
-
     sfRenderWindow_drawRectangleShape(window, set_ui->back.rect, NULL);
     sfRenderWindow_drawText(window, set_ui->back.text, NULL);
 }
@@ -73,10 +65,8 @@ void render_resolution_menu(game_t *game)
         sfRenderWindow_drawRectangleShape(window, res_ui->panel, NULL);
     if (res_ui->title)
         sfRenderWindow_drawText(window, res_ui->title, NULL);
-
     sfRenderWindow_drawRectangleShape(window, res_ui->res_1920.rect, NULL);
     sfRenderWindow_drawText(window, res_ui->res_1920.text, NULL);
-
     sfRenderWindow_drawRectangleShape(window, res_ui->res_800.rect, NULL);
     sfRenderWindow_drawText(window, res_ui->res_800.text, NULL);
 }
@@ -86,22 +76,16 @@ void render_volume_menu(game_t *game)
     sfRenderWindow *window = game->game_variable.window;
     volume_ui_t *vol_ui = &game->ui.volume_ui;
 
-    if (vol_ui->panel)
-        sfRenderWindow_drawRectangleShape(window, vol_ui->panel, NULL);
-    if (vol_ui->title)
-        sfRenderWindow_drawText(window, vol_ui->title, NULL);
+    sfRenderWindow_drawRectangleShape(window, vol_ui->panel, NULL);
+    sfRenderWindow_drawText(window, vol_ui->title, NULL);
     if (vol_ui->sfx_label)
         sfRenderWindow_drawText(window, vol_ui->sfx_label, NULL);
-
-    // Music volume
     sfRenderWindow_drawRectangleShape(window, vol_ui->minus.rect, NULL);
     sfRenderWindow_drawText(window, vol_ui->minus.text, NULL);
     sfRenderWindow_drawRectangleShape(window, vol_ui->plus.rect, NULL);
     sfRenderWindow_drawText(window, vol_ui->plus.text, NULL);
     if (vol_ui->value_text)
         sfRenderWindow_drawText(window, vol_ui->value_text, NULL);
-
-    // SFX volume
     sfRenderWindow_drawRectangleShape(window, vol_ui->sfx_minus.rect, NULL);
     sfRenderWindow_drawText(window, vol_ui->sfx_minus.text, NULL);
     sfRenderWindow_drawRectangleShape(window, vol_ui->sfx_plus.rect, NULL);
@@ -119,13 +103,10 @@ void render_sensitivity_menu(game_t *game)
         sfRenderWindow_drawRectangleShape(window, sens_ui->panel, NULL);
     if (sens_ui->title)
         sfRenderWindow_drawText(window, sens_ui->title, NULL);
-
     sfRenderWindow_drawRectangleShape(window, sens_ui->minus.rect, NULL);
     sfRenderWindow_drawText(window, sens_ui->minus.text, NULL);
-
     sfRenderWindow_drawRectangleShape(window, sens_ui->plus.rect, NULL);
     sfRenderWindow_drawText(window, sens_ui->plus.text, NULL);
-
     if (sens_ui->value_text)
         sfRenderWindow_drawText(window, sens_ui->value_text, NULL);
 }

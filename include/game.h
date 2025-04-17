@@ -148,8 +148,10 @@ typedef struct game_variable {
     int sanity;
     int stamina;
     sfRenderWindow *window;
+    sfVector2u size_window;
     sfEvent event;
     sfClock *click_clock;
+    sfClock *event_clock;
 } game_variable_t;
 
 typedef struct button_s {
@@ -356,17 +358,16 @@ typedef struct {
 } enemy_t;
 
 typedef struct event {
-    sfVector2i position;
     event_type_t type;
     void *data;
-    bool triggered;
+    float delay;
     struct event *next;
 } event_t;
 
 typedef struct {
     game_state_t current_level;
     enemy_t *enemies;
-    event_t *events;
+    // event_t *events;
     // objective_list_t objectives;
     is_special_room_t is_player_is_in_sp_room;
 } level_t;
@@ -389,6 +390,7 @@ typedef struct {
     settings_t settings;
     game_state_t level;
     ui_manager_t ui;
+    event_t *events_manager;
     narrative_manager_t narrative;
     game_variable_t game_variable;
     all_sound_effects_t sound_effects;
@@ -439,6 +441,9 @@ void init_sound(game_t *game);
 void init_resolution_menu(game_t *game);
 void init_volume_menu(game_t *game);
 void init_sensitivity_menu(game_t *game);
+void init_ui(game_t *game);
+sfRenderWindow *init_window(unsigned int width,
+    unsigned int height, const char *title);
 
 // Step 02 - Raycasting
 void cast_all_rays(sfRenderWindow *window, player_t *player);
@@ -457,6 +462,8 @@ void update_player(player_t *player);
 int get_map_coo(int map_y, int map_x);
 
 // Step 05 - Check_if_event_finished
+void check_event_list(game_t *game);
+void create_and_add_event(game_t *game, void *data, float delay, event_type_t type);
 int is_event_1_is_finished(void *game);
 int is_event_2_is_finished(void *game);
 int is_event_3_is_finished(void *game);
@@ -466,5 +473,9 @@ int is_event_6_is_finished(void *game);
 
 // Step 06 - User interaction
 int click_on_button(game_t *game);
+
+// Step 07 - Destroy
+
+void destroy_all_ui_menus(game_t *game);
 
 #endif /* _WOLF_ */
