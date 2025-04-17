@@ -25,14 +25,10 @@ void render_main_menu(game_t *game)
 
     if (menu->title)
         sfRenderWindow_drawText(window, menu->title, NULL);
-
-    // Affiche les boutons (Play, Settings, Quit)
     sfRenderWindow_drawRectangleShape(window, menu->play.rect, NULL);
     sfRenderWindow_drawText(window, menu->play.text, NULL);
-
     sfRenderWindow_drawRectangleShape(window, menu->settings.rect, NULL);
     sfRenderWindow_drawText(window, menu->settings.text, NULL);
-
     sfRenderWindow_drawRectangleShape(window, menu->quit.rect, NULL);
     sfRenderWindow_drawText(window, menu->quit.text, NULL);
 }

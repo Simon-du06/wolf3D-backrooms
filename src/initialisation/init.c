@@ -13,7 +13,8 @@ sfRenderWindow *init_window(unsigned int width,
     sfRenderWindow *window;
     sfVideoMode video_mode = (sfVideoMode) {width, height, 32};
 
-    window = sfRenderWindow_create(video_mode, title, sfResize | sfClose, NULL);
+    window = sfRenderWindow_create(video_mode, title,
+        sfResize | sfClose, NULL);
     sfRenderWindow_setFramerateLimit(window, 60);
     return window;
 }
@@ -42,7 +43,8 @@ void init_game_variable(game_t *game)
 {
     game->game_variable = (game_variable_t){0};
     game->game_variable.size_window = (sfVector2u){WINDOW_X, WINDOW_Y};
-    game->game_variable.window = init_window(game->game_variable.size_window.x, game->game_variable.size_window.y, "wolf3d");
+    game->game_variable.window = init_window(game->game_variable.size_window.x,
+        game->game_variable.size_window.y, "wolf3d");
     game->game_variable.event = (sfEvent){0};
     game->game_variable.health = 100;
     game->game_variable.stamina = 100;

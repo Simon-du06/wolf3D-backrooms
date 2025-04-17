@@ -21,14 +21,15 @@ static void add_event_to_end(event_t **head, event_t *new_event)
     temp->next = new_event;
 }
 
-void create_and_add_event(game_t *game, void *data, float delay, event_type_t type)
+void create_and_add_event(game_t *game,
+    void *data, float delay, event_type_t type)
 {
     event_t *new_event = malloc(sizeof(event_t));
+
     new_event->data = data;
     new_event->delay = delay;
     new_event->type = type;
     new_event->next = NULL;
-
     if (game->events_manager == NULL) {
         game->events_manager = new_event;
     } else {

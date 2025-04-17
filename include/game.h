@@ -231,6 +231,18 @@ typedef struct all_sound_effect {
 // ─────────────────────────────────────────────────────
 
 typedef struct {
+    float width;        // Largeur du panel
+    float height;       // Hauteur du panel
+    float x;            // Position X
+    float y;            // Position Y 
+    float title_y;      // Position Y du titre
+    unsigned int title_size;  // Taille du texte du titre
+    const char *title_text;   // Texte du titre
+    sfFont *font;       // Police utilisée
+    sfVector2u win_size; // Taille de la fenêtre
+} panel_info_t;
+
+typedef struct {
     sfTexture *wall_textures[NB_WALL_TYPES];
     sfFont *main_font;
 } assets_t;
@@ -450,10 +462,9 @@ button_t create_button(sfVector2i pos, sfVector2i vector, char *msg,
 void init_settings(game_t *game);
 void init_texture(sfSprite **sprite, sfTexture **texture,
     const char *path, sfRenderWindow *window);
-void setup_panel(sfRectangleShape **panel, sfVector2u win_size,
-    float width_ratio, float height_ratio);
-void setup_title(sfText **title, const char *text, sfFont *font,
-    sfVector2u win_size, float title_y, unsigned int size_div);
+void setup_panel(sfRectangleShape **panel, panel_info_t *info);
+void setup_title(sfText **title, panel_info_t *info);
+panel_info_t create_panel_info(game_t *game, sfVector2f ratio, const char *title_text, unsigned int size_div);
 
 /* Menu initialization functions */
 void init_resolution_menu(game_t *game);
@@ -482,7 +493,8 @@ int get_map_coo(int map_y, int map_x);
 
 // Step 05 - Check_if_event_finished
 void check_event_list(game_t *game);
-void create_and_add_event(game_t *game, void *data, float delay, event_type_t type);
+void create_and_add_event(game_t *game, void *data,
+    float delay, event_type_t type);
 int is_event_1_is_finished(void *game);
 int is_event_2_is_finished(void *game);
 int is_event_3_is_finished(void *game);

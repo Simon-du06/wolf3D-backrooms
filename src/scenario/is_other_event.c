@@ -9,6 +9,5 @@
 
 int is_event_6_is_finished(void *game)
 {
-    // Implement the logic to check if event 6 is finished
     return 0;
 }

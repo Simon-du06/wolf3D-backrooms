@@ -7,7 +7,8 @@
 
 #include "game.h"
 
-static void add_node_at_end(narrative_event_t **head, narrative_event_t *new_node)
+static void add_node_at_end(narrative_event_t **head,
+    narrative_event_t *new_node)
 {
     narrative_event_t *temp = *head;
 
@@ -33,6 +34,7 @@ static void first_quest(game_t *game)
 static void second_quest(game_t *game)
 {
     narrative_event_t *quest = malloc(sizeof(narrative_event_t));
+
     quest->type = INSPECT_THE_ELEVATOR;
     quest->data = NULL;
     quest->is_event_finished = is_event_2_is_finished;
@@ -43,6 +45,7 @@ static void second_quest(game_t *game)
 static void third_quest(game_t *game)
 {
     narrative_event_t *quest = malloc(sizeof(narrative_event_t));
+
     quest->type = FIND_THE_BOOK;
     quest->data = NULL;
     quest->is_event_finished = is_event_3_is_finished;
@@ -53,6 +56,7 @@ static void third_quest(game_t *game)
 static void fourth_quest(game_t *game)
 {
     narrative_event_t *quest = malloc(sizeof(narrative_event_t));
+
     quest->type = GET_BACK_TO_THE_ELEVATOR;
     quest->data = NULL;
     quest->is_event_finished = is_event_4_is_finished;
@@ -63,6 +67,7 @@ static void fourth_quest(game_t *game)
 static void fifth_quest(game_t *game)
 {
     narrative_event_t *quest = malloc(sizeof(narrative_event_t));
+
     quest->type = FIND_THE_ENGRENAGE;
     quest->data = NULL;
     quest->is_event_finished = is_event_5_is_finished;
@@ -73,6 +78,7 @@ static void fifth_quest(game_t *game)
 static void sixth_quest(game_t *game)
 {
     narrative_event_t *quest = malloc(sizeof(narrative_event_t));
+
     quest->type = FIND_THE_ENGRENAGE_POOL;
     quest->data = NULL;
     quest->is_event_finished = is_event_6_is_finished;
@@ -100,8 +106,6 @@ void add_quest_to_narrative(game_t *game, int quest_id)
         break;
     case 4:
         sixth_quest(game);
-        break;
-    default:
         break;
     }
 }

@@ -20,7 +20,8 @@ int main(int ac, char **av)
     if (!game)
         return 84;
     while (sfRenderWindow_isOpen(game->game_variable.window)) {
-        analyse_events(game->game_variable.window, &game->game_variable.event, game);
+        analyse_events(game->game_variable.window,
+            &game->game_variable.event, game);
         update_player(game->player);
         render(game);
     }

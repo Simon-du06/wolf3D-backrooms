@@ -9,5 +9,6 @@
 
 void init_sound(game_t *game)
 {
-    game->sound_effects.click = sfMusic_createFromFile("./assets/music/click.mp3");
+    game->sound_effects.click =
+        sfMusic_createFromFile("./assets/music/click.mp3");
 }

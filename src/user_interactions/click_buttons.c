@@ -55,13 +55,12 @@ int main_menu_button(game_t *game)
 {
     sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(
         game->game_variable.window);
-    button_t *buttons[] = {&game->ui.main_menu.play, &game->ui.main_menu.settings,
-        &game->ui.main_menu.quit, NULL};
+    button_t *buttons[] = {&game->ui.main_menu.play,
+        &game->ui.main_menu.settings, &game->ui.main_menu.quit, NULL};
     void (*ptr[])(game_t *) = {start_game, open_settings, quit_game};
     sfFloatRect button_bounds;
-    int i;
 
-    for (i = 0; buttons[i]; i++) {
+    for (int i = 0; buttons[i]; i++) {
         button_bounds = sfRectangleShape_getGlobalBounds(buttons[i]->rect);
         if (sfFloatRect_contains(&button_bounds, mouse_pos.x, mouse_pos.y)) {
             sfMusic_play(game->sound_effects.click);
@@ -82,9 +81,8 @@ static int click_on_button_settings(game_t *game)
     void (*ptr[])(game_t *) = {open_volume_menu, open_sensitivity_menu,
         open_resolution_menu, back_to_main_menu};
     sfFloatRect button_bounds;
-    int i;
 
-    for (i = 0; buttons[i]; i++) {
+    for (int i = 0; buttons[i]; i++) {
         button_bounds = sfRectangleShape_getGlobalBounds(buttons[i]->rect);
         if (sfFloatRect_contains(&button_bounds, mouse_pos.x, mouse_pos.y)) {
             sfMusic_play(game->sound_effects.click);
@@ -105,6 +103,19 @@ static void update_volume_values(game_t *game)
     sfText_setString(game->ui.volume_ui.sfx_value_text, buffer);
 }
 
+static void update_volume(game_t *game, int i)
+{
+    if (i == 0 && game->settings.music_volume < 100)
+        game->settings.music_volume += 5;
+    if (i == 1 && game->settings.music_volume > 0)
+        game->settings.music_volume -= 5;
+    if (i == 2 && game->settings.sfx_volume < 100)
+        game->settings.sfx_volume += 5;
+    if (i == 3 && game->settings.sfx_volume > 0)
+        game->settings.sfx_volume -= 5;
+    update_volume_values(game);
+}
+
 static int click_on_button_volume(game_t *game)
 {
     sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(
@@ -117,20 +128,24 @@ static int click_on_button_volume(game_t *game)
     for (i = 0; buttons[i]; i++) {
         button_bounds = sfRectangleShape_getGlobalBounds(buttons[i]->rect);
         if (sfFloatRect_contains(&button_bounds, mouse_pos.x, mouse_pos.y)) {
-            if (i == 0 && game->settings.music_volume < 100)
-                game->settings.music_volume += 5;
-            if (i == 1 && game->settings.music_volume > 0)
-                game->settings.music_volume -= 5;
-            if (i == 2 && game->settings.sfx_volume < 100)
-                game->settings.sfx_volume += 5;
-            if (i == 3 && game->settings.sfx_volume > 0)
-                game->settings.sfx_volume -= 5;
-            update_volume_values(game);
+            update_volume(game, i);
             sfMusic_play(game->sound_effects.click);
             return 1;
         }
     }
     return 0;
+}
+
+static void update_sensitivity_value(game_t *game, int i)
+{
+    char buffer[8];
+
+    if (i == 0 && game->settings.mouse_sensitivity < 10.0f)
+        game->settings.mouse_sensitivity += 0.1f;
+    if (i == 1 && game->settings.mouse_sensitivity > 0.1f)
+        game->settings.mouse_sensitivity -= 0.1f;
+    snprintf(buffer, sizeof(buffer), "%.1f", game->settings.mouse_sensitivity);
+    sfText_setString(game->ui.sensitivity_ui.value_text, buffer);
 }
 
 static int click_on_button_sensitivity(game_t *game)
@@ -141,18 +156,11 @@ static int click_on_button_sensitivity(game_t *game)
         &game->ui.sensitivity_ui.minus, NULL};
     sfFloatRect button_bounds;
     char buffer[8];
-    int i;
 
-    for (i = 0; buttons[i]; i++) {
+    for (int i = 0; buttons[i]; i++) {
         button_bounds = sfRectangleShape_getGlobalBounds(buttons[i]->rect);
         if (sfFloatRect_contains(&button_bounds, mouse_pos.x, mouse_pos.y)) {
-            if (i == 0 && game->settings.mouse_sensitivity < 10.0f)
-                game->settings.mouse_sensitivity += 0.1f;
-            if (i == 1 && game->settings.mouse_sensitivity > 0.1f)
-                game->settings.mouse_sensitivity -= 0.1f;
-            snprintf(buffer, sizeof(buffer), "%.1f",
-                game->settings.mouse_sensitivity);
-            sfText_setString(game->ui.sensitivity_ui.value_text, buffer);
+            update_sensitivity_value(game, i);
             sfMusic_play(game->sound_effects.click);
             return 1;
         }
@@ -160,8 +168,12 @@ static int click_on_button_sensitivity(game_t *game)
     return 0;
 }
 
-static void apply_resolution(game_t *game, sfVector2u new_size)
+static void apply_resolution(game_t *game, sfVector2u new_size, int i)
 {
+    if (i == 0)
+        new_size = (sfVector2u){1920, 1080};
+    else if (i == 1)
+        new_size = (sfVector2u){800, 600};
     sfRenderWindow_destroy(game->game_variable.window);
     game->game_variable.window = init_window(new_size.x, new_size.y, "wolf3d");
     game->game_variable.size_window = sfRenderWindow_getSize(
@@ -178,17 +190,11 @@ static int click_on_button_resolution(game_t *game)
         &game->ui.resolution_ui.res_800, NULL};
     sfVector2u new_size = {0, 0};
     sfFloatRect button_bounds;
-    int i;
 
-    for (i = 0; buttons[i]; i++) {
+    for (int i = 0; buttons[i]; i++) {
         button_bounds = sfRectangleShape_getGlobalBounds(buttons[i]->rect);
         if (sfFloatRect_contains(&button_bounds, mouse_pos.x, mouse_pos.y)) {
-            if (i == 0)
-                new_size = (sfVector2u){1920, 1080};
-            else if (i == 1)
-                new_size = (sfVector2u){800, 600};
-            if (new_size.x != 0 && new_size.y != 0)
-                apply_resolution(game, new_size);
+            apply_resolution(game, new_size, i);
             sfMusic_play(game->sound_effects.click);
             return 1;
         }
