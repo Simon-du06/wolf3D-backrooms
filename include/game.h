@@ -30,6 +30,7 @@
     #define MAX_RAY_DISTANCE 512
     #define MAX_INVENTORY_ITEMS 10
     #define NB_WALL_TYPES 14
+    #define MINIMAP_SIZE 100
 
 // ─────────────────────────────────────────────────────
 // ▶ Enums

@@ -7,35 +7,54 @@
 
 #include "game.h"
 
+void append_minmap_wall(sfVertexArray *mini_map, player_t *player, 
+    int i , int j)
+{
+    sfVector2f offset;
+    sfVertex vertexi;
+    int view_range = 50;
+
+    offset.x = (i - (MINIMAP_SIZE / 2.0)) * ((2.0 * view_range) / MINIMAP_SIZE);
+    offset.y = (j - (MINIMAP_SIZE / 2.0)) * ((2.0 * view_range) / MINIMAP_SIZE);
+    vertexi.position = (sfVector2f){i, j};
+    if (is_wall(player->x + offset.x, player->y + offset.y))
+        vertexi.color = sfWhite;
+    else
+        vertexi.color = sfColor_fromRGBA(50, 50, 50, 150);
+    sfVertexArray_append(mini_map, vertexi);
+}
+
+void draw_player(sfRenderWindow *window, player_t *player)
+{
+    sfCircleShape *dot = sfCircleShape_create();
+    float size = 5;
+    sfVector2f pos = (sfVector2f) {MINIMAP_SIZE / 2, MINIMAP_SIZE / 2};
+    sfVertex line[2];
+
+    line[0].position = pos;
+    line[0].color = sfRed;
+    line[1].position = (sfVector2f) {pos.x + cos(player->angle) * 25,
+        pos.y + sin(player->angle) * 25};
+    line[1].color = sfRed;
+    sfCircleShape_setPosition(dot, (sfVector2f) {pos.x - size, pos.y - size});
+    sfCircleShape_setRadius(dot, size);
+    sfCircleShape_setFillColor(dot, sfRed);
+    sfRenderWindow_drawCircleShape(window, dot, NULL);
+    sfRenderWindow_drawPrimitives(window, line, 2, sfLines, NULL);
+    sfCircleShape_destroy(dot);
+}
+
 void display_minimap(sfRenderWindow *window, player_t *player)
 {
-    sfVertex vertexi;
     sfVertexArray *mini_map = sfVertexArray_create();
-    sfVector2f minim_pos = {0, 0};
-    sfVector2f rotation;
-    sfVector2f offset;
-    sfVector2f world;
-    int minim_size = 100;
-    int view_range = 50;
-    float scale = minim_size / view_range;
 
     sfVertexArray_setPrimitiveType(mini_map, sfPoints);
-    for (int i = 0; i < minim_size; i++) {
-        for (int j = 0; j < minim_size; j++) {
-            offset.x = (i - (minim_size / 2.0)) * ((2.0 * view_range) / minim_size);
-            offset.y = (j - (minim_size / 2.0)) * ((2.0 * view_range) / minim_size);
-            rotation.x = -offset.x * sin(-player->angle) - offset.y * cos(-player->angle);
-            rotation.y = offset.x * cos(-player->angle) - offset.y * sin(-player->angle);
-            world.x = player->x + rotation.x;
-            world.y = player->y + rotation.y;
-            vertexi.position = (sfVector2f){minim_pos.x + i, minim_pos.y + j};
-            if (is_wall(world.x, world.y))
-                vertexi.color = sfWhite;
-            else
-                vertexi.color = sfColor_fromRGBA(50, 50, 50, 150);
-            sfVertexArray_append(mini_map, vertexi);
+    for (int i = 0; i <= MINIMAP_SIZE; i++) {
+        for (int j = 0; j <= MINIMAP_SIZE; j++) {
+            append_minmap_wall(mini_map, player, i, j);
         }
     }
     sfRenderWindow_drawVertexArray(window, mini_map, NULL);
+    draw_player(window, player);
     sfVertexArray_destroy(mini_map);
 }
