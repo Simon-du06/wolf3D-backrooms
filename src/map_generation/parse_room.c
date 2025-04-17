@@ -10,6 +10,7 @@
 static char *create_room_filename(int room_number)
 {
     char *filename = malloc(100 * sizeof(char));
+
     if (filename == NULL)
         return NULL;
     sprintf(filename, "assets/rooms/room%d", room_number);
@@ -107,7 +108,8 @@ int **prepare_tile_data(FILE *file, int width, int height)
 int **parse_room_file(int i)
 {
     FILE *file;
-    int width, height;
+    int width;
+    int height;
     int **tiles = NULL;
 
     file = open_room_file(i);

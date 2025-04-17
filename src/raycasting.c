@@ -99,6 +99,20 @@ static void calculate_wall_rendering(float distance, float *wall_height, int *co
         *color = 0;
 }
 
+static void render_column_by_material(game_t *game, int x, float wall_height, int color, int material)
+{
+    switch (material) {
+        case 2:
+            render_wall_column(game->window, x, wall_height,
+                sfColor_fromRGB(color / 2, color / 2, color / 4));
+            break;
+        default:
+            render_wall_column(game->window, x, wall_height,
+                sfColor_fromRGB(color, color, 0));
+            break;
+    }
+}
+
 void cast_all_rays(game_t *game)
 {
     float increment_angle = (FOV / NUM_RAYS);
@@ -115,12 +129,7 @@ void cast_all_rays(game_t *game)
             ray_angle += 2 * M_PI;
         distance = cast_single_ray(game, ray_angle, &material);
         calculate_wall_rendering(distance, &wall_height, &color);
-        if (material == 2) {
-            render_wall_column(game->window, i * (WINDOW_X / NUM_RAYS), wall_height,
-                sfColor_fromRGB(color/3, color/3, color/6));
-        } else {
-            render_wall_column(game->window, i * (WINDOW_X / NUM_RAYS), wall_height,
-                sfColor_fromRGB(color, color, 0));
-        }
+        render_column_by_material(game, i * (WINDOW_X / NUM_RAYS), wall_height, color,
+            material);
     }
 }

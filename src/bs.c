@@ -61,7 +61,7 @@ void update_player(game_t *game, player_t *player)
     float tmp_x;
     float tmp_y;
 
-    if (sfKeyboard_isKeyPressed(sfKeyZ) || 
+    if (sfKeyboard_isKeyPressed(sfKeyZ) ||
     sfKeyboard_isKeyPressed(sfKeyUp)) {
         tmp_x = player->x + move_speed * cos(player->angle);
         tmp_y = player->y + move_speed * sin(player->angle);
@@ -81,7 +81,7 @@ void update_player(game_t *game, player_t *player)
     if (sfKeyboard_isKeyPressed(sfKeyQ) ||
     sfKeyboard_isKeyPressed(sfKeyLeft))
         player->angle -= rotation_speed;
-    else if (sfKeyboard_isKeyPressed(sfKeyD) || 
+    else if (sfKeyboard_isKeyPressed(sfKeyD) ||
     sfKeyboard_isKeyPressed(sfKeyRight))
         player->angle += rotation_speed;
 }

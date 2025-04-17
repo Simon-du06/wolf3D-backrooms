@@ -36,7 +36,7 @@ int get_map_material(room_manager_t *manager, int map_y, int map_x)
     }
     map_u *= 0.5;
     map_v *= 0.5;
-    rotate(map_u, map_v, M_PI / 4.0, &map_u, &map_v);
+    rotate((sfVector2f) {map_u, map_v}, M_PI / 4.0, &map_u, &map_v);
     cell = maze(map_u, map_v) * 4.0;
     return ((int)cell) % 2;
 }

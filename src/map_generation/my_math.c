@@ -28,11 +28,11 @@ float fract(float x)
     return x - floor(x);
 }
 
-void rotate(float x, float y, float angle, float *result_x, float *result_y)
+void rotate(sfVector2f vec, float angle, float *result_x, float *result_y)
 {
     float c = cos(angle);
     float s = sin(angle);
 
-    *result_x = x * c - y * s;
-    *result_y = x * s + y * c;
+    *result_x = vec.x * c - vec.y * s;
+    *result_y = vec.x * s + vec.y * c;
 }

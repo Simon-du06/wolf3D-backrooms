@@ -34,7 +34,7 @@
     #define MAX_RAY_DISTANCE 2048
     #define MAX_INVENTORY_ITEMS 10
     #define NB_WALL_TYPES 14
-    #define ROOM_PROBAB 4 // higher = less rooms
+    #define ROOM_PROBAB 10 // higher = less rooms
     #define ROOM_SIZE 16
     #define GOD_MODE 0
 
@@ -160,7 +160,7 @@ typedef struct objective_step {
     struct objective_step *next;
 } objective_step_t;
 
-typedef struct objective{
+typedef struct objective {
     char *title;
     bool is_main_objective;
     char *required_item;
@@ -369,7 +369,7 @@ float dot(float x, float y, float a, float b);
 float noise(float x, float y);
 float sign_norm(float x);
 float fract(float x);
-void rotate(float x, float y, float angle, float *result_x, float *result_y);
+void rotate(sfVector2f vec, float angle, float *result_x, float *result_y);
 int **parse_room_file(int i);
 
 // Room Manager
