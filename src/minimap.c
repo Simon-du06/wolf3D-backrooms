@@ -7,15 +7,15 @@
 
 #include "game.h"
 
-void append_minmap_wall(sfVertexArray *mini_map, player_t *player, 
-    int i , int j)
+void append_minmap_wall(sfVertexArray *mini_map, player_t *player,
+    int i, int j)
 {
     sfVector2f offset;
     sfVertex vertexi;
     int view_range = 50;
 
-    offset.x = (i - (MINIMAP_SIZE / 2.0)) * ((2.0 * view_range) / MINIMAP_SIZE);
-    offset.y = (j - (MINIMAP_SIZE / 2.0)) * ((2.0 * view_range) / MINIMAP_SIZE);
+    offset.x = (i - (MINIMAP_SIZE / 2.0)) * ((2 * view_range) / MINIMAP_SIZE);
+    offset.y = (j - (MINIMAP_SIZE / 2.0)) * ((2 * view_range) / MINIMAP_SIZE);
     vertexi.position = (sfVector2f){i, j};
     if (is_wall(player->x + offset.x, player->y + offset.y))
         vertexi.color = sfWhite;

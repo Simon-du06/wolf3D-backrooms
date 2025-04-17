@@ -149,7 +149,7 @@ typedef struct objective_step {
     struct objective_step *next;
 } objective_step_t;
 
-typedef struct objective{
+typedef struct objective {
     char *title;
     bool is_main_objective;
     char *required_item;
