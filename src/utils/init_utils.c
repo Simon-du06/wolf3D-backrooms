@@ -15,11 +15,12 @@ sfVector2f get_central_pos(sfRenderWindow *window, int size_of_text, float offse
     return (sfVector2f){x, y};
 }
 
-void init_text(sfText **text, char *string, sfFont *font)
+void init_text(sfText **text, const char *string, sfFont *font)
 {
     *text = sfText_create();
-    sfText_setFont(*text, font);
     sfText_setString(*text, string);
+    sfText_setFont(*text, font);
+    sfText_setColor(*text, sfWhite);
 }
 
 int size_scaled(sfRenderWindow *window)

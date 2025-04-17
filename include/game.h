@@ -420,7 +420,7 @@ void my_free(void *ptr);
 // ─────────────────────────────────────────────────────
 
 // Step 00 - Utilities
-void init_text(sfText **text, char *string, sfFont *font);
+void init_text(sfText **text, const char *string, sfFont *font);
 button_t create_button(sfVector2i pos, sfVector2i vector, char *msg,
     game_t *game);
 sfVector2f get_central_pos(sfRenderWindow *window, int size, float offset);
@@ -444,6 +444,25 @@ void init_sensitivity_menu(game_t *game);
 void init_ui(game_t *game);
 sfRenderWindow *init_window(unsigned int width,
     unsigned int height, const char *title);
+
+button_t create_button(sfVector2i pos, sfVector2i vector, char *msg,
+    game_t *game);
+void init_settings(game_t *game);
+void init_texture(sfSprite **sprite, sfTexture **texture,
+    const char *path, sfRenderWindow *window);
+void setup_panel(sfRectangleShape **panel, sfVector2u win_size,
+    float width_ratio, float height_ratio);
+void setup_title(sfText **title, const char *text, sfFont *font,
+    sfVector2u win_size, float title_y, unsigned int size_div);
+
+/* Menu initialization functions */
+void init_resolution_menu(game_t *game);
+void init_settings_ui(game_t *game);
+void init_volume_menu(game_t *game);
+void init_sensitivity_menu(game_t *game);
+void init_main_menu(game_t *game);
+void init_some_button(game_t *game);
+void init_other_button(game_t *game);
 
 // Step 02 - Raycasting
 void cast_all_rays(sfRenderWindow *window, player_t *player);
