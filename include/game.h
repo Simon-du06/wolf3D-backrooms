@@ -35,7 +35,11 @@
     #define MAX_RAY_DISTANCE 2048
     #define MAX_INVENTORY_ITEMS 10
     #define NB_WALL_TYPES 14
-    #define MINIMAP_SIZE 100
+
+    //minimap
+    #define MINIMAP_SIZE 200
+    #define VIEW_RANGE 8
+
     #define ROOM_PROBAB 10 // higher = less rooms
     #define ROOM_SIZE 16
     #define GOD_MODE 0
