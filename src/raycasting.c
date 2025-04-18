@@ -22,23 +22,29 @@ static void init_dda_params(player_t *player, float *ray_dir,
     params->delta_dist_y = (ray_dir[1] == 0) ? 1e30 : fabs(1 / ray_dir[1]);
     if (ray_dir[0] < 0) {
         params->step_x = -1;
-        params->side_dist_x = ((player->x / TILE_SIZE) - params->map_x) * params->delta_dist_x;
+        params->side_dist_x = ((player->x / TILE_SIZE) -
+            params->map_x) * params->delta_dist_x;
     } else {
         params->step_x = 1;
-        params->side_dist_x = (params->map_x + 1.0 - (player->x / TILE_SIZE)) * params->delta_dist_x;
+        params->side_dist_x = (params->map_x + 1.0 -
+            (player->x / TILE_SIZE)) * params->delta_dist_x;
     }
     if (ray_dir[1] < 0) {
         params->step_y = -1;
-        params->side_dist_y = ((player->y / TILE_SIZE) - params->map_y) * params->delta_dist_y;
+        params->side_dist_y = ((player->y / TILE_SIZE) -
+            params->map_y) * params->delta_dist_y;
     } else {
         params->step_y = 1;
-        params->side_dist_y = (params->map_y + 1.0 - (player->y / TILE_SIZE)) * params->delta_dist_y;
+        params->side_dist_y = (params->map_y + 1.0 -
+            (player->y / TILE_SIZE)) * params->delta_dist_y;
     }
 }
 
-static int perform_dda(dda_params_t *params, int *side)
+static int perform_dda(room_manager_t *room_manager, dda_params_t *params,
+    int *side)
 {
     int hit = 0;
+    int material_type = 0;
 
     while (hit == 0) {
         if (params->side_dist_x < params->side_dist_y) {
@@ -50,14 +56,18 @@ static int perform_dda(dda_params_t *params, int *side)
             params->map_y += params->step_y;
             *side = 1;
         }
-        if (is_wall(params->map_x * TILE_SIZE, params->map_y * TILE_SIZE))
-            hit = 1;
+        hit = is_wall(room_manager, params->map_x * TILE_SIZE,
+            params->map_y * TILE_SIZE);
+        if (hit) {
+            material_type =
+                get_map_material(room_manager, params->map_y, params->map_x);
+        }
         if ((params->map_x < 0 || params->map_y < 0) ||
             (params->side_dist_x * TILE_SIZE > MAX_RAY_DISTANCE &&
                 params->side_dist_y * TILE_SIZE > MAX_RAY_DISTANCE))
             break;
     }
-    return hit;
+    return material_type;
 }
 
 float calculate_wall_distance(player_t *player, dda_params_t *params, int side,
@@ -74,45 +84,62 @@ float calculate_wall_distance(player_t *player, dda_params_t *params, int side,
     return perp_wall_dist * TILE_SIZE * cos(ray_angle - player->angle);
 }
 
-float cast_single_ray(player_t *player, float ray_angle,
-    sfRenderWindow *window)
+float cast_single_ray(game_t *game, float ray_angle, int *material)
 {
     float ray_dir[2];
     dda_params_t params;
     int side;
 
     init_ray_direction(ray_angle, ray_dir);
-    init_dda_params(player, ray_dir, &params);
-    perform_dda(&params, &side);
-    return calculate_wall_distance(player, &params, side, ray_dir, ray_angle);
+    init_dda_params(game->player, ray_dir, &params);
+    *material = perform_dda(game->room_manager, &params, &side);
+    return calculate_wall_distance(game->player, &params, side,
+        ray_dir, ray_angle);
 }
 
-static void calculate_wall_rendering(float distance, float *wall_height, int *color)
+static void calculate_wall_rendering(float distance, float *wall_height,
+    int *color)
 {
     if (distance < 1.0f)
         distance = 1.0f;
     *wall_height = (WINDOW_X / distance) * TILE_SIZE;
-    *color = 255 - (distance / 2 < 200 - 56 ? distance / 2 : 200 - 56);
+    *color = 255 - (distance / 8 < 200 - 56 ? distance / 8 : 200 - 56);
     if (*color < 0)
         *color = 0;
 }
 
-void cast_all_rays(sfRenderWindow *window, player_t *player)
+static void render_column_by_material(game_t *game, int x, float wall_height,
+    int color, int material)
+{
+    switch (material) {
+        case 2:
+            render_wall_column(game->window, x, wall_height,
+                sfColor_fromRGB(color / 2, color / 2, color / 4));
+            break;
+        default:
+            render_wall_column(game->window, x, wall_height,
+                sfColor_fromRGB(color, color, 0));
+            break;
+    }
+}
+
+void cast_all_rays(game_t *game)
 {
     float increment_angle = (FOV / NUM_RAYS);
-    float start_angle = player->angle - (FOV / 2);
+    float start_angle = game->player->angle - (FOV / 2);
     float ray_angle;
     float wall_height;
     float distance;
     int color;
+    int material;
 
     for (int i = 0; i < NUM_RAYS; i++) {
         ray_angle = fmod(start_angle + (i * increment_angle), 2 * M_PI);
         if (ray_angle < 0)
             ray_angle += 2 * M_PI;
-        distance = cast_single_ray(player, ray_angle, window);
+        distance = cast_single_ray(game, ray_angle, &material);
         calculate_wall_rendering(distance, &wall_height, &color);
-        render_wall_column(window, i * (WINDOW_X / NUM_RAYS), wall_height,
-            sfColor_fromRGB(color, color, 0));
+        render_column_by_material(game, i * (WINDOW_X / NUM_RAYS), wall_height,
+        color, material);
     }
 }

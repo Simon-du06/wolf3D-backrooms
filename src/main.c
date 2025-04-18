@@ -12,56 +12,35 @@ static void close_window(sfRenderWindow *window)
     sfRenderWindow_close(window);
 }
 
-static void analyse_events(sfRenderWindow *window, sfEvent *event)
+static void analyse_events(game_t *game)
 {
-    while (sfRenderWindow_pollEvent(window, event)) {
-        if (event->type == sfEvtClosed)
-            close_window(window);
+    while (sfRenderWindow_pollEvent(game->window, &game->event)) {
+        if (game->event.type == sfEvtClosed)
+            close_window(game->window);
     }
     if (sfKeyboard_isKeyPressed(sfKeyEscape))
-        close_window(window);
+        close_window(game->window);
 }
 
-sfRenderWindow *init_window(unsigned int width,
-    unsigned int height, const char *title)
+static void render(game_t *game)
 {
-    sfRenderWindow *window;
-    sfVideoMode video_mode = (sfVideoMode) {width, height, 32};
-
-    window = sfRenderWindow_create(video_mode, title, sfDefaultStyle, NULL);
-    sfRenderWindow_setFramerateLimit(window, 60);
-    return window;
-}
-
-void cleanup(sfRenderWindow *window, player_t *player)
-{
-    free(player);
-    sfRenderWindow_destroy(window);
-}
-
-void render(sfRenderWindow *window, player_t *player)
-{
-    sfRenderWindow_clear(window, sfBlack);
-    draw_floor_and_ceiling(window);
-    cast_all_rays(window, player);
-    display_minimap(window, player);
-    sfRenderWindow_display(window);
+    sfRenderWindow_clear(game->window, sfBlack);
+    draw_floor_and_ceiling(game->window);
+    cast_all_rays(game);
+    sfRenderWindow_display(game->window);
 }
 
 int main(int ac, char **av)
 {
-    sfRenderWindow *window = init_window(WINDOW_X, WINDOW_Y, "wolf3d");
-    sfEvent event;
-    player_t *player = malloc(sizeof(player_t));
+    game_t game;
 
-    if (!player)
+    if (!init_game(&game))
         return 84;
-    init_player(player);
-    while (sfRenderWindow_isOpen(window)) {
-        analyse_events(window, &event);
-        update_player(player);
-        render(window, player);
+    while (sfRenderWindow_isOpen(game.window)) {
+        analyse_events(&game);
+        update_player(&game, game.player);
+        render(&game);
     }
-    cleanup(window, player);
+    destroy_game(&game);
     return 0;
 }
