@@ -7,44 +7,19 @@
 
 #include "game.h"
 
-static sfRenderWindow *init_window(unsigned int width,
-    unsigned int height, const char *title)
-{
-    sfRenderWindow *window;
-    sfVideoMode video_mode = (sfVideoMode) {width, height, 32};
-
-    window = sfRenderWindow_create(video_mode, title, sfDefaultStyle, NULL);
-    sfRenderWindow_setFramerateLimit(window, 60);
-    return window;
-}
-
 void destroy_game(game_t *game)
 {
     if (!game)
         return;
     destroy_room_manager(game->room_manager);
+    destroy_all_ui_menus(game);
     free(game->player);
-    sfRenderWindow_destroy(game->window);
+    sfRenderWindow_destroy(game->game_variable.window);
 }
 
-int init_game(game_t *game)
+void init_player(player_t *player)
 {
-    game->window = init_window(WINDOW_X, WINDOW_Y, "wolf3d");
-    if (!game->window)
-        return 0;
-    game->player = malloc(sizeof(player_t));
-    if (!game->player) {
-        sfRenderWindow_destroy(game->window);
-        return 0;
-    }
-    init_player(game->player);
-    game->room_manager = create_room_manager();
-    if (!game->room_manager || !load_all_rooms(game->room_manager)) {
-        free(game->player);
-        sfRenderWindow_destroy(game->window);
-        return 0;
-    }
-    game->map = NULL;
-    game->level = MAIN_MENU;
-    return 1;
+    player->x = 1000.5 * TILE_SIZE;
+    player->y = 1000.5 * TILE_SIZE;
+    player->angle = 0;
 }

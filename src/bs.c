@@ -7,13 +7,6 @@
 
 #include "game.h"
 
-void init_player(player_t *player)
-{
-    player->x = 1000.5 * TILE_SIZE;
-    player->y = 1000.5 * TILE_SIZE;
-    player->angle = 0;
-}
-
 int is_wall(room_manager_t *manager, int x, int y)
 {
     int map_x = x / TILE_SIZE;
@@ -22,11 +15,12 @@ int is_wall(room_manager_t *manager, int x, int y)
     return get_map_material(manager, map_y, map_x);
 }
 
-void draw_floor_and_ceiling(sfRenderWindow *window)
+void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game)
 {
     sfRectangleShape *ceiling = sfRectangleShape_create();
     sfRectangleShape *floor = sfRectangleShape_create();
-    sfVector2f size = {WINDOW_X, WINDOW_Y / 2};
+    sfVector2f size = {game->game_variable.size_window.x,
+        game->game_variable.size_window.y / 2};
 
     sfRectangleShape_setFillColor(ceiling, sfColor_fromRGB(150, 150, 0));
     sfRectangleShape_setSize(ceiling, size);
@@ -43,9 +37,10 @@ void draw_floor_and_ceiling(sfRenderWindow *window)
 void render_wall_column(sfRenderWindow *window, int column, float wall_height,
     sfColor color)
 {
-    float start_y = (WINDOW_Y - wall_height) / 2;
+    sfVector2u size = sfRenderWindow_getSize(window);
+    float start_y = (size.y - wall_height) / 2;
     sfRectangleShape *line = sfRectangleShape_create();
-    float column_width = WINDOW_X / NUM_RAYS;
+    float column_width = size.x / NUM_RAYS;
 
     sfRectangleShape_setPosition(line, (sfVector2f) {column, start_y});
     sfRectangleShape_setSize(line, (sfVector2f){column_width, wall_height});

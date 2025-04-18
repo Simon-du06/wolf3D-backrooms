@@ -56,7 +56,7 @@ void display_minimap(game_t *game)
             append_minmap_wall(mini_map, game, i, j);
         }
     }
-    sfRenderWindow_drawVertexArray(game->window, mini_map, NULL);
-    draw_player(game->window, game->player);
+    sfRenderWindow_drawVertexArray(game->game_variable.window, mini_map, NULL);
+    draw_player(game->game_variable.window, game->player);
     sfVertexArray_destroy(mini_map);
 }

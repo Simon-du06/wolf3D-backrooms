@@ -7,41 +7,18 @@
 
 #include "game.h"
 
-static void close_window(sfRenderWindow *window)
-{
-    sfRenderWindow_close(window);
-}
-
-static void analyse_events(game_t *game)
-{
-    while (sfRenderWindow_pollEvent(game->window, &game->event)) {
-        if (game->event.type == sfEvtClosed)
-            close_window(game->window);
-    }
-    if (sfKeyboard_isKeyPressed(sfKeyEscape))
-        close_window(game->window);
-}
-
-static void render(game_t *game)
-{
-    sfRenderWindow_clear(game->window, sfBlack);
-    draw_floor_and_ceiling(game->window);
-    cast_all_rays(game);
-    display_minimap(game);
-    sfRenderWindow_display(game->window);
-}
-
 int main(int ac, char **av)
 {
-    game_t game;
+    game_t *game = init_game();
 
-    if (!init_game(&game))
+    if (!game)
         return 84;
-    while (sfRenderWindow_isOpen(game.window)) {
-        analyse_events(&game);
-        update_player(&game, game.player);
-        render(&game);
+    while (sfRenderWindow_isOpen(game->game_variable.window)) {
+        analyse_events(game->game_variable.window,
+            &game->game_variable.event, game);
+        update_player(game, game->player);
+        render(game);
     }
-    destroy_game(&game);
+    destroy_game(game);
     return 0;
 }

@@ -9,6 +9,13 @@ NAME	= 	wolf3d
 
 SRCS	=	$(wildcard ./src/*.c)
 SRCS	+=	$(wildcard ./src/map_generation/*.c)
+SRCS	+=	$(wildcard ./src/initialisation/*.c)
+SRCS	+=	$(wildcard ./src/display/*.c)
+SRCS	+=	$(wildcard ./src/scenario/*.c)
+SRCS	+=	$(wildcard ./src/utils/*.c)
+SRCS	+=	$(wildcard ./src/user_interactions/*.c)
+SRCS	+=	$(wildcard ./src/my_malloc/*.c)
+SRCS	+=	$(wildcard ./src/destroy/*.c)
 # SRCS	=	$(wildcard ./src/tests/*.c)
 # SRCS	+=	$(wildcard ./src/map_generation/*.c)
 
@@ -29,5 +36,10 @@ fclean	:	clean
 			rm -rf $(NAME)
 
 re		:	fclean all
+
+val		:
+			gcc $(SRCS) $(CFLAGS) -o $(NAME) -g3
+			valgrind ./$(NAME)
+			rm -rf $(NAME)
 
 .PHONY	:	all clean fclean re
