@@ -40,9 +40,6 @@ void create_and_add_event(game_t *game,
 static void change_level_one(game_t *game)
 {
     game->level = LEVEL_1;
-    game->player->x = 1.5 * TILE_SIZE;
-    game->player->y = 1.5 * TILE_SIZE;
-    game->player->angle = 0;
 }
 
 static void change_level(game_t *game)

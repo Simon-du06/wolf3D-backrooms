@@ -31,14 +31,6 @@ void init_ui(game_t *game)
     init_inventory_menu(game);
 }
 
-void init_player(game_t *game)
-{
-    game->player = malloc(sizeof(player_t));
-    game->player->x = 1.5 * TILE_SIZE;
-    game->player->y = 1.5 * TILE_SIZE;
-    game->player->angle = 0;
-}
-
 void init_game_variable(game_t *game)
 {
     game->game_variable = (game_variable_t){0};
@@ -59,9 +51,21 @@ game_t *init_game(void)
 
     init_game_variable(game);
     init_ui(game);
-    init_player(game);
     game->level = MAIN_MENU;
     init_narrative_manager(game);
     init_sound(game);
+    game->player = malloc(sizeof(player_t));
+    if (!game->player) {
+        sfRenderWindow_destroy(game->game_variable.window);
+        return 0;
+    }
+    init_player(game->player);
+    game->room_manager = create_room_manager();
+    if (!game->room_manager || !load_all_rooms(game->room_manager)) {
+        free(game->player);
+        sfRenderWindow_destroy(game->game_variable.window);
+        return 0;
+    }
+    game->map = NULL;
     return game;
 }

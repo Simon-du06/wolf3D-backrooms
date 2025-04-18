@@ -98,11 +98,11 @@ float cast_single_ray(game_t *game, float ray_angle, int *material)
 }
 
 static void calculate_wall_rendering(float distance, float *wall_height,
-    int *color)
+    int *color, game_t *game)
 {
     if (distance < 1.0f)
         distance = 1.0f;
-    *wall_height = (WINDOW_X / distance) * TILE_SIZE;
+    *wall_height = (game->game_variable.size_window.x / distance) * TILE_SIZE;
     *color = 255 - (distance / 8 < 200 - 56 ? distance / 8 : 200 - 56);
     if (*color < 0)
         *color = 0;
@@ -113,11 +113,11 @@ static void render_column_by_material(game_t *game, int x, float wall_height,
 {
     switch (material) {
         case 2:
-            render_wall_column(game->window, x, wall_height,
+            render_wall_column(game->game_variable.window, x, wall_height,
                 sfColor_fromRGB(color / 2, color / 2, color / 4));
             break;
         default:
-            render_wall_column(game->window, x, wall_height,
+            render_wall_column(game->game_variable.window, x, wall_height,
                 sfColor_fromRGB(color, color, 0));
             break;
     }
@@ -138,8 +138,8 @@ void cast_all_rays(game_t *game)
         if (ray_angle < 0)
             ray_angle += 2 * M_PI;
         distance = cast_single_ray(game, ray_angle, &material);
-        calculate_wall_rendering(distance, &wall_height, &color);
-        render_column_by_material(game, i * (WINDOW_X / NUM_RAYS), wall_height,
+        calculate_wall_rendering(distance, &wall_height, &color, game);
+        render_column_by_material(game, i * (game->game_variable.size_window.x / NUM_RAYS), wall_height,
         color, material);
     }
 }
