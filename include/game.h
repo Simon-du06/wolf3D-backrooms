@@ -382,6 +382,6 @@ int get_room_tile(room_manager_t *manager, int room_index, int x, int y);
 int count_files_in_rooms_folder(void);
 
 // From minimap.c
-void display_minimap(sfRenderWindow *window, player_t *player);
+void display_minimap(game_t *game);
 
 #endif /* _WOLF_ */

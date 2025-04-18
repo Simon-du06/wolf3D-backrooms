@@ -7,17 +7,18 @@
 
 #include "game.h"
 
-void append_minmap_wall(sfVertexArray *mini_map, player_t *player,
+void append_minmap_wall(sfVertexArray *mini_map, game_t *game,
     int i, int j)
 {
     sfVector2f offset;
     sfVertex vertexi;
     int view_range = 50;
+    player_t *player = game->player;
 
     offset.x = (i - (MINIMAP_SIZE / 2.0)) * ((2 * view_range) / MINIMAP_SIZE);
     offset.y = (j - (MINIMAP_SIZE / 2.0)) * ((2 * view_range) / MINIMAP_SIZE);
     vertexi.position = (sfVector2f){i, j};
-    if (is_wall(player->x + offset.x, player->y + offset.y))
+    if (is_wall(game->room_manager, player->x + offset.x, player->y + offset.y))
         vertexi.color = sfWhite;
     else
         vertexi.color = sfColor_fromRGBA(50, 50, 50, 150);
@@ -44,17 +45,17 @@ void draw_player(sfRenderWindow *window, player_t *player)
     sfCircleShape_destroy(dot);
 }
 
-void display_minimap(sfRenderWindow *window, player_t *player)
+void display_minimap(game_t *game)
 {
     sfVertexArray *mini_map = sfVertexArray_create();
 
     sfVertexArray_setPrimitiveType(mini_map, sfPoints);
     for (int i = 0; i <= MINIMAP_SIZE; i++) {
         for (int j = 0; j <= MINIMAP_SIZE; j++) {
-            append_minmap_wall(mini_map, player, i, j);
+            append_minmap_wall(mini_map, game, i, j);
         }
     }
-    sfRenderWindow_drawVertexArray(window, mini_map, NULL);
-    draw_player(window, player);
+    sfRenderWindow_drawVertexArray(game->window, mini_map, NULL);
+    draw_player(game->window, game->player);
     sfVertexArray_destroy(mini_map);
 }
