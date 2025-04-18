@@ -139,7 +139,7 @@ static int compare_two_pos(sfVector2f vector1, sfVector2f vector2)
 {
     float dx = vector2.x - vector1.x;
     float dy = vector2.y - vector1.y;
-    float distance = sqrtf(dx * dx + dy * dy);
+    float distance = sqrt(dx * dx + dy * dy);
 
     if (distance <= 1)
         return 1;
@@ -149,10 +149,20 @@ static int compare_two_pos(sfVector2f vector1, sfVector2f vector2)
 static sfVector2f get_map_pos_from_vector(float ray_angle,
     float distance, player_t *player)
 {
-    float ray_vect[2] = {cosf(ray_angle), sinf(ray_angle)};
+    float ray_vect[2] = {cos(ray_angle), sin(ray_angle)};
     
     return (sfVector2f) {player->x + ray_vect[0] * distance, player->y + ray_vect[1] * distance};
 }
+
+// int is_similar_angle(float angle1, float d1, float angle2, float d2)
+// {
+//     float tolerance = 1 * (M_PI / 180.0f);
+//     float delta = fmodf(angle2 - angle1 + M_PI, 2 * M_PI) - M_PI;
+
+//     if (fabsf(delta) <= tolerance && fabsf(d1 - d2) >= 1)
+//         return 1;
+//     return 0;
+// }
 
 static int check_if_same_block(block_t *block, float ray_angle,
     float distance, player_t *player_pos)
@@ -161,6 +171,9 @@ static int check_if_same_block(block_t *block, float ray_angle,
         block->distance1, player_pos);
     sfVector2f ray_pos = get_map_pos_from_vector(ray_angle, distance, player_pos);
 
+    //tete de oim ça marche pas frrr
+    // if (is_similar_angle(block->distance1, block->ray_angle1, ray_angle, distance))
+    //     return 1;
     if (compare_two_pos(map_pos, ray_pos) == 0) {
         return 0;
     }
@@ -176,8 +189,10 @@ static int get_first_ray_and_last_ray_from_a_block(block_t *block,
         return 1;
     }
     if (check_if_same_block(block, ray_angle, distance, player_pos) == 1) {
-        block->distance2 = distance;
-        block->ray_angle2 = ray_angle;
+        if (block->distance1 != distance) {
+            block->distance2 = distance;
+            block->ray_angle2 = ray_angle;
+        }
         return 1;
     }
     return 0;
