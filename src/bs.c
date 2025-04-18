@@ -34,19 +34,44 @@ void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game)
     sfRectangleShape_destroy(floor);
 }
 
-void render_wall_column(sfRenderWindow *window, int column, float wall_height,
-    sfColor color)
+// void render_wall_column(sfRenderWindow *window, int column, float wall_height,
+//     sfColor color)
+// {
+//     sfVector2u size = sfRenderWindow_getSize(window);
+//     float start_y = (size.y - wall_height) / 2;
+//     sfRectangleShape *line = sfRectangleShape_create();
+//     float column_width = size.x / NUM_RAYS;
+
+//     sfRectangleShape_setPosition(line, (sfVector2f) {column, start_y});
+//     sfRectangleShape_setSize(line, (sfVector2f){column_width, wall_height});
+//     sfRectangleShape_setFillColor(line, color);
+//     sfRenderWindow_drawRectangleShape(window, line, NULL);
+//     sfRectangleShape_destroy(line);
+// }
+//i * (game->game_variable.size_window.x / NUM_RAYS)
+
+void render_wall_convex(sfRenderWindow *window, block_t *block, sfColor color, game_t *game)
 {
     sfVector2u size = sfRenderWindow_getSize(window);
-    float start_y = (size.y - wall_height) / 2;
-    sfRectangleShape *line = sfRectangleShape_create();
-    float column_width = size.x / NUM_RAYS;
+    float first_col = block->old_i * (game->game_variable.size_window.x / NUM_RAYS);
+    float second_col = block->new_i * (game->game_variable.size_window.x / NUM_RAYS);
+    sfVector2f start_down = {first_col, ((size.y - block->wall_height1) / 2)};
+    sfVector2f end_down = {second_col, ((size.y - block->wall_height2) / 2)};
+    sfVector2f start_up = {first_col, (size.y + block->wall_height1) / 2};
+    sfVector2f end_up = {second_col, (size.y + block->wall_height2) / 2};
+    sfVertex v1 = {.position = start_up, .color = color};
+    sfVertex v2 = {.position = end_up, .color = color};
+    sfVertex v3 = {.position = end_down, .color = color};
+    sfVertex v4 = {.position = start_down, .color = color};
+    sfVertexArray *trapez = sfVertexArray_create();
 
-    sfRectangleShape_setPosition(line, (sfVector2f) {column, start_y});
-    sfRectangleShape_setSize(line, (sfVector2f){column_width, wall_height});
-    sfRectangleShape_setFillColor(line, color);
-    sfRenderWindow_drawRectangleShape(window, line, NULL);
-    sfRectangleShape_destroy(line);
+    sfVertexArray_setPrimitiveType(trapez, sfQuads);
+    sfVertexArray_append(trapez, v1);
+    sfVertexArray_append(trapez, v2);
+    sfVertexArray_append(trapez, v3);
+    sfVertexArray_append(trapez, v4);
+    sfRenderWindow_drawVertexArray(window, trapez, NULL);
+    sfVertexArray_destroy(trapez);
 }
 
 void update_player(game_t *game, player_t *player)

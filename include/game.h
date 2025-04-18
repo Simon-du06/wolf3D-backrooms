@@ -8,6 +8,18 @@
 #ifndef _WOLF_
     #define _WOLF_
 
+typedef struct block {
+    float distance1;
+    float distance2;
+    int old_i;
+    float ray_angle1;
+    float ray_angle2;
+    int new_i;
+    float wall_height1;
+    float wall_height2;
+} block_t;
+
+
 // ─────────────────────────────────────────────────────
 // ▶ Includes
 // ─────────────────────────────────────────────────────
@@ -513,6 +525,7 @@ float cast_single_ray(game_t *game, float ray_angle, int *material);
 void render(game_t *game);
 void render_wall_column(sfRenderWindow *window, int column,
     float wall_height, sfColor color);
+void render_wall_convex(sfRenderWindow *window, block_t *block, sfColor color, game_t *game);
 void wich_main_menu(game_t *game);
 
 // Step 04 - Update

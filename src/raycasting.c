@@ -108,38 +108,109 @@ static void calculate_wall_rendering(float distance, float *wall_height,
         *color = 0;
 }
 
-static void render_column_by_material(game_t *game, int x, float wall_height,
+static void render_column_by_material(game_t *game, block_t *block,
     int color, int material)
 {
     switch (material) {
         case 2:
-            render_wall_column(game->game_variable.window, x, wall_height,
-                sfColor_fromRGB(color / 2, color / 2, color / 4));
+            render_wall_convex(game->game_variable.window, block,
+                sfColor_fromRGB(color / 2, color / 2, color / 4), game);
             break;
         default:
-            render_wall_column(game->game_variable.window, x, wall_height,
-                sfColor_fromRGB(color, color, 0));
+            render_wall_convex(game->game_variable.window, block,
+                sfColor_fromRGB(color, color, 0), game);
             break;
     }
+}
+
+static void init_block(block_t *block)
+{
+    block->distance1 = -1;
+    block->distance2 = -1;
+    block->old_i = 0;
+    block->new_i = 0;
+    block->ray_angle1 = -1;
+    block->ray_angle2 = -1;
+    block->wall_height1 = -1;
+    block->wall_height2 = -1;
+}
+
+static int compare_two_pos(sfVector2f vector1, sfVector2f vector2)
+{
+    float dx = vector2.x - vector1.x;
+    float dy = vector2.y - vector1.y;
+    float distance = sqrtf(dx * dx + dy * dy);
+
+    if (distance <= 1)
+        return 1;
+    return 0;
+}
+
+static sfVector2f get_map_pos_from_vector(float ray_angle,
+    float distance, player_t *player)
+{
+    float ray_vect[2] = {cosf(ray_angle), sinf(ray_angle)};
+    
+    return (sfVector2f) {player->x + ray_vect[0] * distance, player->y + ray_vect[1] * distance};
+}
+
+static int check_if_same_block(block_t *block, float ray_angle,
+    float distance, player_t *player_pos)
+{
+    sfVector2f map_pos = get_map_pos_from_vector(block->ray_angle1, 
+        block->distance1, player_pos);
+    sfVector2f ray_pos = get_map_pos_from_vector(ray_angle, distance, player_pos);
+
+    if (compare_two_pos(map_pos, ray_pos) == 0) {
+        return 0;
+    }
+    return 1;
+}
+
+static int get_first_ray_and_last_ray_from_a_block(block_t *block,
+    float ray_angle, float distance, player_t *player_pos)
+{
+    if (block->distance1 == -1) {
+        block->distance1 = distance;
+        block->ray_angle1 = ray_angle;
+        return 1;
+    }
+    if (check_if_same_block(block, ray_angle, distance, player_pos) == 1) {
+        block->distance2 = distance;
+        block->ray_angle2 = ray_angle;
+        return 1;
+    }
+    return 0;
 }
 
 void cast_all_rays(game_t *game)
 {
     float increment_angle = (FOV / NUM_RAYS);
     float start_angle = game->player->angle - (FOV / 2);
+    block_t block;
     float ray_angle;
     float wall_height;
     float distance;
     int color;
     int material;
 
+    init_block(&block);
     for (int i = 0; i < NUM_RAYS; i++) {
         ray_angle = fmod(start_angle + (i * increment_angle), 2 * M_PI);
         if (ray_angle < 0)
             ray_angle += 2 * M_PI;
         distance = cast_single_ray(game, ray_angle, &material);
-        calculate_wall_rendering(distance, &wall_height, &color, game);
-        render_column_by_material(game, i * (game->game_variable.size_window.x / NUM_RAYS), wall_height,
-        color, material);
+        if (get_first_ray_and_last_ray_from_a_block(&block, ray_angle, distance, game->player) == 1) {
+            block.new_i = i;
+            continue;
+        }
+        calculate_wall_rendering(block.distance1, &block.wall_height1, &color, game);
+        calculate_wall_rendering(block.distance2, &block.wall_height2, &color, game);
+        render_column_by_material(game, &block, color, material);
+        block.distance1 = -1;
+        block.distance2 = -1;
+        block.ray_angle1 = -1;
+        block.ray_angle2 = -1;
+        block.old_i = block.new_i;
     }
 }
