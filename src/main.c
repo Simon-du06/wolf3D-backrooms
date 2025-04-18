@@ -27,6 +27,7 @@ static void render(game_t *game)
     sfRenderWindow_clear(game->window, sfBlack);
     draw_floor_and_ceiling(game->window);
     cast_all_rays(game);
+    display_minimap(game);
     sfRenderWindow_display(game->window);
 }
 

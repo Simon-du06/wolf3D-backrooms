@@ -34,6 +34,7 @@
     #define MAX_RAY_DISTANCE 2048
     #define MAX_INVENTORY_ITEMS 10
     #define NB_WALL_TYPES 14
+    #define MINIMAP_SIZE 100
     #define ROOM_PROBAB 10 // higher = less rooms
     #define ROOM_SIZE 16
     #define GOD_MODE 0
@@ -379,5 +380,8 @@ void destroy_room_manager(room_manager_t *manager);
 void free_room_layout(int **layout);
 int get_room_tile(room_manager_t *manager, int room_index, int x, int y);
 int count_files_in_rooms_folder(void);
+
+// From minimap.c
+void display_minimap(game_t *game);
 
 #endif /* _WOLF_ */
