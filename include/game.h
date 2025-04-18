@@ -17,23 +17,27 @@
     #include <math.h>
     #include <stdbool.h>
     #include <stdlib.h>
+    #include <dirent.h>
+    #include <string.h>
     #include <stdio.h>
+    #include <stdlib.h>
 
 // ─────────────────────────────────────────────────────
 // ▶ Constants
 // ─────────────────────────────────────────────────────
 
     #define MAX_QUESTS 6
-    #define WINDOW_X 1920
-    #define WINDOW_Y 1080
+    #define WINDOW_X 800
+    #define WINDOW_Y 600
     #define TILE_SIZE 16
-    #define MAP_WIDTH 256
-    #define MAP_HEIGHT 256
     #define FOV (M_PI / 3)
-    #define NUM_RAYS 160
-    #define MAX_RAY_DISTANCE 1280
+    #define NUM_RAYS 800
+    #define MAX_RAY_DISTANCE 2048
     #define MAX_INVENTORY_ITEMS 10
     #define NB_WALL_TYPES 14
+    #define ROOM_PROBAB 10 // higher = less rooms
+    #define ROOM_SIZE 16
+    #define GOD_MODE 0
 
 // ─────────────────────────────────────────────────────
 // ▶ Enums
@@ -169,6 +173,11 @@ typedef struct {
     float y;
     float angle;
 } player_t;
+
+typedef struct {
+    int ***room_layouts;
+    int room_count;
+} room_manager_t;
 
 typedef struct {
     game_state_t state;
@@ -398,8 +407,9 @@ typedef struct {
 } narrative_manager_t;
 
 typedef struct {
-    level_t *map;
+    sfEvent event;
     player_t *player;
+    level_t *map;
     settings_t settings;
     game_state_t level;
     ui_manager_t ui;
@@ -407,13 +417,23 @@ typedef struct {
     narrative_manager_t narrative;
     game_variable_t game_variable;
     all_sound_effects_t sound_effects;
+    room_manager_t *room_manager;
 } game_t;
 
 // ─────────────────────────────────────────────────────
-// ▶ Global Map ( TEST ONLY )
+// ▶ Utils
 // ─────────────────────────────────────────────────────
 
-extern int map[MAP_HEIGHT][MAP_WIDTH];
+typedef struct dda_params_s {
+    int map_x;
+    int map_y;
+    float side_dist_x;
+    float side_dist_y;
+    float delta_dist_x;
+    float delta_dist_y;
+    int step_x;
+    int step_y;
+} dda_params_t;
 
 // ─────────────────────────────────────────────────────
 // ▶ Memory Management
@@ -447,7 +467,6 @@ sfVector2i get_size_rect(sfRenderWindow *window, int sizex, int sizey);
 game_t *init_game(void);
 void init_narrative_manager(game_t *game);
 void init_pause_menu(game_t *game);
-void init_player(game_t *game);
 void init_main_menu(game_t *game);
 void init_inventory_menu(game_t *game);
 void init_sound(game_t *game);
@@ -480,11 +499,14 @@ void init_settings_buttons(settings_ui_t *set_ui,
     game_t *game, panel_info_t *info);
 
 // Step 02 - Raycasting
-void cast_all_rays(sfRenderWindow *window, player_t *player);
-float cast_single_ray(player_t *player, float ray_angle,
-    sfRenderWindow *window);
-int is_wall(int x, int y);
-void draw_floor_and_ceiling(sfRenderWindow *window);
+void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game);
+void destroy_game(game_t *game);
+void init_player(player_t *player);
+int is_wall(room_manager_t *manager, int x, int y);
+
+// Step 02 - Raycasting
+void cast_all_rays(game_t *game);
+float cast_single_ray(game_t *game, float ray_angle, int *material);
 
 // Step 03 - Rendering
 void render(game_t *game);
@@ -493,8 +515,6 @@ void render_wall_column(sfRenderWindow *window, int column,
 void wich_main_menu(game_t *game);
 
 // Step 04 - Update
-void update_player(player_t *player);
-int get_map_coo(int map_y, int map_x);
 int click_on_button_resolution(game_t *game);
 int click_on_button_sensitivity(game_t *game);
 int click_on_button_settings(game_t *game);
@@ -517,5 +537,23 @@ int click_on_button(game_t *game);
 // Step 07 - Destroy
 
 void destroy_all_ui_menus(game_t *game);
+void update_player(game_t *game, player_t *player);
+
+int get_map_material(room_manager_t *manager, int map_y, int map_x);
+int add_room(room_manager_t *manager, float u, float v);
+float dot(float x, float y, float a, float b);
+float noise(float x, float y);
+float sign_norm(float x);
+float fract(float x);
+void rotate(sfVector2f vec, float angle, float *result_x, float *result_y);
+int **parse_room_file(int i);
+
+// Room Manager
+room_manager_t *create_room_manager(void);
+int load_all_rooms(room_manager_t *manager);
+void destroy_room_manager(room_manager_t *manager);
+void free_room_layout(int **layout);
+int get_room_tile(room_manager_t *manager, int room_index, int x, int y);
+int count_files_in_rooms_folder(void);
 
 #endif /* _WOLF_ */

@@ -22,9 +22,10 @@ int main(int ac, char **av)
     while (sfRenderWindow_isOpen(game->game_variable.window)) {
         analyse_events(game->game_variable.window,
             &game->game_variable.event, game);
-        update_player(game->player);
+        update_player(game, game->player);
         render(game);
     }
     cleanup(game->game_variable.window, game->player);
+    destroy_game(game);
     return 0;
 }
