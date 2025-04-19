@@ -130,7 +130,6 @@ static void render_shape_by_material(game_t *game, block_t *block,
         default:
             break;
     }
-    
     render_wall_convex(game->game_variable.window, block, color1, color2, game);
 }
 
