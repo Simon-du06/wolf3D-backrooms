@@ -180,6 +180,10 @@ static sfVector2f get_map_pos_from_vector(float ray_angle,
 static int check_if_same_block(block_t *block, float ray_angle, 
     float distance, int side, player_t *player_pos)
 {
+    float block_hit_x;
+    float block_hit_y;
+    float ray_hit_x;
+    float ray_hit_y;
     int block_tile_x;
     int block_tile_y;
     int ray_tile_x;
@@ -187,12 +191,22 @@ static int check_if_same_block(block_t *block, float ray_angle,
 
     if (block->side1 != side)
         return 0;
-    block_tile_x = (int)((player_pos->x + cos(block->ray_angle1) * block->distance1) / TILE_SIZE);
-    block_tile_y = (int)((player_pos->y + sin(block->ray_angle1) * block->distance1) / TILE_SIZE);
-    ray_tile_x = (int)((player_pos->x + cos(ray_angle) * distance) / TILE_SIZE);
-    ray_tile_y = (int)((player_pos->y + sin(ray_angle) * distance) / TILE_SIZE);
-    if (block_tile_x == ray_tile_x && block_tile_y == ray_tile_y)
-        return 1;    
+    block_hit_x = player_pos->x + cos(block->ray_angle1) * block->distance1;
+    block_hit_y = player_pos->y + sin(block->ray_angle1) * block->distance1;
+    ray_hit_x = player_pos->x + cos(ray_angle) * distance;
+    ray_hit_y = player_pos->y + sin(ray_angle) * distance;
+    block_tile_x = (int)(block_hit_x / TILE_SIZE);
+    block_tile_y = (int)(block_hit_y / TILE_SIZE);
+    ray_tile_x = (int)(ray_hit_x / TILE_SIZE);
+    ray_tile_y = (int)(ray_hit_y / TILE_SIZE);
+    if (side == 1) {
+        if (block_tile_y == ray_tile_y && abs(block_tile_x - ray_tile_x) <= 1)
+            return 1;
+    }
+    if (side == 0) {
+        if (block_tile_x == ray_tile_x && abs(block_tile_y - ray_tile_y) <= 1)
+            return 1;
+    }
     return 0;
 }
 
@@ -205,7 +219,6 @@ static int get_first_ray_and_last_ray_from_a_block(block_t *block,
         block->side1 = side;
         return 1;
     }
-    
     if (check_if_same_block(block, ray_angle, distance, side, player_pos) == 1) {
         if (block->distance1 != distance) {
             block->distance2 = distance;
@@ -217,17 +230,87 @@ static int get_first_ray_and_last_ray_from_a_block(block_t *block,
     return 0;
 }
 
+static float init_ray(game_t *game, float start_angle, int i, float increment_angle,
+                     int *material, int *side)
+{
+    float ray_angle = fmod(start_angle + (i * increment_angle), 2 * M_PI);
+
+    if (ray_angle < 0)
+        ray_angle += 2 * M_PI;
+    return cast_single_ray(game, ray_angle, material, side);
+}
+
+static void handle_first_ray(block_t *block, float distance, float ray_angle, int side,
+                            int material, int *last_material, int i)
+{
+    block->distance1 = distance;
+    block->ray_angle1 = ray_angle;
+    block->side1 = side;
+    block->new_i = i;
+    *last_material = material;
+}
+
+static int update_current_block(block_t *block, float ray_angle, float distance,
+                              int side, player_t *player, int material, int *last_material, int i)
+{
+    if (get_first_ray_and_last_ray_from_a_block(block, ray_angle, distance, side, player) == 1) {
+        block->distance2 = distance;
+        block->ray_angle2 = ray_angle;
+        block->side2 = side;
+        block->new_i = i;
+        *last_material = material;
+        return 1;
+    }
+    return 0;
+}
+
+static void render_block(game_t *game, block_t *block, int material)
+{
+    int color;
+
+    if (block->distance1 != -1 && block->distance2 != -1) {
+        calculate_wall_rendering(block->distance1, &block->wall_height1, &color, game);
+        calculate_wall_rendering(block->distance2, &block->wall_height2, &color, game);
+        render_shape_by_material(game, block, color, material);
+    }
+}
+
+static void start_new_block(block_t *block, float distance, float ray_angle,
+                          int side, int i, int material, int *last_material)
+{
+    block->distance1 = distance;
+    block->ray_angle1 = ray_angle;
+    block->side1 = side;
+    block->distance2 = distance;
+    block->ray_angle2 = ray_angle;
+    block->side2 = side;
+    block->old_i = i;
+    block->new_i = i;
+    *last_material = material;
+}
+
+static void finalize_last_block(game_t *game, block_t *block, int last_material)
+{
+    if (block->distance1 != -1) {
+        if (block->distance2 == -1) {
+            block->distance2 = block->distance1;
+            block->ray_angle2 = block->ray_angle1;
+            block->side2 = block->side1;
+        }
+        render_block(game, block, last_material);
+    }
+}
+
 void cast_all_rays(game_t *game)
 {
     float increment_angle = (FOV / NUM_RAYS);
     float start_angle = game->player->angle - (FOV / 2);
     block_t block;
     float ray_angle;
-    float wall_height;
     float distance;
-    int color;
     int material;
     int side;
+    int last_material = 0;
 
     init_block(&block);
     for (int i = 0; i < NUM_RAYS; i++) {
@@ -235,26 +318,16 @@ void cast_all_rays(game_t *game)
         if (ray_angle < 0)
             ray_angle += 2 * M_PI;
         distance = cast_single_ray(game, ray_angle, &material, &side);
-        if (get_first_ray_and_last_ray_from_a_block(&block, ray_angle, distance, side, game->player) == 1) {
-            if (block.distance1 == -1) {
-                block.distance1 = distance;
-                block.ray_angle1 = ray_angle;
-                block.side1 = side;
-            } else if (block.distance2 == -1 || i == NUM_RAYS - 1) {
-                block.distance2 = distance;
-                block.ray_angle2 = ray_angle; 
-                block.side2 = side;
-            }
-            block.new_i = i;
+        if (i == 0) {
+            handle_first_ray(&block, distance, ray_angle, side, material, &last_material, i);
             continue;
         }
-        calculate_wall_rendering(block.distance1, &block.wall_height1, &color, game);
-        calculate_wall_rendering(block.distance2, &block.wall_height2, &color, game);
-        render_shape_by_material(game, &block, color, material);
-        block.distance1 = -1;
-        block.distance2 = -1;
-        block.ray_angle1 = -1;
-        block.ray_angle2 = -1;
-        block.old_i = block.new_i;
+        if (update_current_block(&block, ray_angle, distance, side, game->player, 
+                                material, &last_material, i)) {
+            continue;
+        }
+        render_block(game, &block, last_material);
+        start_new_block(&block, distance, ray_angle, side, i, material, &last_material);
     }
+    finalize_last_block(game, &block, last_material);
 }
