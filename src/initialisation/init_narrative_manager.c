@@ -25,6 +25,7 @@ static void add_node_at_end(narrative_event_t **head,
 static void first_quest(game_t *game)
 {
     game->narrative.quest = malloc(sizeof(narrative_event_t));
+
     game->narrative.quest->type = GO_TO_THE_ELEVATOR;
     game->narrative.quest->data = (int[2]){0, 0};
     game->narrative.quest->is_event_finished = is_event_1_is_finished;
@@ -114,7 +115,8 @@ void init_narrative_manager(game_t *game)
 {
     game->events_manager = NULL;
     game->narrative.quest = NULL;
-    game->narrative.current_chapter = 0;
+    game->narrative.current_chapter = strdup("THE HOTEL");
+    game->narrative.objectif = strdup("GET BACK TO WORK");
     for (int i = -1; i < MAX_QUESTS; i++) {
         add_quest_to_narrative(game, i);
     }

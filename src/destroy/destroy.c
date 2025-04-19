@@ -42,7 +42,7 @@ void destroy_main_menu(game_t *game)
 
 void destroy_pause_menu(game_t *game)
 {
-    objective_ui_t *obj = &game->ui.objective_ui;
+    objective_ui_t *obj = &game->ui.pause_menu_ui.objective_ui;
 
     if (obj->panel)
         sfRectangleShape_destroy(obj->panel);
@@ -74,6 +74,7 @@ static void destroy_resolution_menu(game_t *game)
         sfText_destroy(res->title);
     destroy_button(&res->res_1920);
     destroy_button(&res->res_800);
+    destroy_button(&res->back);
 }
 
 static void destroy_volume_menu(game_t *game)
@@ -94,6 +95,7 @@ static void destroy_volume_menu(game_t *game)
     destroy_button(&vol->plus);
     destroy_button(&vol->sfx_minus);
     destroy_button(&vol->sfx_plus);
+    destroy_button(&vol->back);
 }
 
 static void destroy_sensitivity_menu(game_t *game)
@@ -108,6 +110,7 @@ static void destroy_sensitivity_menu(game_t *game)
         sfText_destroy(sens->value_text);
     destroy_button(&sens->minus);
     destroy_button(&sens->plus);
+    destroy_button(&sens->back);
 }
 
 static void destroy_inventory_menu(game_t *game)

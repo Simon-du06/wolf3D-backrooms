@@ -19,7 +19,7 @@ static void open_settings(game_t *game)
     game->ui.main_menu.selected_option = MAIN_OPTION_SETTINGS;
 }
 
-static void quit_game(game_t *game)
+void quit_game(game_t *game)
 {
     sfRenderWindow_close(game->game_variable.window);
 }
@@ -44,7 +44,7 @@ int main_menu_button(game_t *game)
     return 0;
 }
 
-static int which_settings_menu(game_t *game)
+int which_settings_menu(game_t *game)
 {
     switch (game->ui.settings_ui.selected_option) {
         case SETTINGS_IN:
@@ -71,6 +71,8 @@ int click_on_button(game_t *game)
             && which_settings_menu(game)) {
             return 1;
         }
+    } else {
+        check_click_pause(game);
     }
     return 0;
 }

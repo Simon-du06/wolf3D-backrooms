@@ -9,6 +9,10 @@
 
 static void apply_resolution(game_t *game, sfVector2u new_size, int i)
 {
+    if (i == 2) {
+        game->ui.settings_ui.selected_option = SETTINGS_IN;
+        return;
+    }
     if (i == 0)
         new_size = (sfVector2u){1920, 1080};
     else if (i == 1)
@@ -26,7 +30,7 @@ int click_on_button_resolution(game_t *game)
     sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(
         game->game_variable.window);
     button_t *buttons[] = {&game->ui.resolution_ui.res_1920,
-        &game->ui.resolution_ui.res_800, NULL};
+        &game->ui.resolution_ui.res_800, &game->ui.resolution_ui.back, NULL};
     sfVector2u new_size = {0, 0};
     sfFloatRect button_bounds;
 
@@ -45,6 +49,10 @@ static void update_sensitivity_value(game_t *game, int i)
 {
     char buffer[8];
 
+    if (i == 2) {
+        game->ui.settings_ui.selected_option = SETTINGS_IN;
+        return;
+    }
     if (i == 0 && game->settings.mouse_sensitivity < 10.0f)
         game->settings.mouse_sensitivity += 0.1f;
     if (i == 1 && game->settings.mouse_sensitivity > 0.1f)
@@ -58,7 +66,7 @@ int click_on_button_sensitivity(game_t *game)
     sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(
         game->game_variable.window);
     button_t *buttons[] = {&game->ui.sensitivity_ui.plus,
-        &game->ui.sensitivity_ui.minus, NULL};
+        &game->ui.sensitivity_ui.minus, &game->ui.sensitivity_ui.back, NULL};
     sfFloatRect button_bounds;
     char buffer[8];
 
@@ -93,6 +101,10 @@ static void update_volume(game_t *game, int i)
         game->settings.sfx_volume += 5;
     if (i == 3 && game->settings.sfx_volume > 0)
         game->settings.sfx_volume -= 5;
+    if (i == 4) {
+        game->ui.settings_ui.selected_option = SETTINGS_IN;
+        return;
+    }
     update_volume_values(game);
 }
 
@@ -101,7 +113,8 @@ int click_on_button_volume(game_t *game)
     sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(
         game->game_variable.window);
     button_t *buttons[] = {&game->ui.volume_ui.plus, &game->ui.volume_ui.minus,
-        &game->ui.volume_ui.sfx_plus, &game->ui.volume_ui.sfx_minus, NULL};
+        &game->ui.volume_ui.sfx_plus, &game->ui.volume_ui.sfx_minus,
+        &game->ui.volume_ui.back, NULL};
     sfFloatRect button_bounds;
     int i;
 

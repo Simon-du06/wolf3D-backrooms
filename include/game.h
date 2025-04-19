@@ -108,10 +108,9 @@ typedef enum {
 } event_type_t;
 
 typedef enum {
-    PAUSE_OPTION_RESUME,
+    PAUSE_NORMAL,
     PAUSE_OPTION_OBJECTIVES,
     PAUSE_OPTION_SETTINGS,
-    PAUSE_OPTION_QUIT,
 } pause_menu_option_t;
 
 typedef enum {
@@ -172,6 +171,7 @@ typedef struct game_variable {
     sfEvent event;
     sfClock *click_clock;
     sfClock *event_clock;
+    sfClock *escape_clock;
 } game_variable_t;
 
 typedef struct all_text {
@@ -235,11 +235,6 @@ typedef struct {
 //     int completed_main_objectives;
 // } objective_list_t;
 
-typedef struct {
-    pause_menu_option_t selected;
-    bool is_active;
-} pause_menu_t;
-
 // ─────────────────────────────────────────────────────
 // ▶ Audio
 // ─────────────────────────────────────────────────────
@@ -300,13 +295,17 @@ typedef struct {
 typedef struct {
     sfRectangleShape *panel;
     sfText *title;
-    bool is_visible;
+    sfText *chapter_text;
+    sfText *objective_label;
+    sfText *objective_text;
+    button_t back;
 } objective_ui_t;
 
 typedef struct {
     sfText *title;
     button_t res_1920;
     button_t res_800;
+    button_t back;
     sfRectangleShape *panel;
 } resolution_ui_t;
 
@@ -316,6 +315,7 @@ typedef struct {
     button_t plus;
     button_t sfx_minus;
     button_t sfx_plus;
+    button_t back;
     sfText *sfx_label;
     sfText *sfx_value_text;
     sfText *value_text;
@@ -326,6 +326,7 @@ typedef struct {
     sfText *title;
     button_t minus;
     button_t plus;
+    button_t back;
     sfText *value_text;
     sfRectangleShape *panel;
 } sensitivity_ui_t;
@@ -372,9 +373,17 @@ typedef struct {
 } main_menu_t;
 
 typedef struct {
+    pause_menu_option_t selected;
+    objective_ui_t objective_ui;
+    button_t resume;
+    button_t objective;
+    button_t settings;
+    button_t quit;
+} pause_menu_t;
+
+typedef struct {
     pause_menu_t pause_menu_ui;
     inventory_ui_t inventory_ui;
-    objective_ui_t objective_ui;
     settings_ui_t settings_ui;
     resolution_ui_t resolution_ui;
     volume_ui_t volume_ui;
@@ -422,7 +431,8 @@ typedef struct narrative_event {
 
 typedef struct {
     narrative_event_t *quest;
-    int current_chapter;
+    char *current_chapter;
+    char *objectif;
 } narrative_manager_t;
 
 typedef struct {
@@ -438,6 +448,7 @@ typedef struct {
     all_sound_effects_t sound_effects;
     all_text_t all_text;
     room_manager_t *room_manager;
+    bool is_in_pause;
 } game_t;
 
 // ─────────────────────────────────────────────────────
@@ -496,6 +507,7 @@ void init_sensitivity_menu(game_t *game);
 void init_ui(game_t *game);
 sfRenderWindow *init_window(unsigned int width,
     unsigned int height, const char *title);
+void init_objective_ui(game_t *game);
 
 button_t create_button(sfVector2i pos, sfVector2i vector, char *msg,
     game_t *game);
@@ -534,12 +546,17 @@ void render_wall_column(sfRenderWindow *window, int column,
     float wall_height, sfColor color);
 void render_wall_convex(sfRenderWindow *window, block_t *block, sfColor color1, sfColor color2, game_t *game);
 void wich_main_menu(game_t *game);
+void wich_settings_menu(game_t *game);
+void render_pause_menu(game_t *game);
 
 // Step 04 - Update
 int click_on_button_resolution(game_t *game);
 int click_on_button_sensitivity(game_t *game);
 int click_on_button_settings(game_t *game);
 int click_on_button_volume(game_t *game);
+void check_click_pause(game_t *game);
+void quit_game(game_t *game);
+int which_settings_menu(game_t *game);
 
 // Step 05 - Check_if_event_finished
 void check_event_list(game_t *game);
@@ -580,4 +597,5 @@ int count_files_in_rooms_folder(void);
 // From minimap.c
 void display_minimap(game_t *game);
 
+void stop_or_resume_clock(game_t *game, int stop_or_resume);
 #endif /* _WOLF_ */

@@ -109,6 +109,8 @@ void update_player(game_t *game, player_t *player)
     float tmp_x;
     float tmp_y;
 
+    if (game->is_in_pause == true)
+        return;
     if (sfKeyboard_isKeyPressed(sfKeyZ) ||
     sfKeyboard_isKeyPressed(sfKeyUp)) {
         tmp_x = player->x + move_speed * cos(player->angle);

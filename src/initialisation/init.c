@@ -43,12 +43,14 @@ void init_game_variable(game_t *game)
     game->game_variable.sanity = 100;
     game->game_variable.click_clock = sfClock_create();
     game->game_variable.event_clock = sfClock_create();
+    game->game_variable.escape_clock = sfClock_create();
 }
 
 void init_game_texture(game_t *game)
 {
     game->all_text.level1_wall_1 =
     sfTexture_createFromFile("./assets/textures/wall.png", NULL);
+    game->is_in_pause = false;
 }
 
 game_t *init_game(void)
@@ -57,9 +59,9 @@ game_t *init_game(void)
 
     init_game_variable(game);
     init_game_texture(game);
+    init_narrative_manager(game);
     init_ui(game);
     game->level = MAIN_MENU;
-    init_narrative_manager(game);
     init_sound(game);
     game->player = malloc(sizeof(player_t));
     if (!game->player) {

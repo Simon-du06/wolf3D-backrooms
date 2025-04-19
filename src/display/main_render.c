@@ -17,6 +17,9 @@ void render_map(sfRenderWindow *window, game_t *game)
 void render_level(game_t *game)
 {
     render_map(game->game_variable.window, game);
+    if (game->is_in_pause == true) {
+        render_pause_menu(game);
+    }
 }
 
 void wich_render(game_t *game)
