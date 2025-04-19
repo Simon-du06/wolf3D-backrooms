@@ -174,6 +174,10 @@ typedef struct game_variable {
     sfClock *event_clock;
 } game_variable_t;
 
+typedef struct all_text {
+    sfTexture *level1_wall_1;
+} all_text_t;
+
 typedef struct button_s {
     sfRectangleShape *rect;
     sfText *text;
@@ -432,6 +436,7 @@ typedef struct {
     narrative_manager_t narrative;
     game_variable_t game_variable;
     all_sound_effects_t sound_effects;
+    all_text_t all_text;
     room_manager_t *room_manager;
 } game_t;
 

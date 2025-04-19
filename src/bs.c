@@ -59,18 +59,20 @@ void render_wall_convex(sfRenderWindow *window, block_t *block, sfColor color1, 
     sfVector2f end_down = {second_col, ((size.y - block->wall_height2) / 2)};
     sfVector2f start_up = {first_col, (size.y + block->wall_height1) / 2};
     sfVector2f end_up = {second_col, (size.y + block->wall_height2) / 2};
-    sfVertex v1 = {.position = start_up, .color = color1};
-    sfVertex v2 = {.position = end_up, .color = color2};
-    sfVertex v3 = {.position = end_down, .color = color2};
-    sfVertex v4 = {.position = start_down, .color = color1};
+    sfVertex v1 = {.position = start_up, .color = sfWhite, .texCoords = {0, 0}};
+    sfVertex v2 = {.position = end_up, .color = sfWhite, .texCoords = {512, 0}};
+    sfVertex v3 = {.position = end_down, .color = sfWhite, .texCoords = {512, 512}};
+    sfVertex v4 = {.position = start_down, .color = sfWhite, .texCoords = {0, 512}};
+    sfRenderStates states = {.blendMode = sfBlendAlpha,
+        .transform = sfTransform_Identity, .texture = game->all_text.level1_wall_1};
     sfVertexArray *trapez = sfVertexArray_create();
 
-    sfVertexArray_setPrimitiveType(trapez, sfQuads);
     sfVertexArray_append(trapez, v1);
     sfVertexArray_append(trapez, v2);
     sfVertexArray_append(trapez, v3);
     sfVertexArray_append(trapez, v4);
-    sfRenderWindow_drawVertexArray(window, trapez, NULL);
+    sfVertexArray_setPrimitiveType(trapez, sfQuads);
+    sfRenderWindow_drawVertexArray(window, trapez, &states);
     sfVertexArray_destroy(trapez);
 }
 

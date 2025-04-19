@@ -45,11 +45,18 @@ void init_game_variable(game_t *game)
     game->game_variable.event_clock = sfClock_create();
 }
 
+void init_game_texture(game_t *game)
+{
+    game->all_text.level1_wall_1 =
+    sfTexture_createFromFile("./assets/textures/wall.png", NULL);
+}
+
 game_t *init_game(void)
 {
     game_t *game = malloc(sizeof(game_t));
 
     init_game_variable(game);
+    init_game_texture(game);
     init_ui(game);
     game->level = MAIN_MENU;
     init_narrative_manager(game);
