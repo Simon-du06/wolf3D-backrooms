@@ -17,21 +17,36 @@ int is_wall(room_manager_t *manager, int x, int y)
 
 void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game)
 {
-    sfRectangleShape *ceiling = sfRectangleShape_create();
-    sfRectangleShape *floor = sfRectangleShape_create();
-    sfVector2f size = {game->game_variable.size_window.x,
-        game->game_variable.size_window.y / 2};
-
-    sfRectangleShape_setFillColor(ceiling, sfColor_fromRGB(150, 150, 0));
-    sfRectangleShape_setSize(ceiling, size);
-    sfRectangleShape_setPosition(ceiling, (sfVector2f) {0, 0});
-    sfRectangleShape_setFillColor(floor, sfColor_fromRGB(150, 150, 0));
-    sfRectangleShape_setSize(floor, size);
-    sfRectangleShape_setPosition(floor, (sfVector2f) {0, size.y});
-    sfRenderWindow_drawRectangleShape(window, ceiling, NULL);
-    sfRenderWindow_drawRectangleShape(window, floor, NULL);
-    sfRectangleShape_destroy(ceiling);
-    sfRectangleShape_destroy(floor);
+    player_t *player = game->player;
+    sfVector2u win = game->game_variable.size_window;
+    sfVector2f direction = {cos(player->angle), sin(player->angle)};
+    sfVector2f plane = {-direction.y, direction.x * FOV};
+    sfVector2f position = {player->x / TILE_SIZE, player->y / TILE_SIZE};
+    float camera_z = win.y * 0.5f;
+    sfVertexArray_clear(game->all_text.floorpixel);
+    sfVertexArray *floorpixel = game->all_text.floorpixel;
+    for (int y = win.y / 2; y < win.y; y++) {
+        sfVector2f raydirleft = {direction.x - plane.x, direction.y - plane.y};
+        sfVector2f raydirright = {direction.x + plane.x, direction.y + plane.y};
+        float rowdistance = camera_z / ((float)y - win.y / 2);
+        sfVector2f floorstep = {
+            (rowdistance * (raydirright.x - raydirleft.x)) / win.x,
+            (rowdistance * (raydirright.y - raydirleft.y)) / win.x};
+        sfVector2f floor = {
+            (position.x + (rowdistance * raydirleft.x)),
+            (position.y + (rowdistance * raydirleft.y))};
+        for (int x = 0; x < win.x; x++) {
+            sfVector2i cell = {(int)floor.x, (int)floor.y};
+            sfVector2u textsize = sfTexture_getSize(game->all_text.level1_floor);
+            sfVector2f textcoord = {(textsize.x * (floor.x - (float)cell.x)),
+                (textsize.y * (floor.y - (float)cell.y))};
+            sfVertexArray_append(floorpixel, (sfVertex){.position = {x, y}, .texCoords = textcoord, .color = sfWhite});
+            floor.x += floorstep.x;
+            floor.y += floorstep.y;
+        }
+    }
+    sfRenderStates stats = {.blendMode = sfBlendAlpha, .transform = sfTransform_Identity, .texture = game->all_text.level1_floor};
+    sfRenderWindow_drawVertexArray(window, floorpixel, &stats);
 }
 
 // void render_wall_column(sfRenderWindow *window, int column, float wall_height,
@@ -113,7 +128,6 @@ void update_player(game_t *game, player_t *player)
         return;
     if (sfKeyboard_isKeyPressed(sfKeyZ) ||
     sfKeyboard_isKeyPressed(sfKeyUp)) {
-        create_screen_msg(game, "t'avance heinnn", 0.5);
         tmp_x = player->x + move_speed * cos(player->angle);
         tmp_y = player->y + move_speed * sin(player->angle);
         if (!is_wall(game->room_manager, tmp_x, tmp_y) || GOD_MODE) {

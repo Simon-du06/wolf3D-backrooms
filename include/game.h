@@ -176,6 +176,9 @@ typedef struct block_s {
 
 typedef struct all_text {
     sfTexture *level1_wall_1;
+    sfTexture *level1_ceiling;
+    sfTexture *level1_floor;
+    sfVertexArray *floorpixel;
 } all_text_t;
 
 typedef struct button_s {

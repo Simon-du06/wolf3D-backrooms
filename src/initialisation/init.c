@@ -51,6 +51,12 @@ void init_game_texture(game_t *game)
 {
     game->all_text.level1_wall_1 =
     sfTexture_createFromFile("./assets/textures/wall.png", NULL);
+    game->all_text.level1_ceiling =
+    sfTexture_createFromFile("./assets/textures/ceiling.png", NULL);
+    game->all_text.level1_floor =
+    sfTexture_createFromFile("./assets/textures/floor2.png", NULL);
+    game->all_text.floorpixel = sfVertexArray_create();
+    sfVertexArray_setPrimitiveType(game->all_text.floorpixel, sfPoints);
     game->is_in_pause = false;
     game->all_msg = NULL;
 }
