@@ -52,7 +52,8 @@ static void init_sensitivity_controls(sensitivity_ui_t *sens_ui,
     init_sensitivity_plus_button(sens_ui, game, info, btn_y);
 }
 
-static void init_sensitivity_value(sensitivity_ui_t *sens_ui, panel_info_t *info)
+static void init_sensitivity_value(sensitivity_ui_t *sens_ui,
+    panel_info_t *info)
 {
     float btn_height = info->height * 0.32f;
     float btn_y = info->title_y + info->title_size + info->height * 0.08f;
@@ -69,10 +70,11 @@ static void init_sensitivity_value(sensitivity_ui_t *sens_ui, panel_info_t *info
     sfText_setPosition(sens_ui->value_text, (sfVector2f){val_x, val_y});
 }
 
-static void init_sensitivity_back_button(sensitivity_ui_t *sens_ui, game_t *game, panel_info_t *info)
+static void init_sensitivity_back_button(sensitivity_ui_t *sens_ui,
+    game_t *game, panel_info_t *info)
 {
     float btn_y = info->title_y + info->title_size + info->height * 0.5f;
-    
+
     sens_ui->back = create_button((sfVector2i){0, 0},
         (sfVector2i){0, 0}, "Back", game);
     sfText_setCharacterSize(sens_ui->back.text, info->height * 0.12f * 0.5f);
@@ -82,8 +84,9 @@ static void init_sensitivity_back_button(sensitivity_ui_t *sens_ui, game_t *game
 void init_sensitivity_menu(game_t *game)
 {
     sensitivity_ui_t *sens_ui = &game->ui.sensitivity_ui;
-    panel_info_t panel_info = create_panel_info(game, (sfVector2f){0.3f, 0.35f}, "Sensitivity", 24);
-    
+    panel_info_t panel_info = create_panel_info(game,
+        (sfVector2f){0.3f, 0.35f}, "Sensitivity", 24);
+
     setup_panel(&sens_ui->panel, &panel_info);
     setup_title(&sens_ui->title, &panel_info);
     init_sensitivity_controls(sens_ui, game, &panel_info);

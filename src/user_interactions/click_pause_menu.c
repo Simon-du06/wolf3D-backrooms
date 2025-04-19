@@ -48,8 +48,9 @@ void check_click_from_obj(game_t *game)
 {
     sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(
         game->game_variable.window);
-    sfFloatRect button_bounds = sfRectangleShape_getGlobalBounds(game->ui.pause_menu_ui.objective_ui.back.rect);
-    
+    sfFloatRect button_bounds = sfRectangleShape_getGlobalBounds
+    (game->ui.pause_menu_ui.objective_ui.back.rect);
+
     if (sfFloatRect_contains(&button_bounds, mouse_pos.x, mouse_pos.y)) {
         sfMusic_play(game->sound_effects.click);
         game->ui.pause_menu_ui.selected = PAUSE_NORMAL;

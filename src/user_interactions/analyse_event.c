@@ -30,7 +30,8 @@ void analyse_events(sfRenderWindow *window, sfEvent *event, game_t *game)
         if (event->type == sfEvtClosed)
             sfRenderWindow_close(window);
     }
-    if (sfKeyboard_isKeyPressed(sfKeyEscape) && is_clock_good(&game->game_variable.escape_clock, 0.5)) {
+    if (sfKeyboard_isKeyPressed(sfKeyEscape)
+        && is_clock_good(&game->game_variable.escape_clock, 0.5)) {
         start_pause_menu(game);
     }
     if (sfMouse_isButtonPressed(sfMouseLeft) &&

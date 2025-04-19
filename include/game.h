@@ -8,20 +8,6 @@
 #ifndef _WOLF_
     #define _WOLF_
 
-    typedef struct block_s {
-        float distance1;
-        float distance2;
-        int old_i;
-        int new_i;
-        float ray_angle1;
-        float ray_angle2;
-        float wall_height1;
-        float wall_height2;
-        int side1;
-        int side2;
-    } block_t;
-
-
 // ─────────────────────────────────────────────────────
 // ▶ Includes
 // ─────────────────────────────────────────────────────
@@ -173,6 +159,19 @@ typedef struct game_variable {
     sfClock *event_clock;
     sfClock *escape_clock;
 } game_variable_t;
+
+typedef struct block_s {
+    float distance1;
+    float distance2;
+    int old_i;
+    int new_i;
+    float ray_angle1;
+    float ray_angle2;
+    float wall_height1;
+    float wall_height2;
+    int side1;
+    int side2;
+} block_t;
 
 typedef struct all_text {
     sfTexture *level1_wall_1;

@@ -25,7 +25,6 @@ static void add_node_at_end(narrative_event_t **head,
 static void first_quest(game_t *game)
 {
     game->narrative.quest = malloc(sizeof(narrative_event_t));
-
     game->narrative.quest->type = GO_TO_THE_ELEVATOR;
     game->narrative.quest->data = (int[2]){0, 0};
     game->narrative.quest->is_event_finished = is_event_1_is_finished;

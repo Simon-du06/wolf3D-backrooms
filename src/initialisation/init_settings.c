@@ -7,34 +7,36 @@
 
 #include "game.h"
 
-static void init_back_res_button(resolution_ui_t *res_ui, game_t *game, panel_info_t *info)
+static void init_back_res_button(resolution_ui_t *res_ui,
+    game_t *game, panel_info_t *info)
 {
     float btn_height = info->height * 0.12f;
-    // Déplacement du bouton à 70% de la hauteur du panneau au lieu de calculer avec first_btn_y + 2 * space
     float back_y = info->y + info->height * 0.8f;
-    
+
     res_ui->back = create_button((sfVector2i){0, 0},
         (sfVector2i){0, 0}, "Back", game);
     sfText_setCharacterSize(res_ui->back.text, btn_height * 0.5f);
     center_button_rect(game->game_variable.window, &res_ui->back, back_y);
 }
 
-static void init_resolution_buttons(resolution_ui_t *res_ui, game_t *game, panel_info_t *info)
+static void init_resolution_buttons(resolution_ui_t *res_ui,
+    game_t *game, panel_info_t *info)
 {
-    float first_btn_y = info->title_y + info->title_size + info->height * 0.06f;
+    float first_btn_y = info->title_y + info->title_size
+        + info->height * 0.06f;
     float btn_height = info->height * 0.18f;
     float space = btn_height + info->height * 0.06f;
 
     res_ui->res_1920 = create_button((sfVector2i){0, 0},
         (sfVector2i){0, 0}, "1920x1080", game);
     sfText_setCharacterSize(res_ui->res_1920.text, btn_height * 0.5f);
-    center_button_rect(game->game_variable.window, &res_ui->res_1920, first_btn_y);
-    
+    center_button_rect(game->game_variable.window,
+        &res_ui->res_1920, first_btn_y);
     res_ui->res_800 = create_button((sfVector2i){0, 0},
         (sfVector2i){0, 0}, "800x600", game);
     sfText_setCharacterSize(res_ui->res_800.text, btn_height * 0.5f);
-    center_button_rect(game->game_variable.window, &res_ui->res_800, first_btn_y + space);
-    
+    center_button_rect(game->game_variable.window,
+        &res_ui->res_800, first_btn_y + space);
     init_back_res_button(res_ui, game, info);
 }
 
