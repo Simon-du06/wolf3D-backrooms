@@ -53,8 +53,11 @@ void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game)
 void render_wall_convex(sfRenderWindow *window, block_t *block, sfColor color1, sfColor color2, game_t *game)
 {
     sfVector2u size = sfRenderWindow_getSize(window);
-    float first_col = block->old_i * (game->game_variable.size_window.x / NUM_RAYS);
-    float second_col = block->new_i * (game->game_variable.size_window.x / NUM_RAYS);
+    float first_col = floor(block->old_i * (game->game_variable.size_window.x / NUM_RAYS));
+    float second_col = ceil(block->new_i * (game->game_variable.size_window.x / NUM_RAYS));
+    if (block->old_i > 0) {
+        first_col -= 1;
+    }
     sfVector2f start_down = {first_col, ((size.y - block->wall_height1) / 2)};
     sfVector2f end_down = {second_col, ((size.y - block->wall_height2) / 2)};
     sfVector2f start_up = {first_col, (size.y + block->wall_height1) / 2};

@@ -180,19 +180,26 @@ static sfVector2f get_map_pos_from_vector(float ray_angle,
 static int check_if_same_block(block_t *block, float ray_angle, 
     float distance, int side, player_t *player_pos)
 {
-    int block_tile_x;
-    int block_tile_y;
-    int ray_tile_x;
-    int ray_tile_y;
-
     if (block->side1 != side)
         return 0;
-    block_tile_x = (int)((player_pos->x + cos(block->ray_angle1) * block->distance1) / TILE_SIZE);
-    block_tile_y = (int)((player_pos->y + sin(block->ray_angle1) * block->distance1) / TILE_SIZE);
-    ray_tile_x = (int)((player_pos->x + cos(ray_angle) * distance) / TILE_SIZE);
-    ray_tile_y = (int)((player_pos->y + sin(ray_angle) * distance) / TILE_SIZE);
-    if (block_tile_x == ray_tile_x && block_tile_y == ray_tile_y)
-        return 1;    
+        
+    float block_hit_x = player_pos->x + cos(block->ray_angle1) * block->distance1;
+    float block_hit_y = player_pos->y + sin(block->ray_angle1) * block->distance1;
+    float ray_hit_x = player_pos->x + cos(ray_angle) * distance;
+    float ray_hit_y = player_pos->y + sin(ray_angle) * distance;
+    int block_tile_x = (int)(block_hit_x / TILE_SIZE);
+    int block_tile_y = (int)(block_hit_y / TILE_SIZE);
+    int ray_tile_x = (int)(ray_hit_x / TILE_SIZE);
+    int ray_tile_y = (int)(ray_hit_y / TILE_SIZE);
+    
+    if (side == 1) {
+        if (block_tile_y == ray_tile_y && abs(block_tile_x - ray_tile_x) <= 1)
+            return 1;
+    }
+    if (side == 2) {
+        if (block_tile_x == ray_tile_x && abs(block_tile_y - ray_tile_y) <= 1)
+            return 1;
+    }
     return 0;
 }
 
@@ -227,6 +234,7 @@ void cast_all_rays(game_t *game)
     int color;
     int material;
     int side;
+    int last_material = 0;
 
     init_block(&block);
     for (int i = 0; i < NUM_RAYS; i++) {
@@ -234,26 +242,45 @@ void cast_all_rays(game_t *game)
         if (ray_angle < 0)
             ray_angle += 2 * M_PI;
         distance = cast_single_ray(game, ray_angle, &material, &side);
-        if (get_first_ray_and_last_ray_from_a_block(&block, ray_angle, distance, side, game->player) == 1) {
-            if (block.distance1 == -1) {
-                block.distance1 = distance;
-                block.ray_angle1 = ray_angle;
-                block.side1 = side;
-            } else if (block.distance2 == -1 || i == NUM_RAYS - 1) {
-                block.distance2 = distance;
-                block.ray_angle2 = ray_angle; 
-                block.side2 = side;
-            }
+        if (i == 0) {
+            block.distance1 = distance;
+            block.ray_angle1 = ray_angle;
+            block.side1 = side;
             block.new_i = i;
+            last_material = material;
             continue;
+        }
+        if (get_first_ray_and_last_ray_from_a_block(&block, ray_angle, distance, side, game->player) == 1) {
+            block.distance2 = distance;
+            block.ray_angle2 = ray_angle;
+            block.side2 = side;
+            block.new_i = i;
+            last_material = material;
+            continue;
+        }
+        if (block.distance1 != -1 && block.distance2 != -1) {
+            calculate_wall_rendering(block.distance1, &block.wall_height1, &color, game);
+            calculate_wall_rendering(block.distance2, &block.wall_height2, &color, game);
+            render_shape_by_material(game, &block, color, last_material);
+        }
+        block.distance1 = distance;
+        block.ray_angle1 = ray_angle;
+        block.side1 = side;
+        block.distance2 = distance;
+        block.ray_angle2 = ray_angle;
+        block.side2 = side;
+        block.old_i = i;
+        block.new_i = i;
+        last_material = material;
+    }
+    if (block.distance1 != -1) {
+        if (block.distance2 == -1) {
+            block.distance2 = block.distance1;
+            block.ray_angle2 = block.ray_angle1;
+            block.side2 = block.side1;
         }
         calculate_wall_rendering(block.distance1, &block.wall_height1, &color, game);
         calculate_wall_rendering(block.distance2, &block.wall_height2, &color, game);
-        render_shape_by_material(game, &block, color, material);
-        block.distance1 = -1;
-        block.distance2 = -1;
-        block.ray_angle1 = -1;
-        block.ray_angle2 = -1;
-        block.old_i = block.new_i;
+        render_shape_by_material(game, &block, color, last_material);
     }
 }
