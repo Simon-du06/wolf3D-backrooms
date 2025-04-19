@@ -44,6 +44,7 @@ void init_game_variable(game_t *game)
     game->game_variable.click_clock = sfClock_create();
     game->game_variable.event_clock = sfClock_create();
     game->game_variable.escape_clock = sfClock_create();
+    game->game_variable.screen_clock = sfClock_create();
 }
 
 void init_game_texture(game_t *game)
@@ -51,6 +52,7 @@ void init_game_texture(game_t *game)
     game->all_text.level1_wall_1 =
     sfTexture_createFromFile("./assets/textures/wall.png", NULL);
     game->is_in_pause = false;
+    game->all_msg = NULL;
 }
 
 game_t *init_game(void)

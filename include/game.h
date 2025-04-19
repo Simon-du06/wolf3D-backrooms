@@ -158,6 +158,7 @@ typedef struct game_variable {
     sfClock *click_clock;
     sfClock *event_clock;
     sfClock *escape_clock;
+    sfClock *screen_clock;
 } game_variable_t;
 
 typedef struct block_s {
@@ -272,9 +273,8 @@ typedef struct {
 } assets_t;
 
 typedef struct screen_msg {
-    sfVector2f pos;
-    char *text;
-    int time_appear;
+    sfText *text;
+    float time_appear;
     struct screen_msg *next;
 } screen_msg_t;
 
@@ -441,6 +441,7 @@ typedef struct {
     level_t *map;
     settings_t settings;
     game_state_t level;
+    screen_msg_t *all_msg;
     ui_manager_t ui;
     event_t *events_manager;
     narrative_manager_t narrative;
@@ -558,6 +559,7 @@ void check_click_pause(game_t *game);
 void quit_game(game_t *game);
 int which_settings_menu(game_t *game);
 void update_sound(game_t *game);
+void update_all_screen_msg_positions(game_t *game);
 
 // Step 05 - Check_if_event_finished
 void check_event_list(game_t *game);
@@ -572,6 +574,9 @@ int is_event_6_is_finished(void *game);
 
 // Step 06 - User interaction
 int click_on_button(game_t *game);
+void check_screen_msg(game_t *game);
+void create_screen_msg(game_t *game, char const *text, float time_appear);
+void render_screen_msg(game_t *game);
 
 // Step 07 - Destroy
 

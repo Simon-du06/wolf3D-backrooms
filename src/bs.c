@@ -113,6 +113,7 @@ void update_player(game_t *game, player_t *player)
         return;
     if (sfKeyboard_isKeyPressed(sfKeyZ) ||
     sfKeyboard_isKeyPressed(sfKeyUp)) {
+        create_screen_msg(game, "t'avance heinnn", 0.5);
         tmp_x = player->x + move_speed * cos(player->angle);
         tmp_y = player->y + move_speed * sin(player->angle);
         if (!is_wall(game->room_manager, tmp_x, tmp_y) || GOD_MODE) {

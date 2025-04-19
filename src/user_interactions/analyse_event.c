@@ -36,10 +36,13 @@ void analyse_events(sfRenderWindow *window, sfEvent *event, game_t *game)
     }
     if (sfMouse_isButtonPressed(sfMouseLeft) &&
         is_clock_good(&game->game_variable.click_clock, 0.2)) {
+        create_screen_msg(game, "pk tu clike", 2.0f);
         check_click(game, event);
     }
     if (game->is_in_pause == false && is_clock_good(&game->game_variable.event_clock, 0.1)) {
         check_event_list(game);
     }
+    if (game->all_msg != NULL && is_clock_good(&game->game_variable.screen_clock, 0.1))
+        check_screen_msg(game);
     update_sound(game);
 }
