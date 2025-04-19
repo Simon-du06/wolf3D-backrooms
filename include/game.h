@@ -38,9 +38,9 @@
 
     //minimap
     #define MINIMAP_SIZE 200
-    #define VIEW_RANGE 8
+    #define VIEW_RANGE 9
 
-    #define ROOM_PROBAB 10 // higher = less rooms
+    #define ROOM_PROBAB 5 // higher = less rooms
     #define ROOM_SIZE 16
     #define GOD_MODE 0
 
