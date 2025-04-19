@@ -40,7 +40,7 @@ static void init_chapter_text(objective_ui_t *obj_ui,
     free(chapter_text);
 }
 
-static int init_obj_label(objective_ui_t *obj_ui,
+static void init_obj_label(objective_ui_t *obj_ui,
     panel_info_t *info, float label_y)
 {
     sfFloatRect label_bounds = sfText_getLocalBounds(obj_ui->objective_label);

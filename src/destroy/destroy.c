@@ -42,12 +42,29 @@ void destroy_main_menu(game_t *game)
 
 void destroy_pause_menu(game_t *game)
 {
-    objective_ui_t *obj = &game->ui.pause_menu_ui.objective_ui;
+    pause_menu_t *pause_ui = &game->ui.pause_menu_ui;
+    objective_ui_t *obj = &pause_ui->objective_ui;
 
+    destroy_button(&pause_ui->resume);
+    destroy_button(&pause_ui->objective);
+    destroy_button(&pause_ui->settings);
+    destroy_button(&pause_ui->quit);
     if (obj->panel)
         sfRectangleShape_destroy(obj->panel);
     if (obj->title)
         sfText_destroy(obj->title);
+    if (obj->chapter_text)
+        sfText_destroy(obj->chapter_text);
+    if (obj->objective_label)
+        sfText_destroy(obj->objective_label);
+    if (obj->objective_text)
+        sfText_destroy(obj->objective_text);
+    destroy_button(&obj->back);
+    obj->panel = NULL;
+    obj->title = NULL;
+    obj->chapter_text = NULL;
+    obj->objective_label = NULL;
+    obj->objective_text = NULL;
 }
 
 void destroy_settings_menu(game_t *game)

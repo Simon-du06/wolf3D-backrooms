@@ -247,6 +247,7 @@ typedef struct all_sound_effect {
     sfMusic *sizzling;
     sfMusic *scream;
     sfMusic *click;
+    sfMusic *main_music;
 } all_sound_effects_t;
 
 // ─────────────────────────────────────────────────────
@@ -556,6 +557,7 @@ int click_on_button_volume(game_t *game);
 void check_click_pause(game_t *game);
 void quit_game(game_t *game);
 int which_settings_menu(game_t *game);
+void update_sound(game_t *game);
 
 // Step 05 - Check_if_event_finished
 void check_event_list(game_t *game);

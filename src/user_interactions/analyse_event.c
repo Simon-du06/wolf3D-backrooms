@@ -41,4 +41,5 @@ void analyse_events(sfRenderWindow *window, sfEvent *event, game_t *game)
     if (game->is_in_pause == false && is_clock_good(&game->game_variable.event_clock, 0.1)) {
         check_event_list(game);
     }
+    update_sound(game);
 }
