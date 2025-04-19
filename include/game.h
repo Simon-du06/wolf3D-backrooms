@@ -8,16 +8,18 @@
 #ifndef _WOLF_
     #define _WOLF_
 
-typedef struct block {
-    float distance1;
-    float distance2;
-    int old_i;
-    float ray_angle1;
-    float ray_angle2;
-    int new_i;
-    float wall_height1;
-    float wall_height2;
-} block_t;
+    typedef struct block_s {
+        float distance1;
+        float distance2;
+        int old_i;
+        int new_i;
+        float ray_angle1;
+        float ray_angle2;
+        float wall_height1;
+        float wall_height2;
+        int side1;
+        int side2;
+    } block_t;
 
 
 // ─────────────────────────────────────────────────────
@@ -519,13 +521,13 @@ int is_wall(room_manager_t *manager, int x, int y);
 
 // Step 02 - Raycasting
 void cast_all_rays(game_t *game);
-float cast_single_ray(game_t *game, float ray_angle, int *material);
+float cast_single_ray(game_t *game, float ray_angle, int *material, int *side);
 
 // Step 03 - Rendering
 void render(game_t *game);
 void render_wall_column(sfRenderWindow *window, int column,
     float wall_height, sfColor color);
-void render_wall_convex(sfRenderWindow *window, block_t *block, sfColor color, game_t *game);
+void render_wall_convex(sfRenderWindow *window, block_t *block, sfColor color1, sfColor color2, game_t *game);
 void wich_main_menu(game_t *game);
 
 // Step 04 - Update

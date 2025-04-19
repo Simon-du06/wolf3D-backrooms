@@ -50,7 +50,7 @@ void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game)
 // }
 //i * (game->game_variable.size_window.x / NUM_RAYS)
 
-void render_wall_convex(sfRenderWindow *window, block_t *block, sfColor color, game_t *game)
+void render_wall_convex(sfRenderWindow *window, block_t *block, sfColor color1, sfColor color2, game_t *game)
 {
     sfVector2u size = sfRenderWindow_getSize(window);
     float first_col = block->old_i * (game->game_variable.size_window.x / NUM_RAYS);
@@ -59,10 +59,10 @@ void render_wall_convex(sfRenderWindow *window, block_t *block, sfColor color, g
     sfVector2f end_down = {second_col, ((size.y - block->wall_height2) / 2)};
     sfVector2f start_up = {first_col, (size.y + block->wall_height1) / 2};
     sfVector2f end_up = {second_col, (size.y + block->wall_height2) / 2};
-    sfVertex v1 = {.position = start_up, .color = color};
-    sfVertex v2 = {.position = end_up, .color = color};
-    sfVertex v3 = {.position = end_down, .color = color};
-    sfVertex v4 = {.position = start_down, .color = color};
+    sfVertex v1 = {.position = start_up, .color = color1};
+    sfVertex v2 = {.position = end_up, .color = color2};
+    sfVertex v3 = {.position = end_down, .color = color2};
+    sfVertex v4 = {.position = start_down, .color = color1};
     sfVertexArray *trapez = sfVertexArray_create();
 
     sfVertexArray_setPrimitiveType(trapez, sfQuads);

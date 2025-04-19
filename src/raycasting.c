@@ -84,16 +84,15 @@ float calculate_wall_distance(player_t *player, dda_params_t *params, int side,
     return perp_wall_dist * TILE_SIZE * cos(ray_angle - player->angle);
 }
 
-float cast_single_ray(game_t *game, float ray_angle, int *material)
+float cast_single_ray(game_t *game, float ray_angle, int *material, int *side)
 {
     float ray_dir[2];
     dda_params_t params;
-    int side;
 
     init_ray_direction(ray_angle, ray_dir);
     init_dda_params(game->player, ray_dir, &params);
-    *material = perform_dda(game->room_manager, &params, &side);
-    return calculate_wall_distance(game->player, &params, side,
+    *material = perform_dda(game->room_manager, &params, side);
+    return calculate_wall_distance(game->player, &params, *side,
         ray_dir, ray_angle);
 }
 
@@ -108,19 +107,31 @@ static void calculate_wall_rendering(float distance, float *wall_height,
         *color = 0;
 }
 
-static void render_column_by_material(game_t *game, block_t *block,
+static void render_shape_by_material(game_t *game, block_t *block,
     int color, int material)
 {
+    sfColor color1, color2;
+
+    if (block->side1 == 0) {
+        color1 = sfColor_fromRGB(color, color * 0.8, 0);
+    } else {
+        color1 = sfColor_fromRGB(color, color, 0);
+    }
+    if (block->side2 == 0) {
+        color2 = sfColor_fromRGB(color, color * 0.8, 0);
+    } else {
+        color2 = sfColor_fromRGB(color, color, 0);
+    }
     switch (material) {
         case 2:
-            render_wall_convex(game->game_variable.window, block,
-                sfColor_fromRGB(color / 2, color / 2, color / 4), game);
+            color1.r /= 2; color1.g /= 2; color1.b = color1.b / 4;
+            color2.r /= 2; color2.g /= 2; color2.b = color2.b / 4;
             break;
         default:
-            render_wall_convex(game->game_variable.window, block,
-                sfColor_fromRGB(color, color, 0), game);
             break;
     }
+    
+    render_wall_convex(game->game_variable.window, block, color1, color2, game);
 }
 
 static void init_block(block_t *block)
@@ -133,6 +144,8 @@ static void init_block(block_t *block)
     block->ray_angle2 = -1;
     block->wall_height1 = -1;
     block->wall_height2 = -1;
+    block->side1 = -1;
+    block->side2 = -1;
 }
 
 static int compare_two_pos(sfVector2f vector1, sfVector2f vector2)
@@ -164,34 +177,40 @@ static sfVector2f get_map_pos_from_vector(float ray_angle,
 //     return 0;
 // }
 
-static int check_if_same_block(block_t *block, float ray_angle,
-    float distance, player_t *player_pos)
+static int check_if_same_block(block_t *block, float ray_angle, 
+    float distance, int side, player_t *player_pos)
 {
-    sfVector2f map_pos = get_map_pos_from_vector(block->ray_angle1, 
-        block->distance1, player_pos);
-    sfVector2f ray_pos = get_map_pos_from_vector(ray_angle, distance, player_pos);
+    int block_tile_x;
+    int block_tile_y;
+    int ray_tile_x;
+    int ray_tile_y;
 
-    //tete de oim ça marche pas frrr
-    // if (is_similar_angle(block->distance1, block->ray_angle1, ray_angle, distance))
-    //     return 1;
-    if (compare_two_pos(map_pos, ray_pos) == 0) {
+    if (block->side1 != side)
         return 0;
-    }
-    return 1;
+    block_tile_x = (int)((player_pos->x + cos(block->ray_angle1) * block->distance1) / TILE_SIZE);
+    block_tile_y = (int)((player_pos->y + sin(block->ray_angle1) * block->distance1) / TILE_SIZE);
+    ray_tile_x = (int)((player_pos->x + cos(ray_angle) * distance) / TILE_SIZE);
+    ray_tile_y = (int)((player_pos->y + sin(ray_angle) * distance) / TILE_SIZE);
+    if (block_tile_x == ray_tile_x && block_tile_y == ray_tile_y)
+        return 1;    
+    return 0;
 }
 
 static int get_first_ray_and_last_ray_from_a_block(block_t *block,
-    float ray_angle, float distance, player_t *player_pos)
+    float ray_angle, float distance, int side, player_t *player_pos)
 {
     if (block->distance1 == -1) {
         block->distance1 = distance;
         block->ray_angle1 = ray_angle;
+        block->side1 = side;
         return 1;
     }
-    if (check_if_same_block(block, ray_angle, distance, player_pos) == 1) {
+    
+    if (check_if_same_block(block, ray_angle, distance, side, player_pos) == 1) {
         if (block->distance1 != distance) {
             block->distance2 = distance;
             block->ray_angle2 = ray_angle;
+            block->side2 = side;
         }
         return 1;
     }
@@ -208,20 +227,30 @@ void cast_all_rays(game_t *game)
     float distance;
     int color;
     int material;
+    int side;
 
     init_block(&block);
     for (int i = 0; i < NUM_RAYS; i++) {
         ray_angle = fmod(start_angle + (i * increment_angle), 2 * M_PI);
         if (ray_angle < 0)
             ray_angle += 2 * M_PI;
-        distance = cast_single_ray(game, ray_angle, &material);
-        if (get_first_ray_and_last_ray_from_a_block(&block, ray_angle, distance, game->player) == 1) {
+        distance = cast_single_ray(game, ray_angle, &material, &side);
+        if (get_first_ray_and_last_ray_from_a_block(&block, ray_angle, distance, side, game->player) == 1) {
+            if (block.distance1 == -1) {
+                block.distance1 = distance;
+                block.ray_angle1 = ray_angle;
+                block.side1 = side;
+            } else if (block.distance2 == -1 || i == NUM_RAYS - 1) {
+                block.distance2 = distance;
+                block.ray_angle2 = ray_angle; 
+                block.side2 = side;
+            }
             block.new_i = i;
             continue;
         }
         calculate_wall_rendering(block.distance1, &block.wall_height1, &color, game);
         calculate_wall_rendering(block.distance2, &block.wall_height2, &color, game);
-        render_column_by_material(game, &block, color, material);
+        render_shape_by_material(game, &block, color, material);
         block.distance1 = -1;
         block.distance2 = -1;
         block.ray_angle1 = -1;
