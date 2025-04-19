@@ -205,7 +205,6 @@ static int get_first_ray_and_last_ray_from_a_block(block_t *block,
         block->side1 = side;
         return 1;
     }
-    
     if (check_if_same_block(block, ray_angle, distance, side, player_pos) == 1) {
         if (block->distance1 != distance) {
             block->distance2 = distance;
