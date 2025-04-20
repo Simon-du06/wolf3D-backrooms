@@ -549,7 +549,8 @@ float cast_single_ray(game_t *game, float ray_angle, int *material, int *side);
 void render(game_t *game);
 void render_wall_column(sfRenderWindow *window, int column,
     float wall_height, sfColor color);
-void render_wall_convex(sfRenderWindow *window, block_t *block, int material, game_t *game);
+void render_wall_convex(sfRenderWindow *window,
+    block_t *block, int material, game_t *game);
 void wich_main_menu(game_t *game);
 void wich_settings_menu(game_t *game);
 void render_pause_menu(game_t *game);
