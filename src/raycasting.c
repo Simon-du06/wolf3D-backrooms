@@ -159,25 +159,17 @@ static sfVector2f get_map_pos_from_vector(float ray_angle,
 static int check_if_same_block(block_t *block, float ray_angle, 
     float distance, int side, player_t *player_pos)
 {
-    float block_hit_x;
-    float block_hit_y;
-    float ray_hit_x;
-    float ray_hit_y;
-    int block_tile_x;
-    int block_tile_y;
-    int ray_tile_x;
-    int ray_tile_y;
+    float block_hit_x = player_pos->x + cos(block->ray_angle1) * block->distance1;
+    float block_hit_y = player_pos->y + sin(block->ray_angle1) * block->distance1;
+    float ray_hit_x = player_pos->x + cos(ray_angle) * distance;
+    float ray_hit_y = player_pos->y + sin(ray_angle) * distance;
+    int block_tile_x = (int)(block_hit_x / TILE_SIZE);
+    int block_tile_y = (int)(block_hit_y / TILE_SIZE);
+    int ray_tile_x = (int)(ray_hit_x / TILE_SIZE);
+    int ray_tile_y = (int)(ray_hit_y / TILE_SIZE);
 
     if (block->side1 != side)
         return 0;
-    block_hit_x = player_pos->x + cos(block->ray_angle1) * block->distance1;
-    block_hit_y = player_pos->y + sin(block->ray_angle1) * block->distance1;
-    ray_hit_x = player_pos->x + cos(ray_angle) * distance;
-    ray_hit_y = player_pos->y + sin(ray_angle) * distance;
-    block_tile_x = (int)(block_hit_x / TILE_SIZE);
-    block_tile_y = (int)(block_hit_y / TILE_SIZE);
-    ray_tile_x = (int)(ray_hit_x / TILE_SIZE);
-    ray_tile_y = (int)(ray_hit_y / TILE_SIZE);
     if (side == 1) {
         if (block_tile_y == ray_tile_y && abs(block_tile_x - ray_tile_x) <= 1)
             return 1;
@@ -198,6 +190,8 @@ static int get_first_ray_and_last_ray_from_a_block(block_t *block,
         block->side1 = side;
         return 1;
     }
+    if (block->side1 != side)
+        return 0;
     if (check_if_same_block(block, ray_angle, distance, side, player_pos) == 1) {
         if (block->distance1 != distance) {
             block->distance2 = distance;
@@ -302,9 +296,8 @@ void cast_all_rays(game_t *game)
             continue;
         }
         if (update_current_block(&block, ray_angle, distance, side, game->player, 
-                                material, &last_material, i)) {
+            material, &last_material, i))
             continue;
-        }
         render_block(game, &block, last_material);
         start_new_block(&block, distance, ray_angle, side, i, material, &last_material);
     }

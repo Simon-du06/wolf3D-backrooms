@@ -108,17 +108,17 @@ static void calculate_vertices(sfVector2u size, block_t *block, float first_col,
 
 static sfVertexArray* create_quad(sfVector2f vertices[4], block_t *block, game_t *game, int material)
 {
-    float camerax = 0.5f * game->game_variable.size_window.y;
-    sfVector2f rayvect = {cos(block->ray_angle1), sin(block->ray_angle1)};
-    sfVector2f raypos = {game->player->x / TILE_SIZE, game->player->y / TILE_SIZE};
-    sfVector2u textsize = sfTexture_getSize(game->all_text.level1_wall_1);
-    float wallx = raypos.x + block->distance1 * rayvect.x;
-    wallx -= floor(wallx);
-    float textx = textsize.x * wallx;
+    // float camerax = 0.5f * game->game_variable.size_window.y;
+    // sfVector2f rayvect = {cos(block->ray_angle1), sin(block->ray_angle1)};
+    // sfVector2f raypos = {game->player->x / TILE_SIZE, game->player->y / TILE_SIZE};
+    // sfVector2u textsize = sfTexture_getSize(game->all_text.level1_wall_1);
+    // float wallx = raypos.x + block->distance1 * rayvect.x;
+    // wallx -= floor(wallx);
+    // float textx = textsize.x * wallx;
     sfVertexArray *trapez = sfVertexArray_create();
-    sfVertex v1 = {.position = vertices[0], .color = sfWhite, .texCoords = {textx, 0.0f}};
-    sfVertex v2 = {.position = vertices[1], .color = sfWhite, .texCoords = {textx, textsize.y}};
-    sfVertex v3 = {.position = vertices[2], .color = sfWhite, .texCoords = {0.0f, textx}};
+    sfVertex v1 = {.position = vertices[0], .color = sfWhite, .texCoords = {0.0f, 512.0f}};
+    sfVertex v2 = {.position = vertices[1], .color = sfWhite, .texCoords = {512.0f, 512.0f}};
+    sfVertex v3 = {.position = vertices[2], .color = sfWhite, .texCoords = {512.0f, 0.0f}};
     sfVertex v4 = {.position = vertices[3], .color = sfWhite, .texCoords = {0.0f, 0.0f}};
 
     sfVertexArray_append(trapez, v1);
