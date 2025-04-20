@@ -110,27 +110,7 @@ static void calculate_wall_rendering(float distance, float *wall_height,
 static void render_shape_by_material(game_t *game, block_t *block,
     int color, int material)
 {
-    sfColor color1, color2;
-
-    if (block->side1 == 0) {
-        color1 = sfColor_fromRGB(color, color * 0.8, 0);
-    } else {
-        color1 = sfColor_fromRGB(color, color, 0);
-    }
-    if (block->side2 == 0) {
-        color2 = sfColor_fromRGB(color, color * 0.8, 0);
-    } else {
-        color2 = sfColor_fromRGB(color, color, 0);
-    }
-    switch (material) {
-        case 2:
-            color1.r /= 2; color1.g /= 2; color1.b = color1.b / 4;
-            color2.r /= 2; color2.g /= 2; color2.b = color2.b / 4;
-            break;
-        default:
-            break;
-    }
-    render_wall_convex(game->game_variable.window, block, color1, color2, game);
+    render_wall_convex(game->game_variable.window, block, material, game);
 }
 
 static void init_block(block_t *block)

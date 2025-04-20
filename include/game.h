@@ -179,6 +179,7 @@ typedef struct all_text {
     sfTexture *level1_ceiling;
     sfTexture *level1_floor;
     sfVertexArray *floorpixel;
+    sfVertexArray *ceilpixel;
 } all_text_t;
 
 typedef struct button_s {
@@ -548,7 +549,7 @@ float cast_single_ray(game_t *game, float ray_angle, int *material, int *side);
 void render(game_t *game);
 void render_wall_column(sfRenderWindow *window, int column,
     float wall_height, sfColor color);
-void render_wall_convex(sfRenderWindow *window, block_t *block, sfColor color1, sfColor color2, game_t *game);
+void render_wall_convex(sfRenderWindow *window, block_t *block, int material, game_t *game);
 void wich_main_menu(game_t *game);
 void wich_settings_menu(game_t *game);
 void render_pause_menu(game_t *game);

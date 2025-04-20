@@ -24,7 +24,9 @@ void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game)
     sfVector2f position = {player->x / TILE_SIZE, player->y / TILE_SIZE};
     float camera_z = win.y * 0.5f;
     sfVertexArray_clear(game->all_text.floorpixel);
+    sfVertexArray_clear(game->all_text.ceilpixel);
     sfVertexArray *floorpixel = game->all_text.floorpixel;
+    sfVertexArray *ceilpixel = game->all_text.ceilpixel;
     for (int y = win.y / 2; y < win.y; y++) {
         sfVector2f raydirleft = {direction.x - plane.x, direction.y - plane.y};
         sfVector2f raydirright = {direction.x + plane.x, direction.y + plane.y};
@@ -44,9 +46,30 @@ void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game)
             floor.x += floorstep.x;
             floor.y += floorstep.y;
         }
+        int ceiling_y = win.y - y - 1;
+        rowdistance = camera_z / ((float)ceiling_y - win.y / 2);
+        sfVector2f raydirleft_ceiling = {-direction.x + plane.x, -direction.y + plane.y};
+        sfVector2f raydirright_ceiling = {-direction.x - plane.x, -direction.y - plane.y};
+        floorstep.x = (rowdistance * (raydirright_ceiling.x - raydirleft_ceiling.x)) / win.x;
+        floorstep.y = (rowdistance * (raydirright_ceiling.y - raydirleft_ceiling.y)) / win.x;
+        sfVector2f ceiling = {
+            (position.x + (rowdistance * raydirleft_ceiling.x)),
+            (position.y + (rowdistance * raydirleft_ceiling.y))};
+        for (int x = 0; x < win.x; x++) {
+            sfVector2i cell = {(int)ceiling.x, (int)ceiling.y};
+            sfVector2u textsize = sfTexture_getSize(game->all_text.level1_ceiling);
+            sfVector2f textcoord;
+            textcoord.x = (textsize.x * (ceiling.x - (float)cell.x));
+            textcoord.y = (textsize.y * (ceiling.y - (float)cell.y));
+            sfVertexArray_append(ceilpixel, (sfVertex){.position = {x, ceiling_y}, .texCoords = textcoord, .color = sfWhite});
+            ceiling.x += floorstep.x;
+            ceiling.y += floorstep.y;
+        }
     }
+    sfRenderStates stats1 = {.blendMode = sfBlendAlpha, .transform = sfTransform_Identity, .texture = game->all_text.level1_ceiling};
     sfRenderStates stats = {.blendMode = sfBlendAlpha, .transform = sfTransform_Identity, .texture = game->all_text.level1_floor};
     sfRenderWindow_drawVertexArray(window, floorpixel, &stats);
+    sfRenderWindow_drawVertexArray(window, ceilpixel, &stats1);
 }
 
 // void render_wall_column(sfRenderWindow *window, int column, float wall_height,
@@ -83,13 +106,20 @@ static void calculate_vertices(sfVector2u size, block_t *block, float first_col,
     vertices[3] = (sfVector2f){first_col, ((size.y - block->wall_height1) / 2)};
 }
 
-static sfVertexArray* create_quad(sfVector2f vertices[4], sfColor color1, sfColor color2)
+static sfVertexArray* create_quad(sfVector2f vertices[4], block_t *block, game_t *game, int material)
 {
+    float camerax = 0.5f * game->game_variable.size_window.y;
+    sfVector2f rayvect = {cos(block->ray_angle1), sin(block->ray_angle1)};
+    sfVector2f raypos = {game->player->x / TILE_SIZE, game->player->y / TILE_SIZE};
+    sfVector2u textsize = sfTexture_getSize(game->all_text.level1_wall_1);
+    float wallx = raypos.x + block->distance1 * rayvect.x;
+    wallx -= floor(wallx);
+    float textx = textsize.x * wallx;
     sfVertexArray *trapez = sfVertexArray_create();
-    sfVertex v1 = {.position = vertices[0], .color = sfWhite, .texCoords = {0, 0}};
-    sfVertex v2 = {.position = vertices[1], .color = sfWhite, .texCoords = {512, 0}};
-    sfVertex v3 = {.position = vertices[2], .color = sfWhite, .texCoords = {512, 512}};
-    sfVertex v4 = {.position = vertices[3], .color = sfWhite, .texCoords = {0, 512}};
+    sfVertex v1 = {.position = vertices[0], .color = sfWhite, .texCoords = {textx, 0.0f}};
+    sfVertex v2 = {.position = vertices[1], .color = sfWhite, .texCoords = {textx, textsize.y}};
+    sfVertex v3 = {.position = vertices[2], .color = sfWhite, .texCoords = {0.0f, textx}};
+    sfVertex v4 = {.position = vertices[3], .color = sfWhite, .texCoords = {0.0f, 0.0f}};
 
     sfVertexArray_append(trapez, v1);
     sfVertexArray_append(trapez, v2);
@@ -99,7 +129,7 @@ static sfVertexArray* create_quad(sfVector2f vertices[4], sfColor color1, sfColo
     return trapez;
 }
 
-void render_wall_convex(sfRenderWindow *window, block_t *block, sfColor color1, sfColor color2, game_t *game)
+void render_wall_convex(sfRenderWindow *window, block_t *block, int material, game_t *game)
 {
     sfVector2u size;
     float first_col;
@@ -112,7 +142,7 @@ void render_wall_convex(sfRenderWindow *window, block_t *block, sfColor color1, 
     size = sfRenderWindow_getSize(window);
     calculate_columns(block, game, &first_col, &second_col);
     calculate_vertices(size, block, first_col, second_col, vertices);
-    trapez = create_quad(vertices, color1, color2);
+    trapez = create_quad(vertices, block, game, material);
     sfRenderWindow_drawVertexArray(window, trapez, &states);
     sfVertexArray_destroy(trapez);
 }

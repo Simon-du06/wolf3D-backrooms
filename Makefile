@@ -24,7 +24,7 @@ SRCS	+=	$(wildcard ./src/screen_msg/*.c)
 OBJS	=	$(SRCS:.c=.o)
 
 CFLAGS  =	-Wall -Wextra -Wno-unused -lcsfml-graphics -lcsfml-window \
-		-lcsfml-system -lcsfml-audio -lm -I ./include -g3
+		-lcsfml-system -lcsfml-audio -lm -I ./include -O3
 
 $(NAME)	:	$(OBJS)
 			gcc $(OBJS) $(CFLAGS) -o $(NAME)
