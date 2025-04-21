@@ -264,6 +264,10 @@ typedef struct {
 
 typedef struct {
     sfVector2f position;
+    sfTexture *texture;
+    sfSprite *sprite;
+    sfVector2f scale;
+    sfIntRect rect;
     enemy_state_t state;
     float detection_radius;
     float speed;
@@ -383,5 +387,8 @@ int count_files_in_rooms_folder(void);
 
 // From minimap.c
 void display_minimap(game_t *game);
+
+// From enemies.c
+enemy_t *init_ennemy(char *path, sfIntRect rect, sfVector2f scale);
 
 #endif /* _WOLF_ */

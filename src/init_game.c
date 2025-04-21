@@ -46,5 +46,6 @@ int init_game(game_t *game)
     }
     game->map = NULL;
     game->level = MAIN_MENU;
+    game->map->enemies = init_ennemy("assets/sprites/ducky.png", (sfIntRect) {0, 32, 32, 32}, (sfVector2f) {7, 7});
     return 1;
 }
