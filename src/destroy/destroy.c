@@ -150,8 +150,4 @@ void destroy_all_ui_menus(game_t *game)
     destroy_volume_menu(game);
     destroy_sensitivity_menu(game);
     destroy_inventory_menu(game);
-    if (game->ui.font) {
-        sfFont_destroy(game->ui.font);
-        game->ui.font = NULL;
-    }
 }

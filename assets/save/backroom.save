@@ -1,9 +1,9 @@
-sensitivity;1.00000
+sensitivity;1.000000
 music;30
 sfx;100
 health;0
 stamina;0
 sanity;0
-px;16008
-py;16008
-angle;0
+px;15846
+py;16004
+angle;-2.85

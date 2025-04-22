@@ -21,8 +21,6 @@ sfRenderWindow *init_window(unsigned int width,
 
 void init_ui(game_t *game)
 {
-    game->ui = (ui_manager_t){0};
-    game->ui.font = sfFont_createFromFile("./assets/font/backroom_font.ttf");
     init_main_menu(game);
     init_pause_menu(game);
     init_resolution_menu(game);
@@ -65,6 +63,8 @@ game_t *init_game(void)
     game_t *game = malloc(sizeof(game_t));
 
     game->player = malloc(sizeof(player_t));
+    game->ui = (ui_manager_t){0};
+    game->ui.font = sfFont_createFromFile("./assets/font/backroom_font.ttf");
     load(game);
     init_game_variable(game);
     init_game_texture(game);

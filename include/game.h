@@ -27,8 +27,8 @@
 // ─────────────────────────────────────────────────────
 
     #define MAX_QUESTS 6
-    #define WINDOW_X 800
-    #define WINDOW_Y 600
+    #define WINDOW_X 1920
+    #define WINDOW_Y 1080
     #define TILE_SIZE 16
     #define FOV (M_PI / 3)
     #define NUM_RAYS 800
