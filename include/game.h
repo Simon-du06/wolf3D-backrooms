@@ -109,6 +109,11 @@ typedef enum {
 } narrative_event_type_t;
 
 typedef enum {
+    BACTERIA,
+    TUNG_SAHUR,
+} ennemies_t;
+
+typedef enum {
     ENEMY_IDLE,
     ENEMY_PATROLLING,
     ENEMY_ALERTED,
@@ -262,7 +267,7 @@ typedef struct {
 // ▶ Gameplay
 // ─────────────────────────────────────────────────────
 
-typedef struct {
+typedef struct enemy_s {
     sfVector2f position;
     sfTexture *texture;
     sfSprite *sprite;
@@ -270,11 +275,11 @@ typedef struct {
     sfIntRect rect;
     enemy_state_t state;
     float detection_radius;
-    float speed;
     float chase_speed;
     sfVector2f target_position;
     float lost_timer;
     bool is_active;
+    struct enemy_s *next;
 } enemy_t;
 
 typedef struct event {
@@ -390,5 +395,6 @@ void display_minimap(game_t *game);
 
 // From enemies.c
 enemy_t *init_ennemy(char *path, sfIntRect rect, sfVector2f scale);
+void create_ennemy(ennemies_t type, game_t *game, float delay, sfVector2f pos);
 
 #endif /* _WOLF_ */

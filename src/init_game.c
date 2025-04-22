@@ -44,8 +44,8 @@ int init_game(game_t *game)
         sfRenderWindow_destroy(game->window);
         return 0;
     }
-    game->map = NULL;
+    game->map = calloc(1, sizeof(level_t));
     game->level = MAIN_MENU;
-    game->map->enemies = init_ennemy("assets/sprites/ducky.png", (sfIntRect) {0, 32, 32, 32}, (sfVector2f) {7, 7});
+    create_ennemy(BACTERIA, game, 0, (sfVector2f) {0, 0});
     return 1;
 }
