@@ -55,11 +55,25 @@ static void change_level(game_t *game)
     }
 }
 
+static void new_transition(game_t *game, int delay)
+{
+    game->transition.is_in_transition = true;
+    game->transition.delay = (float)delay;
+    game->transition.mid_delay = (float)delay / 2.0f;
+    game->transition.color = sfBlack;
+}
+
 static void do_event(game_t *game)
 {
     switch (game->events_manager->type) {
     case EVENT_CHANGE_LEVEL:
         change_level(game);
+        break;
+    case EVENT_MESSAGE:
+        create_screen_msg(game, (char *)game->events_manager->data, 5.0f);
+        break;
+    case EVENT_TRANSITION:
+        new_transition(game, (int)game->events_manager->data);
         break;
     default:
         break;
