@@ -45,6 +45,7 @@ void create_bacteria(game_t *game, float delay, sfVector2f pos)
     bacteria->sprite = sfSprite_create();
     sfSprite_setScale(bacteria->sprite, bacteria->scale);
     sfSprite_setTexture(bacteria->sprite, bacteria->texture, sfTrue);
+    sfSprite_setTextureRect(bacteria->sprite, bacteria->rect);
     add_linkedlist(game, bacteria);
 }
 
