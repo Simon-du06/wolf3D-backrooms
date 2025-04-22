@@ -513,6 +513,8 @@ void init_ui(game_t *game);
 sfRenderWindow *init_window(unsigned int width,
     unsigned int height, const char *title);
 void init_objective_ui(game_t *game);
+int load(game_t *game);
+int associate_value(char *token, game_t *game, char **ptr);
 
 button_t create_button(sfVector2i pos, sfVector2i vector, char *msg,
     game_t *game);
@@ -604,6 +606,7 @@ void destroy_room_manager(room_manager_t *manager);
 void free_room_layout(int **layout);
 int get_room_tile(room_manager_t *manager, int room_index, int x, int y);
 int count_files_in_rooms_folder(void);
+void save(game_t *game);
 
 // From minimap.c
 void display_minimap(game_t *game);

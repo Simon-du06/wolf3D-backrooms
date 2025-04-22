@@ -18,6 +18,7 @@ SRCS	+=	$(wildcard ./src/my_malloc/*.c)
 SRCS	+=	$(wildcard ./src/destroy/*.c)
 SRCS	+=	$(wildcard ./src/sound/*.c)
 SRCS	+=	$(wildcard ./src/screen_msg/*.c)
+SRCS	+=  $(wildcard ./src/save_sys/*.c)
 # SRCS	=	$(wildcard ./src/tests/*.c)
 # SRCS	+=	$(wildcard ./src/map_generation/*.c)
 

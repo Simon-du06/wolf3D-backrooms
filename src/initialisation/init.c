@@ -38,9 +38,6 @@ void init_game_variable(game_t *game)
     game->game_variable.window = init_window(game->game_variable.size_window.x,
         game->game_variable.size_window.y, "wolf3d");
     game->game_variable.event = (sfEvent){0};
-    game->game_variable.health = 100;
-    game->game_variable.stamina = 100;
-    game->game_variable.sanity = 100;
     game->game_variable.click_clock = sfClock_create();
     game->game_variable.event_clock = sfClock_create();
     game->game_variable.escape_clock = sfClock_create();
@@ -67,18 +64,18 @@ game_t *init_game(void)
 {
     game_t *game = malloc(sizeof(game_t));
 
+    game->player = malloc(sizeof(player_t));
+    load(game);
     init_game_variable(game);
     init_game_texture(game);
     init_narrative_manager(game);
     init_ui(game);
     game->level = MAIN_MENU;
     init_sound(game);
-    game->player = malloc(sizeof(player_t));
     if (!game->player) {
         sfRenderWindow_destroy(game->game_variable.window);
         return 0;
     }
-    init_player(game->player);
     game->room_manager = create_room_manager();
     if (!game->room_manager || !load_all_rooms(game->room_manager)) {
         free(game->player);
