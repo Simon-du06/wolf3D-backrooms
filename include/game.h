@@ -254,7 +254,7 @@ typedef struct {
     float width;        // Largeur du panel
     float height;       // Hauteur du panel
     float x;            // Position X
-    float y;            // Position Y 
+    float y;            // Position Y
     float title_y;      // Position Y du titre
     unsigned int title_size;  // Taille du texte du titre
     const char *title_text;   // Texte du titre

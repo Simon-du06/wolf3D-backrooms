@@ -66,6 +66,8 @@ game_t *init_game(void)
         sfRenderWindow_destroy(game->game_variable.window);
         return 0;
     }
-    game->map = NULL;
+    game->map = calloc(1, sizeof(level_t));
+    game->level = MAIN_MENU;
+    create_ennemy(BACTERIA, game, 0, (sfVector2f) {0, 0});
     return game;
 }

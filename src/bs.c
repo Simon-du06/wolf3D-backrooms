@@ -49,6 +49,14 @@ void render_wall_column(sfRenderWindow *window, int column, float wall_height,
     sfRectangleShape_destroy(line);
 }
 
+void try_move_player(game_t *game, player_t *player, float new_x, float new_y)
+{
+    if (!is_wall(game->room_manager, new_x, new_y) || GOD_MODE) {
+        player->x = new_x;
+        player->y = new_y;
+    }
+}
+
 void update_player(game_t *game, player_t *player)
 {
     int move_speed = 2;
@@ -56,28 +64,18 @@ void update_player(game_t *game, player_t *player)
     float tmp_x;
     float tmp_y;
 
-    if (sfKeyboard_isKeyPressed(sfKeyZ) ||
-    sfKeyboard_isKeyPressed(sfKeyUp)) {
+    if (sfKeyboard_isKeyPressed(sfKeyZ)) {
         tmp_x = player->x + move_speed * cos(player->angle);
         tmp_y = player->y + move_speed * sin(player->angle);
-        if (!is_wall(game->room_manager, tmp_x, tmp_y) || GOD_MODE) {
-            player->x = tmp_x;
-            player->y = tmp_y;
-        }
+        try_move_player(game, player, tmp_x, tmp_y);
     }
-    if (sfKeyboard_isKeyPressed(sfKeyS) ||
-    sfKeyboard_isKeyPressed(sfKeyDown)) {
+    if (sfKeyboard_isKeyPressed(sfKeyS)) {
         tmp_x = player->x - move_speed * cos(player->angle);
         tmp_y = player->y - move_speed * sin(player->angle);
-        if (!is_wall(game->room_manager, tmp_x, tmp_y) || GOD_MODE) {
-            player->x = tmp_x;
-            player->y = tmp_y;
-        }
+        try_move_player(game, player, tmp_x, tmp_y);
     }
-    if (sfKeyboard_isKeyPressed(sfKeyQ) ||
-    sfKeyboard_isKeyPressed(sfKeyLeft))
+    if (sfKeyboard_isKeyPressed(sfKeyQ))
         player->angle -= rotation_speed;
-    else if (sfKeyboard_isKeyPressed(sfKeyD) ||
-    sfKeyboard_isKeyPressed(sfKeyRight))
+    else if (sfKeyboard_isKeyPressed(sfKeyD))
         player->angle += rotation_speed;
 }
