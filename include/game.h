@@ -26,16 +26,21 @@
 // ▶ Constants
 // ─────────────────────────────────────────────────────
 
+    #define MAX_QUESTS 6
     #define WINDOW_X 800
     #define WINDOW_Y 600
-    #define TILE_SIZE 32
+    #define TILE_SIZE 16
     #define FOV (M_PI / 3)
     #define NUM_RAYS 800
     #define MAX_RAY_DISTANCE 2048
     #define MAX_INVENTORY_ITEMS 10
     #define NB_WALL_TYPES 14
-    #define MINIMAP_SIZE 100
-    #define ROOM_PROBAB 10 // higher = less rooms
+
+    //minimap
+    #define MINIMAP_SIZE 200
+    #define VIEW_RANGE 9
+
+    #define ROOM_PROBAB 5 // higher = less rooms
     #define ROOM_SIZE 16
     #define GOD_MODE 0
 
@@ -86,10 +91,10 @@ typedef enum {
     EVENT_MESSAGE,
     EVENT_TELEPORT,
     EVENT_PLAY_SOUND,
-    EVENT_LOAD_LEVEL,
+    EVENT_CHANGE_LEVEL,
     EVENT_ENEMY_TRIGGER,
     EVENT_CHANGE_STATE,
-    EVENT_ADD_OBJECTIVE,
+    EVENT_ADD_OBJECTIVE
 } event_type_t;
 
 typedef enum {
@@ -97,15 +102,22 @@ typedef enum {
     PAUSE_OPTION_OBJECTIVES,
     PAUSE_OPTION_SETTINGS,
     PAUSE_OPTION_QUIT,
-    PAUSE_OPTION_COUNT
 } pause_menu_option_t;
 
 typedef enum {
-    NARRATIVE_EVENT_DIALOGUE,
-    NARRATIVE_EVENT_CUTSCENE,
-    NARRATIVE_EVENT_OBJECTIVE_UPDATE,
-    NARRATIVE_EVENT_LEVEL_UNLOCK,
-    NARRATIVE_EVENT_JUMPSCARE
+    MAIN_OPTIONS,
+    MAIN_OPTION_SETTINGS
+} main_menu_option_t;
+
+typedef enum {
+    GO_TO_THE_ELEVATOR,
+    INSPECT_THE_ELEVATOR,
+    FIND_THE_BOOK,
+    GET_BACK_TO_THE_ELEVATOR,
+    FIND_THE_ENGRENAGE,
+    FIND_THE_ENGRENAGE_POOL,
+    GET_BACK_TO_THE_ELEVATOR_2,
+    RUN,
 } narrative_event_type_t;
 
 typedef enum {
@@ -128,9 +140,43 @@ typedef enum {
     JS_COMBINED
 } jumpscare_type_t;
 
+typedef enum {
+    RESOLUTION_1920X1080,
+    RESOLUTION_800X600,
+} resolution_t;
+
+typedef enum {
+    SETTINGS_IN,
+    SETTINGS_VOLUME,
+    SETTINGS_SENSITIVITY,
+    SETTINGS_RESOLUTION,
+    SETTINGS_BACK,
+} settings_option_t;
+
 // ─────────────────────────────────────────────────────
 // ▶ Core Structures
 // ─────────────────────────────────────────────────────
+
+typedef struct game_variable {
+    int score;
+    int health;
+    int sanity;
+    int stamina;
+    sfRenderWindow *window;
+    sfVector2u size_window;
+    sfEvent event;
+    sfClock *click_clock;
+    sfClock *event_clock;
+} game_variable_t;
+
+typedef struct button_s {
+    sfRectangleShape *rect;
+    sfText *text;
+    sfColor color;
+    sfText *help_text;
+    sfRectangleShape *help_rect;
+    int offset;
+} button_t;
 
 typedef struct {
     float x;
@@ -160,25 +206,25 @@ typedef struct {
     int item_count;
 } inventory_t;
 
-typedef struct objective_step {
-    char *description;
-    bool is_completed;
-    struct objective_step *next;
-} objective_step_t;
+// typedef struct objective_step {
+//     char *description;
+//     bool is_completed;
+//     struct objective_step *next;
+// } objective_step_t;
 
-typedef struct objective {
-    char *title;
-    bool is_main_objective;
-    char *required_item;
-    objective_step_t *steps;
-    struct objective *next;
-} objective_t;
+// typedef struct objective{
+//     char *title;
+//     bool is_main_objective;
+//     char *required_item;
+//     objective_step_t *steps;
+//     struct objective *next;
+// } objective_t;
 
-typedef struct {
-    objective_t *head;
-    int total_main_objectives;
-    int completed_main_objectives;
-} objective_list_t;
+// typedef struct {
+//     objective_t *head;
+//     int total_main_objectives;
+//     int completed_main_objectives;
+// } objective_list_t;
 
 typedef struct {
     pause_menu_option_t selected;
@@ -189,25 +235,32 @@ typedef struct {
 // ▶ Audio
 // ─────────────────────────────────────────────────────
 
-typedef struct sound_effect {
-    sfSound *sound;
-    sfSoundBuffer *buffer;
-    char *path;
-} sound_effect_t;
-
 typedef struct all_sound_effect {
-    sound_effect_t *scary_voice;
-    sound_effect_t *door_open;
-    sound_effect_t *door_close;
-    sound_effect_t *door_knock;
-    sound_effect_t *footsteps;
-    sound_effect_t *sizzling;
-    sound_effect_t *scream;
+    sfMusic *scary_voice;
+    sfMusic *door_open;
+    sfMusic *door_close;
+    sfMusic *door_knock;
+    sfMusic *footsteps;
+    sfMusic *sizzling;
+    sfMusic *scream;
+    sfMusic *click;
 } all_sound_effects_t;
 
 // ─────────────────────────────────────────────────────
 // ▶ Visual
 // ─────────────────────────────────────────────────────
+
+typedef struct {
+    float width;        // Largeur du panel
+    float height;       // Hauteur du panel
+    float x;            // Position X
+    float y;            // Position Y 
+    float title_y;      // Position Y du titre
+    unsigned int title_size;  // Taille du texte du titre
+    const char *title_text;   // Texte du titre
+    sfFont *font;       // Police utilisée
+    sfVector2u win_size; // Taille de la fenêtre
+} panel_info_t;
 
 typedef struct {
     sfTexture *wall_textures[NB_WALL_TYPES];
@@ -224,7 +277,7 @@ typedef struct screen_msg {
 typedef struct {
     float music_volume;
     float sfx_volume;
-    bool fullscreen;
+    resolution_t resolution;
     float mouse_sensitivity;
 } settings_t;
 
@@ -236,7 +289,51 @@ typedef struct {
 } inventory_ui_item_t;
 
 typedef struct {
+    sfRectangleShape *panel;
+    sfText *title;
+    bool is_visible;
+} objective_ui_t;
+
+typedef struct {
+    sfText *title;
+    button_t res_1920;
+    button_t res_800;
+    sfRectangleShape *panel;
+} resolution_ui_t;
+
+typedef struct {
+    sfText *title;
+    button_t minus;
+    button_t plus;
+    button_t sfx_minus;
+    button_t sfx_plus;
+    sfText *sfx_label;
+    sfText *sfx_value_text;
+    sfText *value_text;
+    sfRectangleShape *panel;
+} volume_ui_t;
+
+typedef struct {
+    sfText *title;
+    button_t minus;
+    button_t plus;
+    sfText *value_text;
+    sfRectangleShape *panel;
+} sensitivity_ui_t;
+
+typedef struct {
+    sfText *title;
+    button_t volume;
+    button_t sensitivity;
+    button_t resolution;
+    button_t back;
+    sfRectangleShape *panel;
+    settings_option_t selected_option;
+} settings_ui_t;
+
+typedef struct {
     inventory_ui_item_t ui_items[MAX_INVENTORY_ITEMS];
+    button_t all_inv[MAX_INVENTORY_ITEMS];
     int selected_index;
     sfRectangleShape *panel;
     sfVector2f position;
@@ -247,7 +344,6 @@ typedef struct jumpscare {
     jumpscare_type_t type;  // Type de jumpscare
     sfTexture *image;       // Image à afficher (si applicable)
     sfSprite *sprite;       // Sprite à dessiner à l’écran
-    sound_effect_t *sound;  // Son effrayant à jouer
     float duration;         // Durée du jumpscare en secondes
     bool has_played;        // Pour éviter de rejouer un jumpscare
     float trigger_radius;   // Zone de déclenchement (distance au joueur)
@@ -257,10 +353,25 @@ typedef struct jumpscare {
 } jumpscare_t;
 
 typedef struct {
-    pause_menu_t pause_menu;
-    objective_list_t *objectives;
-    settings_t settings;
+    sfSprite *background_s;
+    sfTexture *background_t;
+    sfText *title;
+    button_t play;
+    button_t settings;
+    button_t quit;
+    main_menu_option_t selected_option;
+} main_menu_t;
+
+typedef struct {
+    pause_menu_t pause_menu_ui;
     inventory_ui_t inventory_ui;
+    objective_ui_t objective_ui;
+    settings_ui_t settings_ui;
+    resolution_ui_t resolution_ui;
+    volume_ui_t volume_ui;
+    sensitivity_ui_t sensitivity_ui;
+    main_menu_t main_menu;
+    sfFont *font;
 } ui_manager_t;
 
 // ─────────────────────────────────────────────────────
@@ -283,56 +394,43 @@ typedef struct enemy_s {
 } enemy_t;
 
 typedef struct event {
-    sfVector2i position;
     event_type_t type;
     void *data;
-    bool triggered;
+    float delay;
     struct event *next;
 } event_t;
 
-typedef struct chunk {
-    wall_type_t **map;
-    int **hight;
-    int **exits;
-    bool is_loaded;
-    is_special_room_t type;
-    struct chunk *north;
-    struct chunk *east;
-    struct chunk *west;
-    struct chunk *south;
-} chunk_t;
-
 typedef struct {
     game_state_t current_level;
-    chunk_t *active_chunks;
     enemy_t *enemies;
-    event_t *events;
-    objective_t *objectives;
+    // event_t *events;
+    // objective_list_t objectives;
+    is_special_room_t is_player_is_in_sp_room;
 } level_t;
 
 typedef struct narrative_event {
     narrative_event_type_t type;
-    float trigger_time;
-    bool triggered;
     void *data;
+    int (*is_event_finished)(void *game);
     struct narrative_event *next;
 } narrative_event_t;
 
 typedef struct {
-    narrative_event_t *events;
+    narrative_event_t *quest;
     int current_chapter;
-    float time_in_chapter;
-    bool is_paused;
 } narrative_manager_t;
 
 typedef struct {
-    sfRenderWindow *window;
     sfEvent event;
     player_t *player;
     level_t *map;
+    settings_t settings;
     game_state_t level;
     ui_manager_t ui;
+    event_t *events_manager;
     narrative_manager_t narrative;
+    game_variable_t game_variable;
+    all_sound_effects_t sound_effects;
     room_manager_t *room_manager;
 } game_t;
 
@@ -352,25 +450,107 @@ typedef struct dda_params_s {
 } dda_params_t;
 
 // ─────────────────────────────────────────────────────
+// ▶ Memory Management
+// ─────────────────────────────────────────────────────
+
+typedef struct malloc_s {
+    void *ptr;
+    struct malloc_s *next;
+} malloc_t;
+
+void *my_malloc(size_t size);
+void free_all(void);
+void my_free(void *ptr);
+
+// ─────────────────────────────────────────────────────
 // ▶ Prototypes
 // ─────────────────────────────────────────────────────
 
+// Step 00 - Utilities
+void init_text(sfText **text, const char *string, sfFont *font);
+button_t create_button(sfVector2i pos, sfVector2i vector, char *msg,
+    game_t *game);
+sfVector2f get_central_pos(sfRenderWindow *window, int size, float offset);
+int size_scaled(sfRenderWindow *window);
+void center_button_rect(sfRenderWindow *window, button_t *button, float y);
+int is_clock_good(sfClock **clock, float delay);
+void analyse_events(sfRenderWindow *window, sfEvent *event, game_t *game);
+sfVector2i get_size_rect(sfRenderWindow *window, int sizex, int sizey);
+
 // Step 01 - Initialisation
-int init_game(game_t *game);
+game_t *init_game(void);
+void init_narrative_manager(game_t *game);
+void init_pause_menu(game_t *game);
+void init_main_menu(game_t *game);
+void init_inventory_menu(game_t *game);
+void init_sound(game_t *game);
+void init_resolution_menu(game_t *game);
+void init_volume_menu(game_t *game);
+void init_sensitivity_menu(game_t *game);
+void init_ui(game_t *game);
+sfRenderWindow *init_window(unsigned int width,
+    unsigned int height, const char *title);
+
+button_t create_button(sfVector2i pos, sfVector2i vector, char *msg,
+    game_t *game);
+void init_settings(game_t *game);
+void init_texture(sfSprite **sprite, sfTexture **texture,
+    const char *path, sfRenderWindow *window);
+void setup_panel(sfRectangleShape **panel, panel_info_t *info);
+void setup_title(sfText **title, panel_info_t *info);
+panel_info_t create_panel_info(game_t *game, sfVector2f ratio,
+    const char *title_text, unsigned int size_div);
+
+/* Menu initialization functions */
+void init_resolution_menu(game_t *game);
+void init_settings_ui(game_t *game);
+void init_volume_menu(game_t *game);
+void init_sensitivity_menu(game_t *game);
+void init_main_menu(game_t *game);
+void init_some_button(game_t *game);
+void init_other_button(game_t *game);
+void init_settings_buttons(settings_ui_t *set_ui,
+    game_t *game, panel_info_t *info);
+
+// Step 02 - Raycasting
+void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game);
 void destroy_game(game_t *game);
 void init_player(player_t *player);
 int is_wall(room_manager_t *manager, int x, int y);
-void draw_floor_and_ceiling(sfRenderWindow *window);
 
 // Step 02 - Raycasting
 void cast_all_rays(game_t *game);
 float cast_single_ray(game_t *game, float ray_angle, int *material);
 
 // Step 03 - Rendering
+void render(game_t *game);
 void render_wall_column(sfRenderWindow *window, int column,
     float wall_height, sfColor color);
+void wich_main_menu(game_t *game);
 
 // Step 04 - Update
+int click_on_button_resolution(game_t *game);
+int click_on_button_sensitivity(game_t *game);
+int click_on_button_settings(game_t *game);
+int click_on_button_volume(game_t *game);
+
+// Step 05 - Check_if_event_finished
+void check_event_list(game_t *game);
+void create_and_add_event(game_t *game, void *data,
+    float delay, event_type_t type);
+int is_event_1_is_finished(void *game);
+int is_event_2_is_finished(void *game);
+int is_event_3_is_finished(void *game);
+int is_event_4_is_finished(void *game);
+int is_event_5_is_finished(void *game);
+int is_event_6_is_finished(void *game);
+
+// Step 06 - User interaction
+int click_on_button(game_t *game);
+
+// Step 07 - Destroy
+
+void destroy_all_ui_menus(game_t *game);
 void update_player(game_t *game, player_t *player);
 
 int get_map_material(room_manager_t *manager, int map_y, int map_x);

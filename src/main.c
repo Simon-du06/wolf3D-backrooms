@@ -47,15 +47,16 @@ static void render(game_t *game)
 
 int main(int ac, char **av)
 {
-    game_t game;
+    game_t *game = init_game();
 
-    if (!init_game(&game))
+    if (!game)
         return 84;
-    while (sfRenderWindow_isOpen(game.window)) {
-        analyse_events(&game);
-        update_player(&game, game.player);
-        render(&game);
+    while (sfRenderWindow_isOpen(game->game_variable.window)) {
+        analyse_events(game->game_variable.window,
+            &game->game_variable.event, game);
+        update_player(game, game->player);
+        render(game);
     }
-    destroy_game(&game);
+    destroy_game(game);
     return 0;
 }

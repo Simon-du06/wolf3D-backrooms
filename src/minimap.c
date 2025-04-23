@@ -12,7 +12,7 @@ void append_minmap_wall(sfVertexArray *mini_map, game_t *game,
 {
     sfVector2f offset;
     sfVertex vertexi;
-    int view_range = 50;
+    int view_range = pow(2, VIEW_RANGE);
     player_t *player = game->player;
 
     offset.x = (i - (MINIMAP_SIZE / 2.0)) * ((2 * view_range) / MINIMAP_SIZE);
@@ -56,7 +56,7 @@ void display_minimap(game_t *game)
             append_minmap_wall(mini_map, game, i, j);
         }
     }
-    sfRenderWindow_drawVertexArray(game->window, mini_map, NULL);
-    draw_player(game->window, game->player);
+    sfRenderWindow_drawVertexArray(game->game_variable.window, mini_map, NULL);
+    draw_player(game->game_variable.window, game->player);
     sfVertexArray_destroy(mini_map);
 }
