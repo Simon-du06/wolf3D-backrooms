@@ -39,6 +39,7 @@ void create_bacteria(game_t *game, float delay, sfVector2f pos)
 
     if (bacteria == NULL)
         return;
+    bacteria->position = pos;
     bacteria->texture = sfTexture_createFromFile("assets/sprites/ducky.png", NULL);
     bacteria->rect = (sfIntRect) {0, 32, 32, 32};
     bacteria->scale = (sfVector2f) {7, 7};
@@ -51,19 +52,20 @@ void create_bacteria(game_t *game, float delay, sfVector2f pos)
 
 void create_tung_sahur(game_t *game, float delay, sfVector2f pos)
 {
-    enemy_t *bacteria = malloc(sizeof(enemy_t));
+    enemy_t *tung_sahur = malloc(sizeof(enemy_t));
 
-    if (bacteria == NULL)
+    if (tung_sahur == NULL)
         return;
-    bacteria->texture = sfTexture_createFromFile("assets/sprites/ducky.png", NULL);
-    bacteria->rect = (sfIntRect) {0, 32, 32, 32};
-    bacteria->scale = (sfVector2f) {7, 7};
-    bacteria->sprite = sfSprite_create();
-    bacteria->lost_timer = delay;
-    sfSprite_setScale(bacteria->sprite, bacteria->scale);
-    sfSprite_setTexture(bacteria->sprite, bacteria->texture, sfTrue);
-    sfSprite_setTextureRect(bacteria->sprite, bacteria->rect);
-    add_linkedlist(game, bacteria);
+    tung_sahur->position = pos;
+    tung_sahur->texture = sfTexture_createFromFile("assets/sprites/ducky.png", NULL);
+    tung_sahur->rect = (sfIntRect) {0, 32, 32, 32};
+    tung_sahur->scale = (sfVector2f) {7, 7};
+    tung_sahur->sprite = sfSprite_create();
+    tung_sahur->lost_timer = delay;
+    sfSprite_setScale(tung_sahur->sprite, tung_sahur->scale);
+    sfSprite_setTexture(tung_sahur->sprite, tung_sahur->texture, sfTrue);
+    sfSprite_setTextureRect(tung_sahur->sprite, tung_sahur->rect);
+    add_linkedlist(game, tung_sahur);
 }
 
 void create_ennemy(ennemies_t type, game_t *game, float delay, sfVector2f pos)
