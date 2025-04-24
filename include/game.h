@@ -224,6 +224,8 @@ typedef struct {
 } player_t;
 
 typedef struct {
+    int **elevator;
+    int **spawn;
     int ***room_layouts;
     int room_count;
 } room_manager_t;
@@ -641,10 +643,12 @@ float sign_norm(float x);
 float fract(float x);
 void rotate(sfVector2f vec, float angle, float *result_x, float *result_y);
 int **parse_room_file(int i);
+int **parse_room_file_from_path(char *path);
 
 // Room Manager
 room_manager_t *create_room_manager(void);
 int load_all_rooms(room_manager_t *manager);
+int load_special_rooms(room_manager_t *manager);
 void destroy_room_manager(room_manager_t *manager);
 void free_room_layout(int **layout);
 int get_room_tile(room_manager_t *manager, int room_index, int x, int y);

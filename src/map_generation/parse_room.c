@@ -48,8 +48,6 @@ static int read_tiles_data(FILE *file, int **tiles, int height, int width)
         for (int x = 0; x < width; x++) {
             if (fscanf(file, "%d", &tiles[y][x]) != 1)
                 return 0;
-            if (tiles[y][x] == 0)
-                tiles[y][x] = -1;
         }
     }
     return 1;
@@ -102,6 +100,25 @@ int **prepare_tile_data(FILE *file, int width, int height)
         free_tiles(tiles, height);
         return NULL;
     }
+    return tiles;
+}
+
+int **parse_room_file_from_path(char *path)
+{
+    FILE *file;
+    int width;
+    int height;
+    int **tiles = NULL;
+
+    file = fopen(path, "r");
+    if (file == NULL)
+        return NULL;
+    if (!get_and_validate_dimensions(file, &width, &height)) {
+        fclose(file);
+        return NULL;
+    }
+    tiles = prepare_tile_data(file, width, height);
+    fclose(file);
     return tiles;
 }
 
