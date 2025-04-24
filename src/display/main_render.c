@@ -1,0 +1,41 @@
+/*
+** EPITECH PROJECT, 2025
+** bootstrap
+** File description:
+** contain all function requested in bootstrap, we'll split it later
+*/
+
+#include "game.h"
+
+void render_map(sfRenderWindow *window, game_t *game)
+{
+    draw_floor_and_ceiling(window, game);
+    cast_all_rays(game);
+    display_minimap(game);
+}
+
+void render_level(game_t *game)
+{
+    render_map(game->game_variable.window, game);
+    render_screen_msg(game);
+    if (game->is_in_pause == true) {
+        render_pause_menu(game);
+    }
+}
+
+void wich_render(game_t *game)
+{
+    if (game->level > 0) {
+        render_level(game);
+    } else {
+        wich_main_menu(game);
+    }
+}
+
+void render(game_t *game)
+{
+    sfRenderWindow_clear(game->game_variable.window, sfBlack);
+    wich_render(game);
+    render_transition(game);
+    sfRenderWindow_display(game->game_variable.window);
+}
