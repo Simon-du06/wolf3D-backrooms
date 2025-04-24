@@ -43,8 +43,8 @@ int get_elevator_material(room_manager_t *manager, float x, float y)
 
 int get_map_material(room_manager_t *manager, int map_y, int map_x)
 {
-    float u = (float)map_x - 1.0 / 2.0;
-    float v = (float)map_y - 1.0 / 2.0;
+    float u = (float)map_x - 2.0 / 2.0;
+    float v = (float)map_y - 2.0 / 2.0;
     float map_u = u;
     float map_v = v;
     float cell;
@@ -58,8 +58,8 @@ int get_map_material(room_manager_t *manager, int map_y, int map_x)
             return 0;
         return room_material;
     }
-    map_u *= 0.5;
-    map_v *= 0.5;
+    map_u *= 0.25;
+    map_v *= 0.25;
     rotate((sfVector2f) {map_u, map_v}, M_PI / 4.0, &map_u, &map_v);
     cell = maze(map_u, map_v) * 4.0;
     return ((int)cell) % 2;
