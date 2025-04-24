@@ -42,7 +42,7 @@ void create_bacteria(game_t *game, float delay, sfVector2f pos)
     bacteria->position = pos;
     bacteria->texture = sfTexture_createFromFile("assets/sprites/ducky.png", NULL);
     bacteria->rect = (sfIntRect) {0, 32, 32, 32};
-    bacteria->scale = (sfVector2f) {100, 100};
+    bacteria->scale = (sfVector2f) {800, 800};
     bacteria->sprite = sfSprite_create();
     sfSprite_setScale(bacteria->sprite, bacteria->scale);
     sfSprite_setTexture(bacteria->sprite, bacteria->texture, sfTrue);
