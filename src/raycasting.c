@@ -123,6 +123,14 @@ static void render_column_by_material(game_t *game, int x, float wall_height,
     }
 }
 
+void draw_enemy(game_t *game, float ray_angle, float wall_dist)
+{
+    for (enemy_t *e = game->map->enemies; e; e = e->next) {
+        if (is_visible(e->position, game->player))
+            
+    }
+}
+
 void cast_all_rays(game_t *game)
 {
     float increment_angle = (FOV / NUM_RAYS);
@@ -141,5 +149,6 @@ void cast_all_rays(game_t *game)
         calculate_wall_rendering(distance, &wall_height, &color, game);
         render_column_by_material(game, i * (game->game_variable.size_window.x / NUM_RAYS), wall_height,
         color, material);
+        draw_enemy(game, ray_angle, distance);
     }
 }
