@@ -619,6 +619,7 @@ int **parse_room_file_from_path(char *path);
 // Room Manager
 room_manager_t *create_room_manager(void);
 int load_all_rooms(room_manager_t *manager);
+int load_special_rooms(room_manager_t *manager);
 void destroy_room_manager(room_manager_t *manager);
 void free_room_layout(int **layout);
 int get_room_tile(room_manager_t *manager, int room_index, int x, int y);

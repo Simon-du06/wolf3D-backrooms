@@ -48,8 +48,6 @@ static int read_tiles_data(FILE *file, int **tiles, int height, int width)
         for (int x = 0; x < width; x++) {
             if (fscanf(file, "%d", &tiles[y][x]) != 1)
                 return 0;
-            if (tiles[y][x] == 0)
-                tiles[y][x] = -1;
         }
     }
     return 1;

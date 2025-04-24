@@ -53,7 +53,7 @@ int load_all_rooms(room_manager_t *manager)
             return 0;
         }
     }
-    return load_special_rooms(manager);
+    return 1;
 }
 
 void free_room_layout(int **layout)

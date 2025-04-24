@@ -34,9 +34,11 @@ int get_elevator_material(room_manager_t *manager, float x, float y)
 {
     if (!manager || !manager->elevator)
         return 0;
-    if (x < 0 || x >= ROOM_SIZE || y < 0 || y >= ROOM_SIZE)
+    int xi = (int)x, yi = (int)y;
+    if (xi < 0 || xi >= ROOM_SIZE || yi < 0 || yi >= ROOM_SIZE)
         return 0;
-    return manager->elevator[(int)y][(int)x];
+    int mat = manager->elevator[yi][xi];
+    return (mat < 0) ? 0 : mat;
 }
 
 int get_map_material(room_manager_t *manager, int map_y, int map_x)
@@ -48,7 +50,7 @@ int get_map_material(room_manager_t *manager, int map_y, int map_x)
     float cell;
     int room_material = add_room(manager, u, v);
 
-    if (is_room_elevator(map_y, map_x)) {
+    if (is_room_elevator(u, v)) {
         return get_elevator_material(manager, u, v);
     }
     if (room_material != 0) {

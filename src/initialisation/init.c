@@ -83,10 +83,25 @@ game_t *init_game(void)
         return 0;
     }
     game->room_manager = create_room_manager();
-    if (!game->room_manager || !load_all_rooms(game->room_manager)) {
+    if (!game->room_manager) {
+        printf("Error: Failed to create room manager\n");
         free(game->player);
         sfRenderWindow_destroy(game->game_variable.window);
         return 0;
+    }
+    if (!load_all_rooms(game->room_manager)) {
+        printf("Error: Failed to load room manager\n");
+        free(game->player);
+        sfRenderWindow_destroy(game->game_variable.window);
+        return 0;
+    }
+    if (!load_special_rooms(game->room_manager)) {
+        printf("Error: Failed to load special rooms\n");
+        destroy_room_manager(game->room_manager);
+        free(game->player);
+        sfRenderWindow_destroy(game->game_variable.window);
+        return 0;
+        
     }
     game->map = NULL;
     return game;
