@@ -19,6 +19,7 @@ int main(int ac, char **av)
         update_player(game, game->player);
         render(game);
     }
+    save(game);
     destroy_game(game);
     return 0;
 }

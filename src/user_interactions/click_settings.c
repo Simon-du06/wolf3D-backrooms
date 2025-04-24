@@ -11,6 +11,7 @@ static void back_to_main_menu(game_t *game)
 {
     game->ui.settings_ui.selected_option = SETTINGS_IN;
     game->ui.main_menu.selected_option = MAIN_OPTIONS;
+    game->ui.pause_menu_ui.selected = PAUSE_NORMAL;
 }
 
 static void open_volume_menu(game_t *game)
