@@ -27,8 +27,8 @@
 // ─────────────────────────────────────────────────────
 
     #define MAX_QUESTS 6
-    #define WINDOW_X 1920
-    #define WINDOW_Y 1080
+    #define WINDOW_X 800
+    #define WINDOW_Y 600
     #define TILE_SIZE 16
     #define FOV (M_PI / 3)
     #define NUM_RAYS 800
@@ -90,7 +90,8 @@ typedef enum {
     EVENT_CHANGE_LEVEL,
     EVENT_ENEMY_TRIGGER,
     EVENT_CHANGE_STATE,
-    EVENT_ADD_OBJECTIVE
+    EVENT_ADD_OBJECTIVE,
+    EVENT_TRANSITION
 } event_type_t;
 
 typedef enum {
@@ -159,6 +160,7 @@ typedef struct game_variable {
     sfClock *event_clock;
     sfClock *escape_clock;
     sfClock *screen_clock;
+    sfClock *trans_clock;
 } game_variable_t;
 
 typedef struct block_s {
@@ -421,7 +423,7 @@ typedef struct event {
 } event_t;
 
 typedef struct {
-    game_state_t current_level;
+    // game_state_t current_level;
     enemy_t *enemies;
     // event_t *events;
     // objective_list_t objectives;
@@ -442,6 +444,15 @@ typedef struct {
 } narrative_manager_t;
 
 typedef struct {
+    sfColor color;
+    sfRectangleShape *rect;
+    bool is_in_transition;
+    int alpha;
+    float delay;
+    float mid_delay;
+} transition_t;
+
+typedef struct {
     sfEvent event;
     player_t *player;
     level_t *map;
@@ -456,6 +467,7 @@ typedef struct {
     all_text_t all_text;
     room_manager_t *room_manager;
     bool is_in_pause;
+    transition_t transition;
 } game_t;
 
 // ─────────────────────────────────────────────────────
@@ -517,6 +529,7 @@ sfRenderWindow *init_window(unsigned int width,
 void init_objective_ui(game_t *game);
 int load(game_t *game);
 int associate_value(char *token, game_t *game, char **ptr);
+void render_transition(game_t *game);
 
 button_t create_button(sfVector2i pos, sfVector2i vector, char *msg,
     game_t *game);
@@ -574,12 +587,13 @@ void update_all_screen_msg_positions(game_t *game);
 void check_event_list(game_t *game);
 void create_and_add_event(game_t *game, void *data,
     float delay, event_type_t type);
-int is_event_1_is_finished(void *game);
-int is_event_2_is_finished(void *game);
+int is_event_1_is_finished(game_t *game);
+int is_event_2_is_finished(game_t *game);
 int is_event_3_is_finished(void *game);
 int is_event_4_is_finished(void *game);
 int is_event_5_is_finished(void *game);
 int is_event_6_is_finished(void *game);
+int *get_if_inspected(void);
 
 // Step 06 - User interaction
 int click_on_button(game_t *game);

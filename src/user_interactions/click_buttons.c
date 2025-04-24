@@ -11,7 +11,8 @@ static void start_game(game_t *game)
 {
     game_state_t new_state = LEVEL_1;
 
-    create_and_add_event(game, (void *)new_state, 0.0f, EVENT_CHANGE_LEVEL);
+    create_and_add_event(game, (void *)4, 0.0f, EVENT_TRANSITION);
+    create_and_add_event(game, (void *)new_state, 2.5f, EVENT_CHANGE_LEVEL);
 }
 
 static void open_settings(game_t *game)

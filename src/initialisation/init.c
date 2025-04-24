@@ -40,6 +40,12 @@ void init_game_variable(game_t *game)
     game->game_variable.event_clock = sfClock_create();
     game->game_variable.escape_clock = sfClock_create();
     game->game_variable.screen_clock = sfClock_create();
+    game->game_variable.trans_clock = sfClock_create();
+    game->transition.rect = sfRectangleShape_create();
+    sfRectangleShape_setSize(game->transition.rect, (sfVector2f){game->game_variable.size_window.x, game->game_variable.size_window.y});
+    game->transition.is_in_transition = false;
+    game->transition.delay = 0.0f;
+    game->transition.alpha = 0;
 }
 
 void init_game_texture(game_t *game)

@@ -9,9 +9,8 @@
 
 void render_map(sfRenderWindow *window, game_t *game)
 {
-    draw_floor_and_ceiling(window, game);
-    if (sfKeyboard_isKeyPressed(sfKeyLShift))
-        cast_all_rays(game);
+    //draw_floor_and_ceiling(window, game);
+    cast_all_rays(game);
     display_minimap(game);
 }
 
@@ -37,5 +36,6 @@ void render(game_t *game)
 {
     sfRenderWindow_clear(game->game_variable.window, sfBlack);
     wich_render(game);
+    render_transition(game);
     sfRenderWindow_display(game->game_variable.window);
 }

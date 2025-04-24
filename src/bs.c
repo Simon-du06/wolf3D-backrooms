@@ -15,62 +15,214 @@ int is_wall(room_manager_t *manager, int x, int y)
     return get_map_material(manager, map_y, map_x);
 }
 
+/*
+#include "game.h"
+
+void render_floor_ceiling(sfRenderWindow *window, player_t *player, sfTexture *floor_texture, sfTexture *ceiling_texture)
+{
+    int screen_width = 1920;
+    int screen_height = 1080;
+    float fov = M_PI / 3; // 60 degrees
+
+    // Pre-calculate texture dimensions
+    sfVector2u floor_tex_size = sfTexture_getSize(floor_texture);
+    sfVector2u ceiling_tex_size = sfTexture_getSize(ceiling_texture);
+
+    // For each horizontal line on the screen from the middle down for floor
+    for (int y = screen_height / 2; y < screen_height; y++) {
+        // Ray direction for leftmost ray (x = 0) and rightmost ray (x = screen_width)
+        float ray_dir_x0 = cos(player->direction - fov/2);
+        float ray_dir_y0 = sin(player->direction - fov/2);
+        float ray_dir_x1 = cos(player->direction + fov/2);
+        float ray_dir_y1 = sin(player->direction + fov/2);
+
+        // Calculate the real world distance from the player to the floor for the current row
+        float row_distance = (screen_height / 2.0) / (y - screen_height / 2.0);
+        
+        // Calculate the real world step vector for this row
+        float floor_step_x = row_distance * (ray_dir_x1 - ray_dir_x0) / screen_width;
+        float floor_step_y = row_distance * (ray_dir_y1 - ray_dir_y0) / screen_width;
+
+        // Starting position
+        float floor_x = player->position.x / 32.0 + row_distance * ray_dir_x0;
+        float floor_y = player->position.y / 32.0 + row_distance * ray_dir_y0;
+
+        sfVertex vertices_floor[screen_width * 2];
+        sfVertex vertices_ceiling[screen_width * 2];
+
+        for (int x = 0; x < screen_width; x++) {
+            // Get the texture coordinates
+            int tx = (int)(floor_x * floor_tex_size.x) % floor_tex_size.x;
+            int ty = (int)(floor_y * floor_tex_size.y) % floor_tex_size.y;
+
+            // Floor
+            vertices_floor[x * 2].position = (sfVector2f){x, y};
+            vertices_floor[x * 2].color = sfWhite;
+            vertices_floor[x * 2].texCoords = (sfVector2f){tx, ty};
+            
+            vertices_floor[x * 2 + 1].position = (sfVector2f){x + 1, y};
+            vertices_floor[x * 2 + 1].color = sfWhite;
+            vertices_floor[x * 2 + 1].texCoords = (sfVector2f){tx + 1, ty};
+
+            // Ceiling (screen_height - y - 1 is the equivalent pixel on the ceiling)
+            int ceiling_y = screen_height - y - 1;
+            vertices_ceiling[x * 2].position = (sfVector2f){x, ceiling_y};
+            vertices_ceiling[x * 2].color = sfWhite;
+            vertices_ceiling[x * 2].texCoords = (sfVector2f){tx, ty};
+            
+            vertices_ceiling[x * 2 + 1].position = (sfVector2f){x + 1, ceiling_y};
+            vertices_ceiling[x * 2 + 1].color = sfWhite;
+            vertices_ceiling[x * 2 + 1].texCoords = (sfVector2f){tx + 1, ty};
+
+            // Advance to next position
+            floor_x += floor_step_x;
+            floor_y += floor_step_y;
+        }
+
+        sfRenderStates floor_states = {sfBlendAlpha, sfTransform_Identity, floor_texture, NULL};
+        sfRenderStates ceiling_states = {sfBlendAlpha, sfTransform_Identity, ceiling_texture, NULL};
+        
+        sfRenderWindow_drawPrimitives(window, vertices_floor, screen_width * 2, sfLines, &floor_states);
+        sfRenderWindow_drawPrimitives(window, vertices_ceiling, screen_width * 2, sfLines, &ceiling_states);
+    }
+}*/
+
 void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game)
 {
-    player_t *player = game->player;
     sfVector2u win = game->game_variable.size_window;
-    sfVector2f direction = {cos(player->angle), sin(player->angle)};
-    sfVector2f plane = {-direction.y, direction.x * FOV};
-    sfVector2f position = {player->x / TILE_SIZE, player->y / TILE_SIZE};
-    float camera_z = win.y * 0.5f;
-    sfVertexArray_clear(game->all_text.floorpixel);
-    sfVertexArray_clear(game->all_text.ceilpixel);
-    sfVertexArray *floorpixel = game->all_text.floorpixel;
-    sfVertexArray *ceilpixel = game->all_text.ceilpixel;
+    sfVector2u floor_tex_size = sfTexture_getSize(game->all_text.level1_floor);
+    sfVector2u ceiling_tex_size = sfTexture_getSize(game->all_text.level1_ceiling);
+    float texture_scale = 0.2f; // Controls how large the texture appears
+    
     for (int y = win.y / 2; y < win.y; y++) {
-        sfVector2f raydirleft = {direction.x - plane.x, direction.y - plane.y};
-        sfVector2f raydirright = {direction.x + plane.x, direction.y + plane.y};
-        float rowdistance = camera_z / ((float)y - win.y / 2);
-        sfVector2f floorstep = {
-            (rowdistance * (raydirright.x - raydirleft.x)) / win.x,
-            (rowdistance * (raydirright.y - raydirleft.y)) / win.x};
+        // Calculate ray directions for left and right edges of the screen
+        sfVector2f raydirleft = {cos(game->player->angle - FOV/2), sin(game->player->angle - FOV/2)};
+        sfVector2f raydirright = {cos(game->player->angle + FOV/2), sin(game->player->angle + FOV/2)};
+        
+        // Calculate distance to the floor for this row
+        float row_distance = (win.y / 2.0) / (y - win.y / 2.0);
+        
+        // Calculate step size for the ray at this distance
+        sfVector2f floor_step = {
+            row_distance * (raydirright.x - raydirleft.x) / win.x,
+            row_distance * (raydirright.y - raydirleft.y) / win.x
+        };
+        
+        // Calculate starting position for the floor ray
         sfVector2f floor = {
-            (position.x + (rowdistance * raydirleft.x)),
-            (position.y + (rowdistance * raydirleft.y))};
+            game->player->x / TILE_SIZE + row_distance * raydirleft.x,
+            game->player->y / TILE_SIZE + row_distance * raydirleft.y
+        };
+        
+        // Create vertex arrays for this row
+        sfVertex vertices_floor[win.x * 2];
+        sfVertex vertices_ceiling[win.x * 2];
+        
         for (int x = 0; x < win.x; x++) {
-            sfVector2i cell = {(int)floor.x, (int)floor.y};
-            sfVector2u textsize = sfTexture_getSize(game->all_text.level1_floor);
-            sfVector2f textcoord = {(textsize.x * (floor.x - (float)cell.x)),
-                (textsize.y * (floor.y - (float)cell.y))};
-            sfVertexArray_append(floorpixel, (sfVertex){.position = {x, y}, .texCoords = textcoord, .color = sfWhite});
-            floor.x += floorstep.x;
-            floor.y += floorstep.y;
+            // Calculate absolute world position (not relative to player)
+            int cell_x = (int)floor.x;
+            int cell_y = (int)floor.y;
+            
+            // Calculate texture coordinates based on position within the cell
+            // This creates a fixed grid effect
+            float tx = (floor.x - cell_x) * floor_tex_size.x;
+            float ty = (floor.y - cell_y) * floor_tex_size.y;
+            
+            // For better tunnel effect, scale the texture coordinates
+            tx *= texture_scale;
+            ty *= texture_scale;
+            
+            // Set floor vertices
+            vertices_floor[x * 2].position = (sfVector2f){x, y};
+            vertices_floor[x * 2].color = sfWhite;
+            vertices_floor[x * 2].texCoords = (sfVector2f){tx, ty};
+            
+            vertices_floor[x * 2 + 1].position = (sfVector2f){x + 1, y};
+            vertices_floor[x * 2 + 1].color = sfWhite;
+            vertices_floor[x * 2 + 1].texCoords = (sfVector2f){tx + 1, ty};
+            
+            // Calculate ceiling y position (mirror of floor)
+            int ceiling_y = win.y - y - 1;
+            
+            // Set ceiling vertices - using same texture coordinates for tunnel effect
+            vertices_ceiling[x * 2].position = (sfVector2f){x, ceiling_y};
+            vertices_ceiling[x * 2].color = sfWhite;
+            vertices_ceiling[x * 2].texCoords = (sfVector2f){tx, ty};
+            
+            vertices_ceiling[x * 2 + 1].position = (sfVector2f){x + 1, ceiling_y};
+            vertices_ceiling[x * 2 + 1].color = sfWhite;
+            vertices_ceiling[x * 2 + 1].texCoords = (sfVector2f){tx + 1, ty};
+            
+            // Move to next position
+            floor.x += floor_step.x;
+            floor.y += floor_step.y;
         }
-        int ceiling_y = win.y - y - 1;
-        rowdistance = camera_z / ((float)ceiling_y - win.y / 2);
-        sfVector2f raydirleft_ceiling = {-direction.x + plane.x, -direction.y + plane.y};
-        sfVector2f raydirright_ceiling = {-direction.x - plane.x, -direction.y - plane.y};
-        floorstep.x = (rowdistance * (raydirright_ceiling.x - raydirleft_ceiling.x)) / win.x;
-        floorstep.y = (rowdistance * (raydirright_ceiling.y - raydirleft_ceiling.y)) / win.x;
-        sfVector2f ceiling = {
-            (position.x + (rowdistance * raydirleft_ceiling.x)),
-            (position.y + (rowdistance * raydirleft_ceiling.y))};
-        for (int x = 0; x < win.x; x++) {
-            sfVector2i cell = {(int)ceiling.x, (int)ceiling.y};
-            sfVector2u textsize = sfTexture_getSize(game->all_text.level1_ceiling);
-            sfVector2f textcoord;
-            textcoord.x = (textsize.x * (ceiling.x - (float)cell.x));
-            textcoord.y = (textsize.y * (ceiling.y - (float)cell.y));
-            sfVertexArray_append(ceilpixel, (sfVertex){.position = {x, ceiling_y}, .texCoords = textcoord, .color = sfWhite});
-            ceiling.x += floorstep.x;
-            ceiling.y += floorstep.y;
-        }
+        
+        // Draw the floor and ceiling for this row
+        sfRenderStates floor_states = {sfBlendAlpha, sfTransform_Identity, game->all_text.level1_floor, NULL};
+        sfRenderStates ceiling_states = {sfBlendAlpha, sfTransform_Identity, game->all_text.level1_ceiling, NULL};
+        
+        sfRenderWindow_drawPrimitives(window, vertices_floor, win.x * 2, sfLines, &floor_states);
+        sfRenderWindow_drawPrimitives(window, vertices_ceiling, win.x * 2, sfLines, &ceiling_states);
     }
-    sfRenderStates stats1 = {.blendMode = sfBlendAlpha, .transform = sfTransform_Identity, .texture = game->all_text.level1_ceiling};
-    sfRenderStates stats = {.blendMode = sfBlendAlpha, .transform = sfTransform_Identity, .texture = game->all_text.level1_floor};
-    sfRenderWindow_drawVertexArray(window, floorpixel, &stats);
-    sfRenderWindow_drawVertexArray(window, ceilpixel, &stats1);
 }
+
+// void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game)
+// {
+//     player_t *player = game->player;
+//     sfVector2u win = game->game_variable.size_window;
+//     sfVector2f direction = {cos(player->angle), sin(player->angle)};
+//     sfVector2f plane = {-direction.y, direction.x * FOV};
+//     sfVector2f position = {player->x / TILE_SIZE, player->y / TILE_SIZE};
+//     float camera_z = win.y * 0.5f;
+//     sfVertexArray_clear(game->all_text.floorpixel);
+//     sfVertexArray_clear(game->all_text.ceilpixel);
+//     sfVertexArray *floorpixel = game->all_text.floorpixel;
+//     sfVertexArray *ceilpixel = game->all_text.ceilpixel;
+//     for (int y = win.y / 2; y < win.y; y++) {
+//         sfVector2f raydirleft = {direction.x - plane.x, direction.y - plane.y};
+//         sfVector2f raydirright = {direction.x + plane.x, direction.y + plane.y};
+//         float rowdistance = camera_z / ((float)y - win.y / 2);
+//         sfVector2f floorstep = {
+//             (rowdistance * (raydirright.x - raydirleft.x)) / win.x,
+//             (rowdistance * (raydirright.y - raydirleft.y)) / win.x};
+//         sfVector2f floor = {
+//             (position.x + (rowdistance * raydirleft.x)),
+//             (position.y + (rowdistance * raydirleft.y))};
+//         for (int x = 0; x < win.x; x++) {
+//             sfVector2i cell = {(int)floor.x, (int)floor.y};
+//             sfVector2u textsize = sfTexture_getSize(game->all_text.level1_floor);
+//             sfVector2f textcoord = {(textsize.x * (floor.x - (float)cell.x)),
+//                 (textsize.y * (floor.y - (float)cell.y))};
+//             sfVertexArray_append(floorpixel, (sfVertex){.position = {x, y}, .texCoords = textcoord, .color = sfWhite});
+//             floor.x += floorstep.x;
+//             floor.y += floorstep.y;
+//         }
+//         int ceiling_y = win.y - y - 1;
+//         rowdistance = camera_z / ((float)ceiling_y - win.y / 2);
+//         sfVector2f raydirleft_ceiling = {-direction.x + plane.x, -direction.y + plane.y};
+//         sfVector2f raydirright_ceiling = {-direction.x - plane.x, -direction.y - plane.y};
+//         floorstep.x = (rowdistance * (raydirright_ceiling.x - raydirleft_ceiling.x)) / win.x;
+//         floorstep.y = (rowdistance * (raydirright_ceiling.y - raydirleft_ceiling.y)) / win.x;
+//         sfVector2f ceiling = {
+//             (position.x + (rowdistance * raydirleft_ceiling.x)),
+//             (position.y + (rowdistance * raydirleft_ceiling.y))};
+//         for (int x = 0; x < win.x; x++) {
+//             sfVector2i cell = {(int)ceiling.x, (int)ceiling.y};
+//             sfVector2u textsize = sfTexture_getSize(game->all_text.level1_ceiling);
+//             sfVector2f textcoord;
+//             textcoord.x = (textsize.x * (ceiling.x - (float)cell.x));
+//             textcoord.y = (textsize.y * (ceiling.y - (float)cell.y));
+//             sfVertexArray_append(ceilpixel, (sfVertex){.position = {x, ceiling_y}, .texCoords = textcoord, .color = sfWhite});
+//             ceiling.x += floorstep.x;
+//             ceiling.y += floorstep.y;
+//         }
+//     }
+//     sfRenderStates stats1 = {.blendMode = sfBlendAlpha, .transform = sfTransform_Identity, .texture = game->all_text.level1_ceiling};
+//     sfRenderStates stats = {.blendMode = sfBlendAlpha, .transform = sfTransform_Identity, .texture = game->all_text.level1_floor};
+//     sfRenderWindow_drawVertexArray(window, floorpixel, &stats);
+//     sfRenderWindow_drawVertexArray(window, ceilpixel, &stats1);
+// }
 
 // void render_wall_column(sfRenderWindow *window, int column, float wall_height,
 //     sfColor color)
