@@ -39,8 +39,8 @@
     #define NB_WALL_TYPES 14
 
     //minimap
-    #define MINIMAP_SIZE 200
-    #define VIEW_RANGE 9
+    #define MINIMAP_SIZE 100
+    #define VIEW_RANGE 7
 
     #define ROOM_PROBAB 5 // higher = less rooms
     #define ROOM_SIZE 16
