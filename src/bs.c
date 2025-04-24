@@ -82,4 +82,5 @@ void update_player(game_t *game, player_t *player)
     else if (sfKeyboard_isKeyPressed(sfKeyD) ||
     sfKeyboard_isKeyPressed(sfKeyRight))
         player->angle += rotation_speed;
+    printf("player x: %f player y: %f\n", player->x, player->y);
 }

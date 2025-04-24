@@ -42,11 +42,13 @@ void create_bacteria(game_t *game, float delay, sfVector2f pos)
     bacteria->position = pos;
     bacteria->texture = sfTexture_createFromFile("assets/sprites/ducky.png", NULL);
     bacteria->rect = (sfIntRect) {0, 32, 32, 32};
-    bacteria->scale = (sfVector2f) {7, 7};
+    bacteria->scale = (sfVector2f) {100, 100};
     bacteria->sprite = sfSprite_create();
     sfSprite_setScale(bacteria->sprite, bacteria->scale);
     sfSprite_setTexture(bacteria->sprite, bacteria->texture, sfTrue);
     sfSprite_setTextureRect(bacteria->sprite, bacteria->rect);
+    sfSprite_setOrigin(bacteria->sprite, VECT {bacteria->rect.width / 2.0f, bacteria->rect.height / 2.0f});
+    sfSprite_setPosition(bacteria->sprite, VECT {WINDOW_X / 2.0f, WINDOW_Y / 2.0f});
     add_linkedlist(game, bacteria);
 }
 
@@ -79,5 +81,13 @@ void create_ennemy(ennemies_t type, game_t *game, float delay, sfVector2f pos)
             break;
         default:
             break;
+    }
+}
+
+void draw_enemy(game_t *game, float ray_angle, float wall_dist)
+{
+    for (enemy_t *e = game->map->enemies; e; e = e->next) {
+        if (is_visible(game, e))
+            sfRenderWindow_drawSprite(game->game_variable.window, e->sprite, NULL);
     }
 }

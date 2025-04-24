@@ -44,6 +44,9 @@
     #define ROOM_SIZE 16
     #define GOD_MODE 0
 
+    //macro
+    #define VECT (sfVector2f)
+
 // ─────────────────────────────────────────────────────
 // ▶ Enums
 // ─────────────────────────────────────────────────────
@@ -517,6 +520,7 @@ void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game);
 void destroy_game(game_t *game);
 void init_player(player_t *player);
 int is_wall(room_manager_t *manager, int x, int y);
+bool is_visible(game_t *game, enemy_t *e);
 
 // Step 02 - Raycasting
 void cast_all_rays(game_t *game);
@@ -576,5 +580,6 @@ void display_minimap(game_t *game);
 // From enemies.c
 enemy_t *init_ennemy(char *path, sfIntRect rect, sfVector2f scale);
 void create_ennemy(ennemies_t type, game_t *game, float delay, sfVector2f pos);
+void draw_enemy(game_t *game, float ray_angle, float wall_dist);
 
 #endif /* _WOLF_ */

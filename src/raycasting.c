@@ -123,14 +123,6 @@ static void render_column_by_material(game_t *game, int x, float wall_height,
     }
 }
 
-void draw_enemy(game_t *game, float ray_angle, float wall_dist)
-{
-    for (enemy_t *e = game->map->enemies; e; e = e->next) {
-        if (is_visible(e->position, game->player))
-            
-    }
-}
-
 void cast_all_rays(game_t *game)
 {
     float increment_angle = (FOV / NUM_RAYS);
@@ -151,4 +143,20 @@ void cast_all_rays(game_t *game)
         color, material);
         draw_enemy(game, ray_angle, distance);
     }
+}
+
+bool is_visible(game_t *game, enemy_t *e)
+{
+    float dx = e->position.x - game->player->x;
+    float dy = e->position.y - game->player->y;
+    int material;
+    float angle_to_enemy = atan2f(dy, dx);
+    float dist_to_enemy = sqrtf(dx * dx + dy * dy);
+    float dist_to_wall = cast_single_ray(game, angle_to_enemy, &material);
+
+    if (dist_to_enemy < dist_to_wall) {
+        sfSprite_setScale(e->sprite, VECT {e->scale.x / dist_to_enemy, e->scale.y / dist_to_enemy});
+        return true;
+    } else
+        return false;
 }
