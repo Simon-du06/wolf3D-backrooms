@@ -9,10 +9,12 @@
 
 static void start_game(game_t *game)
 {
-    game_state_t new_state = LEVEL_1;
+    game_state_t new_state = REAL_WORLD;
 
     create_and_add_event(game, (void *)4, 0.0f, EVENT_TRANSITION);
     create_and_add_event(game, (void *)new_state, 2.5f, EVENT_CHANGE_LEVEL);
+    create_and_add_event(game, "Ahh, I should go home now", 2.0f, EVENT_MESSAGE);
+    create_and_add_event(game, "New objetif : Go to the elevator", 6.0f, EVENT_MESSAGE);
 }
 
 static void open_settings(game_t *game)

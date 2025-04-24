@@ -12,7 +12,10 @@ int is_event_1_is_finished(game_t *game)
     if (game->player->x > 200 && game->player->x < 210 && game->player->y > 200
         && game->player->y < 210) {
             create_and_add_event(game, "The elevator is closing", 0, EVENT_MESSAGE);
-            create_and_add_event(game, "You feel strange, this elevator takes so long...", 10, EVENT_MESSAGE);
+            create_and_add_event(game, (void *)game->sound_effects.elevator, 0.0f, EVENT_PLAY_SOUND);
+            create_and_add_event(game, (void *)4, 3.0f, EVENT_TRANSITION);
+            create_and_add_event(game, "You feel strange, this elevator takes so long...", 7, EVENT_MESSAGE);
+            create_and_add_event(game, "New objctif : Inspect the elevator", 15.0f, EVENT_MESSAGE);
             game->narrative.objectif = "Inspect the elevator...";
             return 1;
         }

@@ -27,10 +27,16 @@ void init_ui(game_t *game)
     init_volume_menu(game);
     init_sensitivity_menu(game);
     init_inventory_menu(game);
+    game->transition.rect = sfRectangleShape_create();
+    sfRectangleShape_setSize(game->transition.rect, (sfVector2f){
+        game->game_variable.size_window.x, game->game_variable.size_window.y});
 }
 
 void init_game_variable(game_t *game)
 {
+    int *num = get_if_inspected();
+
+    *num = 0;
     game->game_variable = (game_variable_t){0};
     game->game_variable.size_window = (sfVector2u){WINDOW_X, WINDOW_Y};
     game->game_variable.window = init_window(game->game_variable.size_window.x,
@@ -41,8 +47,6 @@ void init_game_variable(game_t *game)
     game->game_variable.escape_clock = sfClock_create();
     game->game_variable.screen_clock = sfClock_create();
     game->game_variable.trans_clock = sfClock_create();
-    game->transition.rect = sfRectangleShape_create();
-    sfRectangleShape_setSize(game->transition.rect, (sfVector2f){game->game_variable.size_window.x, game->game_variable.size_window.y});
     game->transition.is_in_transition = false;
     game->transition.delay = 0.0f;
     game->transition.alpha = 0;

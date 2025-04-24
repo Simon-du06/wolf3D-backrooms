@@ -150,4 +150,5 @@ void destroy_all_ui_menus(game_t *game)
     destroy_volume_menu(game);
     destroy_sensitivity_menu(game);
     destroy_inventory_menu(game);
+    sfRectangleShape_destroy(game->transition.rect);
 }

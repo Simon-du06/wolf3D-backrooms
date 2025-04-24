@@ -31,7 +31,7 @@ void update_all_screen_msg_positions(game_t *game)
     float text_size = calculate_text_size(window_size);
     float spacing = text_size * 1.2f;
     int index = 0;
-    
+
     while (current) {
         update_pos(current, window_size, index, spacing);
         current = current->next;

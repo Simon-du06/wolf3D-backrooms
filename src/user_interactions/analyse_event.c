@@ -35,7 +35,7 @@ void analyse_events(sfRenderWindow *window, sfEvent *event, game_t *game)
         start_pause_menu(game);
     }
     if (sfMouse_isButtonPressed(sfMouseLeft) &&
-        is_clock_good(&game->game_variable.click_clock, 0.2)) {
+        is_clock_good(&game->game_variable.click_clock, 0.3)) {
         create_screen_msg(game, "pk tu clike", 2.0f);
         check_click(game, event);
     }

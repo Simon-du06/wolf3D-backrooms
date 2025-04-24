@@ -26,6 +26,8 @@
 // ▶ Constants
 // ─────────────────────────────────────────────────────
 
+    #define PROJECTION_HEIGHT 1080.0f
+    #define PROJECTION_DIST 1080.0f
     #define MAX_QUESTS 6
     #define WINDOW_X 800
     #define WINDOW_Y 600
@@ -174,7 +176,29 @@ typedef struct block_s {
     float wall_height2;
     int side1;
     int side2;
+    int wall_type;               // Type de mur (pour sélectionner différentes textures)
+    sfVector2f hit_point1;       // Position exacte où le rayon 1 touche le mur
+    sfVector2f hit_point2;       // Position exacte où le rayon 2 touche le mur
+    float tex_u1;                // Coordonnée U de texture pour le premier rayon (0.0-1.0)
+    float tex_u2;                // Coordonnée U de texture pour le dernier rayon (0.0-1.0)
+    float perp_distance1;        // Distance perpendiculaire corrigée pour le rayon 1
+    float perp_distance2;        // Distance perpendiculaire corrigée pour le rayon 2
+    int map_x1, map_y1;          // Coordonnées de la tuile touchée par le rayon 1
+    int map_x2, map_y2;          // Coordonnées de la tuile touchée par le rayon 2
 } block_t;
+
+typedef struct {
+    float start_angle;
+    int side;
+    int material;
+    float increment_angle;
+    sfVector2f hit_point;
+    float *ray_dir;
+    int map_x;
+    int map_y;
+    int i;
+    float ray_angle;
+}ray_info_t;
 
 typedef struct all_text {
     sfTexture *level1_wall_1;
@@ -255,6 +279,8 @@ typedef struct all_sound_effect {
     sfMusic *scream;
     sfMusic *click;
     sfMusic *main_music;
+    sfMusic *elevator;
+    sfMusic *hotel_room;
 } all_sound_effects_t;
 
 // ─────────────────────────────────────────────────────
@@ -473,14 +499,16 @@ typedef struct {
 // ─────────────────────────────────────────────────────
 
 typedef struct dda_params_s {
+    int step_y;
     int map_x;
     int map_y;
-    float side_dist_x;
-    float side_dist_y;
     float delta_dist_x;
     float delta_dist_y;
+    float side_dist_x;
+    float side_dist_y;
     int step_x;
-    int step_y;
+    float wall_x;  // Add this
+    float wall_y;  // Add this
 } dda_params_t;
 
 // ─────────────────────────────────────────────────────
@@ -558,7 +586,8 @@ int is_wall(room_manager_t *manager, int x, int y);
 
 // Step 02 - Raycasting
 void cast_all_rays(game_t *game);
-float cast_single_ray(game_t *game, float ray_angle, int *material, int *side);
+// In game.h, update the declaration:
+//float cast_single_ray(game_t *game, float ray_angle, int *material, ray_info_t *ray_info);
 
 // Step 03 - Rendering
 void render(game_t *game);

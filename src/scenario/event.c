@@ -39,9 +39,17 @@ void create_and_add_event(game_t *game,
 
 static void change_level_one(game_t *game)
 {
+    sfMusic_stop(game->sound_effects.hotel_room);
     game->level = LEVEL_1;
     sfMusic_play(game->sound_effects.main_music);
     sfMusic_setLoop(game->sound_effects.main_music, sfTrue);
+}
+
+static void change_real_world(game_t *game)
+{
+    game->level = REAL_WORLD;
+    sfMusic_play(game->sound_effects.hotel_room);
+    sfMusic_setLoop(game->sound_effects.hotel_room, sfTrue);
 }
 
 static void change_level(game_t *game)
@@ -49,6 +57,9 @@ static void change_level(game_t *game)
     switch ((game_state_t)game->events_manager->data) {
     case LEVEL_1:
         change_level_one(game);
+        break;
+    case REAL_WORLD:
+        change_real_world(game);
         break;
     default:
         break;
