@@ -105,6 +105,25 @@ int **prepare_tile_data(FILE *file, int width, int height)
     return tiles;
 }
 
+int **parse_room_file_from_path(char *path)
+{
+    FILE *file;
+    int width;
+    int height;
+    int **tiles = NULL;
+
+    file = fopen(path, "r");
+    if (file == NULL)
+        return NULL;
+    if (!get_and_validate_dimensions(file, &width, &height)) {
+        fclose(file);
+        return NULL;
+    }
+    tiles = prepare_tile_data(file, width, height);
+    fclose(file);
+    return tiles;
+}
+
 int **parse_room_file(int i)
 {
     FILE *file;

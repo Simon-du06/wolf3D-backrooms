@@ -198,6 +198,8 @@ typedef struct {
 } player_t;
 
 typedef struct {
+    int **elevator;
+    int **spawn;
     int ***room_layouts;
     int room_count;
 } room_manager_t;
@@ -598,6 +600,7 @@ float sign_norm(float x);
 float fract(float x);
 void rotate(sfVector2f vec, float angle, float *result_x, float *result_y);
 int **parse_room_file(int i);
+int **parse_room_file_from_path(char *path);
 
 // Room Manager
 room_manager_t *create_room_manager(void);

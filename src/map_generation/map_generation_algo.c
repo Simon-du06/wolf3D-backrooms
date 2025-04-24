@@ -20,6 +20,25 @@ static float maze(float u, float v)
     return stripe;
 }
 
+int is_room_elevator(int map_y, int map_x)
+{
+    if (map_y > 0 && map_y < 16) {
+        if (map_x > 0 && map_x < 16) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+int get_elevator_material(room_manager_t *manager, float x, float y)
+{
+    if (!manager || !manager->elevator)
+        return 0;
+    if (x < 0 || x >= ROOM_SIZE || y < 0 || y >= ROOM_SIZE)
+        return 0;
+    return manager->elevator[(int)y][(int)x];
+}
+
 int get_map_material(room_manager_t *manager, int map_y, int map_x)
 {
     float u = (float)map_x - 1.0 / 2.0;
@@ -29,6 +48,9 @@ int get_map_material(room_manager_t *manager, int map_y, int map_x)
     float cell;
     int room_material = add_room(manager, u, v);
 
+    if (is_room_elevator(map_y, map_x)) {
+        return get_elevator_material(manager, u, v);
+    }
     if (room_material != 0) {
         if (room_material == -1)
             return 0;
