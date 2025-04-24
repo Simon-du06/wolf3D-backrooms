@@ -141,11 +141,11 @@ void cast_all_rays(game_t *game)
         calculate_wall_rendering(distance, &wall_height, &color, game);
         render_column_by_material(game, i * (game->game_variable.size_window.x / NUM_RAYS), wall_height,
         color, material);
-        draw_enemy(game, ray_angle, distance);
+        draw_enemy(game, ray_angle, distance, i);
     }
 }
 
-bool is_visible(game_t *game, enemy_t *e)
+bool is_visible(game_t *game, enemy_t *e, int i)
 {
     float dx = e->position.x - game->player->x;
     float dy = e->position.y - game->player->y;
@@ -153,9 +153,11 @@ bool is_visible(game_t *game, enemy_t *e)
     float angle_to_enemy = atan2f(dy, dx);
     float dist_to_enemy = sqrtf(dx * dx + dy * dy);
     float dist_to_wall = cast_single_ray(game, angle_to_enemy, &material);
+    float screen_x = (((angle_to_enemy - game->player->angle) + (FOV / 2)) / FOV) * WINDOW_X;
 
     if (dist_to_enemy < dist_to_wall) {
         sfSprite_setScale(e->sprite, VECT {e->scale.x / dist_to_enemy, e->scale.y / dist_to_enemy});
+        sfSprite_setPosition(e->sprite, VECT {screen_x, WINDOW_Y / 2});
         return true;
     } else
         return false;

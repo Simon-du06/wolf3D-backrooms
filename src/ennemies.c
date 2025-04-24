@@ -84,10 +84,10 @@ void create_ennemy(ennemies_t type, game_t *game, float delay, sfVector2f pos)
     }
 }
 
-void draw_enemy(game_t *game, float ray_angle, float wall_dist)
+void draw_enemy(game_t *game, float ray_angle, float wall_dist, int i)
 {
     for (enemy_t *e = game->map->enemies; e; e = e->next) {
-        if (is_visible(game, e))
+        if (is_visible(game, e, i))
             sfRenderWindow_drawSprite(game->game_variable.window, e->sprite, NULL);
     }
 }
