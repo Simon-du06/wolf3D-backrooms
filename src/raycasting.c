@@ -70,31 +70,43 @@ static int perform_dda(room_manager_t *room_manager, dda_params_t *params,
     return material_type;
 }
 
-float calculate_wall_distance(player_t *player, dda_params_t *params, int side,
-    float *ray_dir, float ray_angle)
+float calculate_wall_distance(dda_params_t params, ray_info_t *ray_info,
+    player_t *player, float ray_angle)
 {
-    float perp_wall_dist;
+    float distance;
+    float *ray_dir = ray_info->ray_dir;
 
-    if (side == 0)
-        perp_wall_dist = (params->map_x - player->x / TILE_SIZE +
-            (1 - params->step_x) / 2) / ray_dir[0];
+    if (ray_info->side == 0)
+        distance = ((params.map_x - player->x / TILE_SIZE +
+            (1 - params.step_x) / 2) / ray_dir[0]) * TILE_SIZE;
     else
-        perp_wall_dist = (params->map_y - player->y / TILE_SIZE +
-            (1 - params->step_y) / 2) / ray_dir[1];
-    return perp_wall_dist * TILE_SIZE * cos(ray_angle - player->angle);
+        distance = ((params.map_y - player->y / TILE_SIZE +
+            (1 - params.step_y) / 2) / ray_dir[1]) * TILE_SIZE;
+    if (ray_info->side == 0) {
+        ray_info->hit_point.x = player->x + ray_dir[0] * distance;
+        ray_info->hit_point.y = player->y + ray_dir[1] * distance;
+        params.wall_y = fmodf(ray_info->hit_point.y, TILE_SIZE);
+    } else {
+        ray_info->hit_point.x = player->x + ray_dir[0] * distance;
+        ray_info->hit_point.y = player->y + ray_dir[1] * distance;
+        params.wall_x = fmodf(ray_info->hit_point.x, TILE_SIZE);
+    }
+    ray_info->map_x = params.map_x;
+    ray_info->map_y = params.map_y;
+    return distance * cos(ray_angle - player->angle);
 }
 
-float cast_single_ray(game_t *game, float ray_angle, int *material)
+float cast_single_ray(game_t *game, float ray_angle, int *material, ray_info_t *ray_info)
 {
-    float ray_dir[2];
+    player_t *player = game->player;
+    float ray_dir[2] = {cos(ray_angle), sin(ray_angle)};
     dda_params_t params;
-    int side;
+    float distance;
 
-    init_ray_direction(ray_angle, ray_dir);
-    init_dda_params(game->player, ray_dir, &params);
-    *material = perform_dda(game->room_manager, &params, &side);
-    return calculate_wall_distance(game->player, &params, side,
-        ray_dir, ray_angle);
+    ray_info->ray_dir = ray_dir;
+    init_dda_params(player, ray_dir, &params);
+    *material = perform_dda(game->room_manager, &params, &ray_info->side);
+    return calculate_wall_distance(params, ray_info, player, ray_angle);
 }
 
 static void calculate_wall_rendering(float distance, float *wall_height,
@@ -108,57 +120,119 @@ static void calculate_wall_rendering(float distance, float *wall_height,
         *color = 0;
 }
 
-static void render_column_by_material(game_t *game, int x, float wall_height,
+static void render_shape_by_material(game_t *game, block_t *block,
     int color, int material)
 {
-    switch (material) {
-        case 2:
-            render_wall_column(game->game_variable.window, x, wall_height,
-                sfColor_fromRGB(color / 2, color / 2, color / 4));
-            break;
-        default:
-            render_wall_column(game->game_variable.window, x, wall_height,
-                sfColor_fromRGB(color, color, 0));
-            break;
-    }
+    render_wall_convex(game->game_variable.window, block, material, game);
 }
 
-void cast_all_rays(game_t *game)
+static void init_block(block_t *block)
 {
-    float increment_angle = (FOV / NUM_RAYS);
-    float start_angle = game->player->angle - (FOV / 2);
-    float ray_angle;
-    float wall_height;
-    float distance;
+    block->distance1 = -1;
+    block->distance2 = -1;
+    block->old_i = 0;
+    block->new_i = 0;
+    block->ray_angle1 = -1;
+    block->ray_angle2 = -1;
+    block->wall_height1 = -1;
+    block->wall_height2 = -1;
+    block->side1 = -1;
+    block->side2 = -1;
+}
+
+static int check_if_same_block(block_t *block, float distance, player_t *player, ray_info_t *ray_info)
+{
+    float angle_diff;
+
+    if (block->side1 != ray_info->side)
+        return 0;
+    if (block->map_x1 != ray_info->map_x || block->map_y1 != ray_info->map_y)
+        return 0;
+    angle_diff = fabsf(block->ray_angle1 - ray_info->ray_angle);
+    if (angle_diff > 0.05f)
+        return 0;
+    return 1;
+}
+
+static void render_block(game_t *game, block_t *block, int material)
+{
     int color;
-    int material;
 
-    for (int i = 0; i < NUM_RAYS; i++) {
-        ray_angle = fmod(start_angle + (i * increment_angle), 2 * M_PI);
-        if (ray_angle < 0)
-            ray_angle += 2 * M_PI;
-        distance = cast_single_ray(game, ray_angle, &material);
-        calculate_wall_rendering(distance, &wall_height, &color, game);
-        render_column_by_material(game, i * (game->game_variable.size_window.x / NUM_RAYS), wall_height,
-        color, material);
-        draw_enemy(game, ray_angle, distance, i);
+    if (block->distance1 != -1 && block->distance2 != -1) {
+        calculate_wall_rendering(block->distance1, &block->wall_height1, &color, game);
+        calculate_wall_rendering(block->distance2, &block->wall_height2, &color, game);
+        render_shape_by_material(game, block, color, material);
     }
 }
 
-bool is_visible(game_t *game, enemy_t *e, int i)
+static void finalize_last_block(game_t *game, block_t *block, int last_material)
 {
-    float dx = e->position.x - game->player->x;
-    float dy = e->position.y - game->player->y;
-    int material;
-    float angle_to_enemy = atan2f(dy, dx);
-    float dist_to_enemy = sqrtf(dx * dx + dy * dy);
-    float dist_to_wall = cast_single_ray(game, angle_to_enemy, &material);
+    if (block->distance1 != -1) {
+        if (block->distance2 == -1) {
+            block->distance2 = block->distance1;
+            block->ray_angle2 = block->ray_angle1;
+            block->side2 = block->side1;
+        }
+        render_block(game, block, last_material);
+    }
+}
 
-    if (dist_to_enemy < dist_to_wall) {
-        sfSprite_setScale(e->sprite,
-            VECT {e->scale.x / dist_to_enemy, e->scale.y / dist_to_enemy});
-        set_sprite_x(game, e, angle_to_enemy);
-        return true;
-    } else
-        return false;
+void start_new_block(block_t *block, game_t *game, ray_info_t *ray_info, float distance)
+{
+    block->old_i = ray_info->i;
+    block->distance1 = distance;
+    block->ray_angle1 = ray_info->ray_angle;
+    block->side1 = ray_info->side;
+    block->hit_point1 = ray_info->hit_point;
+    block->map_x1 = ray_info->map_x;
+    block->map_y1 = ray_info->map_y;
+    block->perp_distance1 = distance * cos(ray_info->ray_angle - game->player->angle);
+    block->wall_height1 = (PROJECTION_HEIGHT / block->perp_distance1) * PROJECTION_DIST;
+}
+
+void last_block(block_t *block, game_t *game, ray_info_t *ray_info, float distance)
+{
+    block->new_i = ray_info->i;
+    block->distance2 = distance;
+    block->ray_angle2 = ray_info->ray_angle;
+    block->side2 = ray_info->side;
+    block->hit_point2 = ray_info->hit_point;
+    block->map_x2 = ray_info->map_x;
+    block->map_y2 = ray_info->map_y;
+    block->perp_distance2 = distance * cos(ray_info->ray_angle - game->player->angle);
+    block->wall_height2 = (PROJECTION_HEIGHT / block->perp_distance2) * PROJECTION_DIST;
+}
+
+void cast_ray(block_t *block, game_t *game, ray_info_t *ray_info, int *material)
+{
+    ray_info->ray_angle = ray_info->start_angle + (ray_info->i * ray_info->increment_angle);
+    if (ray_info->ray_angle < 0)
+        ray_info->ray_angle += 2 * M_PI;
+    if (ray_info->ray_angle >= 2 * M_PI)
+        ray_info->ray_angle -= 2 * M_PI;
+    float distance = cast_single_ray(game, ray_info->ray_angle, material, ray_info);
+    if (ray_info->i == 0 || !check_if_same_block(block, distance, game->player, ray_info)) {
+        if (ray_info->i > 0) {
+            render_block(game, block, *material);
+        }
+        start_new_block(block, game, ray_info, distance);
+    }
+    last_block(block, game, ray_info, distance);
+}
+
+void cast_all_rays(game_t *game) {
+    float start_angle = game->player->angle - (FOV / 2.0f);
+    float increment_angle = FOV / NUM_RAYS;
+    block_t block;
+    ray_info_t ray_info = {.start_angle = start_angle,
+        .increment_angle = increment_angle, .side = 0, .material = 0};
+    int material;
+
+    init_block(&block);
+    for (int i = 0; i < NUM_RAYS; i++) {
+        ray_info.i = i;
+        cast_ray(&block, game, &ray_info, &material);
+    }
+    render_block(game, &block, material);
+    draw_enemy(game, ray_angle, distance, i);
 }

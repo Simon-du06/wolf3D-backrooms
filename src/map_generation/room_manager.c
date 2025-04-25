@@ -18,6 +18,20 @@ room_manager_t *create_room_manager(void)
     return manager;
 }
 
+int load_special_rooms(room_manager_t *manager)
+{
+    manager->elevator = parse_room_file_from_path("assets/rooms/special/elevator");
+    if (!manager->elevator) {
+        return 0;
+    }
+    manager->spawn = parse_room_file_from_path("assets/rooms/special/spawn");
+    if (!manager->spawn) {
+        free_room_layout(manager->elevator);
+        return 0;
+    }
+    return 1;
+}
+
 int load_all_rooms(room_manager_t *manager)
 {
     int count = count_files_in_rooms_folder();
@@ -61,7 +75,6 @@ void destroy_room_manager(room_manager_t *manager)
         for (int i = 0; i < manager->room_count; i++) {
             free_room_layout(manager->room_layouts[i]);
         }
-        free(manager->room_layouts);
     }
     free(manager);
 }

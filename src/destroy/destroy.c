@@ -42,12 +42,24 @@ void destroy_main_menu(game_t *game)
 
 void destroy_pause_menu(game_t *game)
 {
-    objective_ui_t *obj = &game->ui.objective_ui;
+    pause_menu_t *pause_ui = &game->ui.pause_menu_ui;
+    objective_ui_t *obj = &pause_ui->objective_ui;
 
-    if (obj->panel)
-        sfRectangleShape_destroy(obj->panel);
-    if (obj->title)
-        sfText_destroy(obj->title);
+    destroy_button(&pause_ui->resume);
+    destroy_button(&pause_ui->objective);
+    destroy_button(&pause_ui->settings);
+    destroy_button(&pause_ui->quit);
+    sfRectangleShape_destroy(obj->panel);
+    sfText_destroy(obj->title);
+    sfText_destroy(obj->chapter_text);
+    sfText_destroy(obj->objective_label);
+    sfText_destroy(obj->objective_text);
+    destroy_button(&obj->back);
+    obj->panel = NULL;
+    obj->title = NULL;
+    obj->chapter_text = NULL;
+    obj->objective_label = NULL;
+    obj->objective_text = NULL;
 }
 
 void destroy_settings_menu(game_t *game)
@@ -74,6 +86,7 @@ static void destroy_resolution_menu(game_t *game)
         sfText_destroy(res->title);
     destroy_button(&res->res_1920);
     destroy_button(&res->res_800);
+    destroy_button(&res->back);
 }
 
 static void destroy_volume_menu(game_t *game)
@@ -94,6 +107,7 @@ static void destroy_volume_menu(game_t *game)
     destroy_button(&vol->plus);
     destroy_button(&vol->sfx_minus);
     destroy_button(&vol->sfx_plus);
+    destroy_button(&vol->back);
 }
 
 static void destroy_sensitivity_menu(game_t *game)
@@ -108,6 +122,7 @@ static void destroy_sensitivity_menu(game_t *game)
         sfText_destroy(sens->value_text);
     destroy_button(&sens->minus);
     destroy_button(&sens->plus);
+    destroy_button(&sens->back);
 }
 
 static void destroy_inventory_menu(game_t *game)
@@ -135,8 +150,5 @@ void destroy_all_ui_menus(game_t *game)
     destroy_volume_menu(game);
     destroy_sensitivity_menu(game);
     destroy_inventory_menu(game);
-    if (game->ui.font) {
-        sfFont_destroy(game->ui.font);
-        game->ui.font = NULL;
-    }
+    sfRectangleShape_destroy(game->transition.rect);
 }

@@ -10,21 +10,26 @@
 #include <dirent.h>
 #include <string.h>
 
+#include <sys/stat.h>
+#include <limits.h>
+
 int count_files_in_rooms_folder(void)
 {
     DIR *dir;
     struct dirent *entry;
     int count = 0;
+    char fullpath[PATH_MAX];
+    struct stat st;
 
     dir = opendir("assets/rooms");
-    if (dir == NULL)
+    if (!dir)
         return -1;
-    entry = readdir(dir);
-    while (entry != NULL) {
-        if (strcmp(entry->d_name, ".") != 0 &&
-            strcmp(entry->d_name, "..") != 0)
+    while ((entry = readdir(dir)) != NULL) {
+        if (strncmp(entry->d_name, "room", 4) != 0)
+            continue;
+        snprintf(fullpath, sizeof(fullpath), "assets/rooms/%s", entry->d_name);
+        if (stat(fullpath, &st) == 0 && S_ISREG(st.st_mode))
             count++;
-        entry = readdir(dir);
     }
     closedir(dir);
     return count;

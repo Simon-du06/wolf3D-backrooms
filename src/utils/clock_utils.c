@@ -12,6 +12,8 @@ int is_clock_good(sfClock **clock, float delay)
     sfTime time;
     float seconds;
 
+    if (!(*clock))
+        return 0;
     time = sfClock_getElapsedTime((*clock));
     seconds = time.microseconds / 1000000.0;
     if (seconds > delay) {
@@ -19,6 +21,15 @@ int is_clock_good(sfClock **clock, float delay)
         return 1;
     } else {
         return 0;
+    }
+}
+
+void stop_or_resume_clock(game_t *game, int stop_or_resume)
+{
+    if (stop_or_resume == 0) {
+        sfClock_destroy(game->game_variable.event_clock);
+    } else {
+        game->game_variable.event_clock = sfClock_create();
     }
 }
 

@@ -26,6 +26,8 @@
 // ▶ Constants
 // ─────────────────────────────────────────────────────
 
+    #define PROJECTION_HEIGHT 1080.0f
+    #define PROJECTION_DIST 1080.0f
     #define MAX_QUESTS 6
     #define WINDOW_X 800
     #define WINDOW_Y 600
@@ -37,8 +39,8 @@
     #define NB_WALL_TYPES 14
 
     //minimap
-    #define MINIMAP_SIZE 200
-    #define VIEW_RANGE 9
+    #define MINIMAP_SIZE 100
+    #define VIEW_RANGE 7
 
     #define ROOM_PROBAB 5 // higher = less rooms
     #define ROOM_SIZE 16
@@ -97,14 +99,14 @@ typedef enum {
     EVENT_CHANGE_LEVEL,
     EVENT_ENEMY_TRIGGER,
     EVENT_CHANGE_STATE,
-    EVENT_ADD_OBJECTIVE
+    EVENT_ADD_OBJECTIVE,
+    EVENT_TRANSITION
 } event_type_t;
 
 typedef enum {
-    PAUSE_OPTION_RESUME,
+    PAUSE_NORMAL,
     PAUSE_OPTION_OBJECTIVES,
     PAUSE_OPTION_SETTINGS,
-    PAUSE_OPTION_QUIT,
 } pause_menu_option_t;
 
 typedef enum {
@@ -170,7 +172,53 @@ typedef struct game_variable {
     sfEvent event;
     sfClock *click_clock;
     sfClock *event_clock;
+    sfClock *escape_clock;
+    sfClock *screen_clock;
+    sfClock *trans_clock;
 } game_variable_t;
+
+typedef struct block_s {
+    float distance1;
+    float distance2;
+    int old_i;
+    int new_i;
+    float ray_angle1;
+    float ray_angle2;
+    float wall_height1;
+    float wall_height2;
+    int side1;
+    int side2;
+    int wall_type;               // Type de mur (pour sélectionner différentes textures)
+    sfVector2f hit_point1;       // Position exacte où le rayon 1 touche le mur
+    sfVector2f hit_point2;       // Position exacte où le rayon 2 touche le mur
+    float tex_u1;                // Coordonnée U de texture pour le premier rayon (0.0-1.0)
+    float tex_u2;                // Coordonnée U de texture pour le dernier rayon (0.0-1.0)
+    float perp_distance1;        // Distance perpendiculaire corrigée pour le rayon 1
+    float perp_distance2;        // Distance perpendiculaire corrigée pour le rayon 2
+    int map_x1, map_y1;          // Coordonnées de la tuile touchée par le rayon 1
+    int map_x2, map_y2;          // Coordonnées de la tuile touchée par le rayon 2
+} block_t;
+
+typedef struct {
+    float start_angle;
+    int side;
+    int material;
+    float increment_angle;
+    sfVector2f hit_point;
+    float *ray_dir;
+    int map_x;
+    int map_y;
+    int i;
+    float ray_angle;
+}ray_info_t;
+
+typedef struct all_text {
+    sfTexture *level1_wall_1;
+    sfTexture *level1_ceiling;
+    sfTexture *level1_floor;
+    sfVertexArray *floorpixel;
+    sfVertexArray *ceilpixel;
+} all_text_t;
 
 typedef struct button_s {
     sfRectangleShape *rect;
@@ -188,6 +236,8 @@ typedef struct {
 } player_t;
 
 typedef struct {
+    int **elevator;
+    int **spawn;
     int ***room_layouts;
     int room_count;
 } room_manager_t;
@@ -229,11 +279,6 @@ typedef struct {
 //     int completed_main_objectives;
 // } objective_list_t;
 
-typedef struct {
-    pause_menu_option_t selected;
-    bool is_active;
-} pause_menu_t;
-
 // ─────────────────────────────────────────────────────
 // ▶ Audio
 // ─────────────────────────────────────────────────────
@@ -247,6 +292,9 @@ typedef struct all_sound_effect {
     sfMusic *sizzling;
     sfMusic *scream;
     sfMusic *click;
+    sfMusic *main_music;
+    sfMusic *elevator;
+    sfMusic *hotel_room;
 } all_sound_effects_t;
 
 // ─────────────────────────────────────────────────────
@@ -271,9 +319,8 @@ typedef struct {
 } assets_t;
 
 typedef struct screen_msg {
-    sfVector2f pos;
-    char *text;
-    int time_appear;
+    sfText *text;
+    float time_appear;
     struct screen_msg *next;
 } screen_msg_t;
 
@@ -294,13 +341,17 @@ typedef struct {
 typedef struct {
     sfRectangleShape *panel;
     sfText *title;
-    bool is_visible;
+    sfText *chapter_text;
+    sfText *objective_label;
+    sfText *objective_text;
+    button_t back;
 } objective_ui_t;
 
 typedef struct {
     sfText *title;
     button_t res_1920;
     button_t res_800;
+    button_t back;
     sfRectangleShape *panel;
 } resolution_ui_t;
 
@@ -310,6 +361,7 @@ typedef struct {
     button_t plus;
     button_t sfx_minus;
     button_t sfx_plus;
+    button_t back;
     sfText *sfx_label;
     sfText *sfx_value_text;
     sfText *value_text;
@@ -320,6 +372,7 @@ typedef struct {
     sfText *title;
     button_t minus;
     button_t plus;
+    button_t back;
     sfText *value_text;
     sfRectangleShape *panel;
 } sensitivity_ui_t;
@@ -366,9 +419,17 @@ typedef struct {
 } main_menu_t;
 
 typedef struct {
+    pause_menu_option_t selected;
+    objective_ui_t objective_ui;
+    button_t resume;
+    button_t objective;
+    button_t settings;
+    button_t quit;
+} pause_menu_t;
+
+typedef struct {
     pause_menu_t pause_menu_ui;
     inventory_ui_t inventory_ui;
-    objective_ui_t objective_ui;
     settings_ui_t settings_ui;
     resolution_ui_t resolution_ui;
     volume_ui_t volume_ui;
@@ -404,7 +465,7 @@ typedef struct event {
 } event_t;
 
 typedef struct {
-    game_state_t current_level;
+    // game_state_t current_level;
     enemy_t *enemies;
     // event_t *events;
     // objective_list_t objectives;
@@ -420,8 +481,18 @@ typedef struct narrative_event {
 
 typedef struct {
     narrative_event_t *quest;
-    int current_chapter;
+    char *current_chapter;
+    char *objectif;
 } narrative_manager_t;
+
+typedef struct {
+    sfColor color;
+    sfRectangleShape *rect;
+    bool is_in_transition;
+    int alpha;
+    float delay;
+    float mid_delay;
+} transition_t;
 
 typedef struct {
     sfEvent event;
@@ -429,12 +500,16 @@ typedef struct {
     level_t *map;
     settings_t settings;
     game_state_t level;
+    screen_msg_t *all_msg;
     ui_manager_t ui;
     event_t *events_manager;
     narrative_manager_t narrative;
     game_variable_t game_variable;
     all_sound_effects_t sound_effects;
+    all_text_t all_text;
     room_manager_t *room_manager;
+    bool is_in_pause;
+    transition_t transition;
 } game_t;
 
 // ─────────────────────────────────────────────────────
@@ -442,14 +517,16 @@ typedef struct {
 // ─────────────────────────────────────────────────────
 
 typedef struct dda_params_s {
+    int step_y;
     int map_x;
     int map_y;
-    float side_dist_x;
-    float side_dist_y;
     float delta_dist_x;
     float delta_dist_y;
+    float side_dist_x;
+    float side_dist_y;
     int step_x;
-    int step_y;
+    float wall_x;  // Add this
+    float wall_y;  // Add this
 } dda_params_t;
 
 // ─────────────────────────────────────────────────────
@@ -493,6 +570,10 @@ void init_sensitivity_menu(game_t *game);
 void init_ui(game_t *game);
 sfRenderWindow *init_window(unsigned int width,
     unsigned int height, const char *title);
+void init_objective_ui(game_t *game);
+int load(game_t *game);
+int associate_value(char *token, game_t *game, char **ptr);
+void render_transition(game_t *game);
 
 button_t create_button(sfVector2i pos, sfVector2i vector, char *msg,
     game_t *game);
@@ -524,33 +605,47 @@ bool is_visible(game_t *game, enemy_t *e, int i);
 
 // Step 02 - Raycasting
 void cast_all_rays(game_t *game);
-float cast_single_ray(game_t *game, float ray_angle, int *material);
+// In game.h, update the declaration:
+//float cast_single_ray(game_t *game, float ray_angle, int *material, ray_info_t *ray_info);
 
 // Step 03 - Rendering
 void render(game_t *game);
 void render_wall_column(sfRenderWindow *window, int column,
     float wall_height, sfColor color);
+void render_wall_convex(sfRenderWindow *window,
+    block_t *block, int material, game_t *game);
 void wich_main_menu(game_t *game);
+void wich_settings_menu(game_t *game);
+void render_pause_menu(game_t *game);
 
 // Step 04 - Update
 int click_on_button_resolution(game_t *game);
 int click_on_button_sensitivity(game_t *game);
 int click_on_button_settings(game_t *game);
 int click_on_button_volume(game_t *game);
+void check_click_pause(game_t *game);
+void quit_game(game_t *game);
+int which_settings_menu(game_t *game);
+void update_sound(game_t *game);
+void update_all_screen_msg_positions(game_t *game);
 
 // Step 05 - Check_if_event_finished
 void check_event_list(game_t *game);
 void create_and_add_event(game_t *game, void *data,
     float delay, event_type_t type);
-int is_event_1_is_finished(void *game);
-int is_event_2_is_finished(void *game);
+int is_event_1_is_finished(game_t *game);
+int is_event_2_is_finished(game_t *game);
 int is_event_3_is_finished(void *game);
 int is_event_4_is_finished(void *game);
 int is_event_5_is_finished(void *game);
 int is_event_6_is_finished(void *game);
+int *get_if_inspected(void);
 
 // Step 06 - User interaction
 int click_on_button(game_t *game);
+void check_screen_msg(game_t *game);
+void create_screen_msg(game_t *game, char const *text, float time_appear);
+void render_screen_msg(game_t *game);
 
 // Step 07 - Destroy
 
@@ -565,14 +660,17 @@ float sign_norm(float x);
 float fract(float x);
 void rotate(sfVector2f vec, float angle, float *result_x, float *result_y);
 int **parse_room_file(int i);
+int **parse_room_file_from_path(char *path);
 
 // Room Manager
 room_manager_t *create_room_manager(void);
 int load_all_rooms(room_manager_t *manager);
+int load_special_rooms(room_manager_t *manager);
 void destroy_room_manager(room_manager_t *manager);
 void free_room_layout(int **layout);
 int get_room_tile(room_manager_t *manager, int room_index, int x, int y);
 int count_files_in_rooms_folder(void);
+void save(game_t *game);
 
 // From minimap.c
 void display_minimap(game_t *game);
@@ -583,4 +681,5 @@ void create_ennemy(ennemies_t type, game_t *game, float delay, sfVector2f pos);
 void set_sprite_x(game_t *game, enemy_t *e, float angle_to_enemy);
 void draw_enemy(game_t *game, float ray_angle, float wall_dist, int i);
 
+void stop_or_resume_clock(game_t *game, int stop_or_resume);
 #endif /* _WOLF_ */

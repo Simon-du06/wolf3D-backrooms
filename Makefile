@@ -16,13 +16,16 @@ SRCS	+=	$(wildcard ./src/utils/*.c)
 SRCS	+=	$(wildcard ./src/user_interactions/*.c)
 SRCS	+=	$(wildcard ./src/my_malloc/*.c)
 SRCS	+=	$(wildcard ./src/destroy/*.c)
+SRCS	+=	$(wildcard ./src/sound/*.c)
+SRCS	+=	$(wildcard ./src/screen_msg/*.c)
+SRCS	+=  $(wildcard ./src/save_sys/*.c)
 # SRCS	=	$(wildcard ./src/tests/*.c)
 # SRCS	+=	$(wildcard ./src/map_generation/*.c)
 
 OBJS	=	$(SRCS:.c=.o)
 
 CFLAGS  =	-Wall -Wextra -Wno-unused -lcsfml-graphics -lcsfml-window \
-		-lcsfml-system -lcsfml-audio -lm -I ./include -g3
+		-lcsfml-system -lcsfml-audio -lm -I ./include -O3
 
 $(NAME)	:	$(OBJS)
 			gcc $(OBJS) $(CFLAGS) -o $(NAME)

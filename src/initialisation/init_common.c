@@ -45,9 +45,6 @@ button_t create_button(sfVector2i pos, sfVector2i vector, char *msg,
 
 void init_settings(game_t *game)
 {
-    game->settings.mouse_sensitivity = 1;
-    game->settings.music_volume = 100;
-    game->settings.sfx_volume = 100;
     game->ui.settings_ui.selected_option = SETTINGS_IN;
 }
 

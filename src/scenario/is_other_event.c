@@ -7,6 +7,13 @@
 
 #include "game.h"
 
+int *get_if_inspected(void)
+{
+    static int value;
+
+    return &value;
+}
+
 int is_event_6_is_finished(void *game)
 {
     return 0;
