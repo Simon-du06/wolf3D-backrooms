@@ -10,12 +10,12 @@
 void init_sound(game_t *game)
 {
     game->sound_effects.click =
-        sfMusic_createFromFile("./assets/sound effect/click.mp3");
+        sfMusic_createFromFile("./assets/sound_effect/click.mp3");
     game->sound_effects.main_music =
         sfMusic_createFromFile(
         "./assets/music/it's_just_a_burning_memory.mp3");
     game->sound_effects.elevator =
-        sfMusic_createFromFile("./assets/sound effect/elevator.mp3");
+        sfMusic_createFromFile("./assets/sound_effect/elevator.mp3");
     game->sound_effects.hotel_room =
         sfMusic_createFromFile("./assets/music/hotel.mp3");
 }

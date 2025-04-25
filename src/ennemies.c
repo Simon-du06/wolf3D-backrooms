@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2025
-** ennemies
+** enemies
 ** File description:
 ** contain what is needed to animate ennemies and display them
 */
@@ -70,7 +70,7 @@ static void create_tung_sahur(game_t *game, float delay, sfVector2f pos)
     add_linkedlist(game, tung_sahur);
 }
 
-void create_ennemy(ennemies_t type, game_t *game, float delay, sfVector2f pos)
+void create_enemy(ennemies_t type, game_t *game, float delay, sfVector2f pos)
 {
     switch (type) {
         case BACTERIA:

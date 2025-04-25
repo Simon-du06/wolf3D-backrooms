@@ -677,7 +677,7 @@ void display_minimap(game_t *game);
 
 // From enemies.c
 enemy_t *init_ennemy(char *path, sfIntRect rect, sfVector2f scale);
-void create_ennemy(ennemies_t type, game_t *game, float delay, sfVector2f pos);
+void create_enemy(ennemies_t type, game_t *game, float delay, sfVector2f pos);
 void set_sprite_x(game_t *game, enemy_t *e, float angle_to_enemy);
 void draw_enemy(game_t *game, float ray_angle, float wall_dist);
 
