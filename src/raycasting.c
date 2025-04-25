@@ -234,7 +234,7 @@ void cast_all_rays(game_t *game) {
         cast_ray(&block, game, &ray_info, &material);
     }
     render_block(game, &block, material);
-    draw_enemy(game, ray_info.ray_angle, block.distance2, 0);
+    draw_enemy(game, ray_info.ray_angle, block.distance2);
 }
 
 float calculate_sprite_distance(player_t *player, dda_params_t *params, int side,
@@ -264,7 +264,7 @@ float cast_sprite_ray(game_t *game, float ray_angle, int *material)
         ray_dir, ray_angle);
 }
 
-bool is_visible(game_t *game, enemy_t *e, int i)
+bool is_visible(game_t *game, enemy_t *e)
 {
     float dx = e->position.x - game->player->x;
     float dy = e->position.y - game->player->y;

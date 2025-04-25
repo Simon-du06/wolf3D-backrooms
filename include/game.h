@@ -601,7 +601,7 @@ void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game);
 void destroy_game(game_t *game);
 void init_player(player_t *player);
 int is_wall(room_manager_t *manager, int x, int y);
-bool is_visible(game_t *game, enemy_t *e, int i);
+bool is_visible(game_t *game, enemy_t *e);
 
 // Step 02 - Raycasting
 void cast_all_rays(game_t *game);
@@ -679,7 +679,7 @@ void display_minimap(game_t *game);
 enemy_t *init_ennemy(char *path, sfIntRect rect, sfVector2f scale);
 void create_ennemy(ennemies_t type, game_t *game, float delay, sfVector2f pos);
 void set_sprite_x(game_t *game, enemy_t *e, float angle_to_enemy);
-void draw_enemy(game_t *game, float ray_angle, float wall_dist, int i);
+void draw_enemy(game_t *game, float ray_angle, float wall_dist);
 
 void stop_or_resume_clock(game_t *game, int stop_or_resume);
 #endif /* _WOLF_ */

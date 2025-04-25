@@ -99,10 +99,10 @@ void set_sprite_x(game_t *game, enemy_t *e, float angle_to_enemy)
     sfSprite_setPosition(e->sprite, VECT {screen_x, WINDOW_Y / 2});
 }
 
-void draw_enemy(game_t *game, float ray_angle, float wall_dist, int i)
+void draw_enemy(game_t *game, float ray_angle, float wall_dist)
 {
     for (enemy_t *e = game->map->enemies; e; e = e->next) {
-        if (is_visible(game, e, i))
+        if (is_visible(game, e))
             sfRenderWindow_drawSprite(game->game_variable.window, e->sprite,
                 NULL);
     }
