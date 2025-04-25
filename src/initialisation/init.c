@@ -110,6 +110,6 @@ game_t *init_game(void)
     game->map = NULL;
     game->map = calloc(1, sizeof(level_t));
     game->level = MAIN_MENU;
-    create_ennemy(BACTERIA, game, 0, (sfVector2f) {16161, 16000});
+    create_ennemy(BACTERIA, game, 0, (sfVector2f) {80, 112});
     return game;
 }
