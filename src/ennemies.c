@@ -103,6 +103,7 @@ void draw_enemy(game_t *game, float ray_angle, float wall_dist, int i)
 {
     for (enemy_t *e = game->map->enemies; e; e = e->next) {
         if (is_visible(game, e, i))
-            sfRenderWindow_drawSprite(game->game_variable.window, e->sprite, NULL);
+            sfRenderWindow_drawSprite(game->game_variable.window, e->sprite,
+                NULL);
     }
 }
