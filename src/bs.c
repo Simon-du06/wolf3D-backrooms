@@ -698,6 +698,14 @@ void render_wall_convex(sfRenderWindow *window, block_t *block, int material, ga
     sfVertexArray_destroy(trapez);
 }
 
+void try_move_player(game_t *game, player_t *player, float new_x, float new_y)
+{
+    if (!is_wall(game->room_manager, new_x, player->y))
+        player->x = new_x;
+    if (!is_wall(game->room_manager, player->x, new_y))
+        player->y = new_y;
+}
+
 void update_player(game_t *game, player_t *player)
 {
     int move_speed = 2;
@@ -711,19 +719,13 @@ void update_player(game_t *game, player_t *player)
     sfKeyboard_isKeyPressed(sfKeyUp)) {
         tmp_x = player->x + move_speed * cos(player->angle);
         tmp_y = player->y + move_speed * sin(player->angle);
-        if (!is_wall(game->room_manager, tmp_x, tmp_y) || GOD_MODE) {
-            player->x = tmp_x;
-            player->y = tmp_y;
-        }
+        try_move_player(game, player, tmp_x, tmp_y);
     }
     if (sfKeyboard_isKeyPressed(sfKeyS) ||
     sfKeyboard_isKeyPressed(sfKeyDown)) {
         tmp_x = player->x - move_speed * cos(player->angle);
         tmp_y = player->y - move_speed * sin(player->angle);
-        if (!is_wall(game->room_manager, tmp_x, tmp_y) || GOD_MODE) {
-            player->x = tmp_x;
-            player->y = tmp_y;
-        }
+        try_move_player(game, player, tmp_x, tmp_y);
     }
     if (sfKeyboard_isKeyPressed(sfKeyQ) ||
     sfKeyboard_isKeyPressed(sfKeyLeft))
