@@ -153,11 +153,11 @@ bool is_visible(game_t *game, enemy_t *e, int i)
     float angle_to_enemy = atan2f(dy, dx);
     float dist_to_enemy = sqrtf(dx * dx + dy * dy);
     float dist_to_wall = cast_single_ray(game, angle_to_enemy, &material);
-    float screen_x = (((angle_to_enemy - game->player->angle) + (FOV / 2)) / FOV) * WINDOW_X;
 
     if (dist_to_enemy < dist_to_wall) {
-        sfSprite_setScale(e->sprite, VECT {e->scale.x / dist_to_enemy, e->scale.y / dist_to_enemy});
-        sfSprite_setPosition(e->sprite, VECT {screen_x, WINDOW_Y / 2});
+        sfSprite_setScale(e->sprite,
+            VECT {e->scale.x / dist_to_enemy, e->scale.y / dist_to_enemy});
+        set_sprite_x(game, e, angle_to_enemy);
         return true;
     } else
         return false;

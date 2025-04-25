@@ -33,7 +33,7 @@ void add_linkedlist(game_t *game, enemy_t *entity)
     game->map->enemies = entity;
 }
 
-void create_bacteria(game_t *game, float delay, sfVector2f pos)
+static void create_bacteria(game_t *game, float delay, sfVector2f pos)
 {
     enemy_t *bacteria = malloc(sizeof(enemy_t));
 
@@ -52,7 +52,7 @@ void create_bacteria(game_t *game, float delay, sfVector2f pos)
     add_linkedlist(game, bacteria);
 }
 
-void create_tung_sahur(game_t *game, float delay, sfVector2f pos)
+static void create_tung_sahur(game_t *game, float delay, sfVector2f pos)
 {
     enemy_t *tung_sahur = malloc(sizeof(enemy_t));
 
@@ -82,6 +82,21 @@ void create_ennemy(ennemies_t type, game_t *game, float delay, sfVector2f pos)
         default:
             break;
     }
+}
+
+void set_sprite_x(game_t *game, enemy_t *e, float angle_to_enemy)
+{
+    float relative_angle = angle_to_enemy - game->player->angle;
+    float screen_x;
+
+    while (relative_angle < - M_PI)
+        relative_angle += 2 * M_PI;
+    while (relative_angle > M_PI)
+        relative_angle -= 2 * M_PI;
+    if (fabs(relative_angle) > FOV / 2)
+        return;
+    screen_x = ((relative_angle + (FOV / 2)) / FOV) * WINDOW_X;
+    sfSprite_setPosition(e->sprite, VECT {screen_x, WINDOW_Y / 2});
 }
 
 void draw_enemy(game_t *game, float ray_angle, float wall_dist, int i)
