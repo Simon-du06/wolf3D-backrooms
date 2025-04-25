@@ -114,6 +114,7 @@ void init_narrative_manager(game_t *game)
 {
     game->events_manager = NULL;
     game->narrative.quest = NULL;
+    game->narrative.chapter = 0;
     game->narrative.current_chapter = strdup("THE HOTEL");
     game->narrative.objectif = strdup("GO TO THE ELEVATOR");
     for (int i = -1; i < MAX_QUESTS; i++) {

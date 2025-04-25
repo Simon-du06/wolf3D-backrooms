@@ -39,8 +39,9 @@ void create_and_add_event(game_t *game,
 
 static void change_level_one(game_t *game)
 {
-    sfMusic_stop(game->sound_effects.hotel_room);
     game->level = LEVEL_1;
+    game->player->x = 100;
+    game->player->y = 100;
     sfMusic_play(game->sound_effects.main_music);
     sfMusic_setLoop(game->sound_effects.main_music, sfTrue);
 }
@@ -69,9 +70,14 @@ static void change_level(game_t *game)
 static void new_transition(game_t *game, int delay)
 {
     game->transition.is_in_transition = true;
-    game->transition.delay = (float)delay;
-    game->transition.mid_delay = (float)delay / 2.0f;
+    game->transition.delay = (float)(delay);
+    game->transition.mid_delay = (float)(delay) / 2.0f;
     game->transition.color = sfBlack;
+}
+
+void screen_shake_event(game_t *game, float *params)
+{
+    return;
 }
 
 static void do_event(game_t *game)
@@ -86,27 +92,39 @@ static void do_event(game_t *game)
     case EVENT_TRANSITION:
         new_transition(game, (int)game->events_manager->data);
         break;
+    case EVENT_PLAY_SOUND:
+        sfMusic_play((sfMusic *)game->events_manager->data);
+        break;
+    case EVENT_SCREEN_SHAKE: 
+        screen_shake_event(game, (float *)game->events_manager->data);
+        break;
     default:
         break;
     }
 }
 
-static void analyse_do_and_del_event(game_t *game)
-{
-    event_t *temp = game->events_manager;
-
-    do_event(game);
-    game->events_manager = game->events_manager->next;
-    free(temp);
-}
-
 void check_event_list(game_t *game)
 {
-    if (game->events_manager == NULL)
-        return;
-    if (game->events_manager->delay <= 0) {
-        analyse_do_and_del_event(game);
-    } else {
-        game->events_manager->delay -= 0.1;
+    event_t *current = game->events_manager;
+    event_t *prev = NULL;
+    event_t *next;
+
+    update_scenario(game);
+    
+    while (current) {
+        next = current->next;
+        if (current->delay <= 0.0f) {
+            do_event(game);
+            if (prev == NULL) {
+                game->events_manager = next;
+            } else {
+                prev->next = next;
+            }
+            free(current);
+        } else {
+            current->delay -= 0.1;
+            prev = current;
+        }
+        current = next;
     }
 }

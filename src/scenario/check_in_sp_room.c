@@ -7,31 +7,35 @@
 
 #include "game.h"
 
-// static void check_sp_place_r(game_t *game)
-// {
-//     /*si le joueur regarde bien le bon block on affiche un message et 
-//     si il le regarde et qu'il a appuyer sur E, on ouvre l'ascensceur donc :
-//     crate_msg("open elevator press E"), if press e, create event modifie the x,y block.*/
-//     sfVector2f pos_of_block;
-//     int side;
-//     int wich_block = cast_ray_in_front(game, &pos_of_block, &side);
+static void del_block(sfVector2f map_pos, game_t *game)
+{
+    int xi = (int)map_pos.x;
+    int yi = (int)map_pos.y;
 
-//     if (wich_block == 5 && side /*== east*/) {
-//         create_screen_msg(game, "Press E to open elevator", 0.5f);
-//         if (sfKeyboard_isKeyPressed(sfKeyE)) {
-//             del_block(pos_of_block, 5);
-//         }
-//     }
-// }
+    if (xi < 0 || xi >= ROOM_SIZE || yi < 0 || yi >= ROOM_SIZE)
+        return;
+    game->room_manager->spawn[xi - 1][yi - 1] = 0;
+}
 
-// void check_in_sp_room(game_t *game)
-// {
-//     switch (game->level)
-//     {
-//     case REAL_WORLD:
-//         check_sp_place_r(game);
-//         break;
-//     default:
-//         break;
-//     }
-// }
+static void check_sp_place_r(game_t *game)
+{
+    if (game->info_level.what_block_looking.material == 5
+        && game->narrative.chapter == 0) {
+        create_screen_msg(game, "Press E to open elevator", 0.5f);
+        if (sfKeyboard_isKeyPressed(sfKeyE)) {
+            del_block(game->info_level.what_block_looking.pos, game);
+        }
+    }
+}
+
+void check_in_sp_room(game_t *game)
+{
+    switch (game->level)
+    {
+    case REAL_WORLD:
+        check_sp_place_r(game);
+        break;
+    default:
+        break;
+    }
+}
