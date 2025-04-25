@@ -232,7 +232,25 @@ void cast_all_rays(game_t *game) {
     for (int i = 0; i < NUM_RAYS; i++) {
         ray_info.i = i;
         cast_ray(&block, game, &ray_info, &material);
+        draw_enemy(game, ray_info.ray_angle, block.distance2, i);
     }
     render_block(game, &block, material);
-    draw_enemy(game, ray_angle, distance, i);
+}
+
+bool is_visible(game_t *game, enemy_t *e, int i)
+{
+    float dx = e->position.x - game->player->x;
+    float dy = e->position.y - game->player->y;
+    int material;
+    float angle_to_enemy = atan2f(dy, dx);
+    float dist_to_enemy = sqrtf(dx * dx + dy * dy);
+    // float dist_to_wall = cast_single_ray(game, angle_to_enemy, &material);
+
+    // if (dist_to_enemy < dist_to_wall) {
+    //     sfSprite_setScale(e->sprite,
+    //         VECT {e->scale.x / dist_to_enemy, e->scale.y / dist_to_enemy});
+    //     set_sprite_x(game, e, angle_to_enemy);
+    //     return true;
+    // } else
+    //     return false;
 }
