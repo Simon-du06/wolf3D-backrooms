@@ -242,4 +242,50 @@ void cast_all_rays(game_t *game) {
         cast_ray(&block, game, &ray_info, &material);
     }
     render_block(game, &block, material);
+    draw_enemy(game, ray_info.ray_angle, block.distance2);
+}
+
+float calculate_sprite_distance(player_t *player, dda_params_t *params, int side,
+    float *ray_dir, float ray_angle)
+{
+    float perp_wall_dist;
+
+    if (side == 0)
+        perp_wall_dist = (params->map_x - player->x / TILE_SIZE +
+            (1 - params->step_x) / 2) / ray_dir[0];
+    else
+        perp_wall_dist = (params->map_y - player->y / TILE_SIZE +
+            (1 - params->step_y) / 2) / ray_dir[1];
+    return perp_wall_dist * TILE_SIZE * cos(ray_angle - player->angle);
+}
+
+float cast_sprite_ray(game_t *game, float ray_angle, int *material)
+{
+    float ray_dir[2];
+    dda_params_t params;
+    int side;
+
+    init_ray_direction(ray_angle, ray_dir);
+    init_dda_params(game->player, ray_dir, &params);
+    *material = perform_dda(game->room_manager, &params, &side, game);
+    return calculate_sprite_distance(game->player, &params, side,
+        ray_dir, ray_angle);
+}
+
+bool is_visible(game_t *game, enemy_t *e)
+{
+    float dx = e->position.x - game->player->x;
+    float dy = e->position.y - game->player->y;
+    int material;
+    float angle_to_enemy = atan2f(dy, dx);
+    float dist_to_enemy = sqrtf(dx * dx + dy * dy);
+    float dist_to_wall = cast_sprite_ray(game, angle_to_enemy, &material);
+
+    if (dist_to_enemy < dist_to_wall) {
+        sfSprite_setScale(e->sprite,
+            VECT {e->scale.x / dist_to_enemy, e->scale.y / dist_to_enemy});
+        set_sprite_x(game, e, angle_to_enemy);
+        return true;
+    } else
+        return false;
 }

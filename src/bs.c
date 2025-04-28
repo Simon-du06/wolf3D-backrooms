@@ -204,6 +204,14 @@ void render_wall_convex(sfRenderWindow *window, block_t *block, int material, ga
     sfVertexArray_destroy(trapez);
 }
 
+void try_move_player(game_t *game, player_t *player, float new_x, float new_y)
+{
+    if (!is_wall(game->room_manager, new_x, player->y, game))
+        player->x = new_x;
+    if (!is_wall(game->room_manager, player->x, new_y, game))
+        player->y = new_y;
+}
+
 void update_player(game_t *game, player_t *player)
 {
     int move_speed = 2;
@@ -221,6 +229,7 @@ void update_player(game_t *game, player_t *player)
             player->x = tmp_x;
             player->y = tmp_y;
         }
+        try_move_player(game, player, tmp_x, tmp_y);
     }
     if (sfKeyboard_isKeyPressed(sfKeyS) ||
     sfKeyboard_isKeyPressed(sfKeyDown)) {
@@ -230,6 +239,7 @@ void update_player(game_t *game, player_t *player)
             player->x = tmp_x;
             player->y = tmp_y;
         }
+        try_move_player(game, player, tmp_x, tmp_y);
     }
     if (sfKeyboard_isKeyPressed(sfKeyQ) ||
     sfKeyboard_isKeyPressed(sfKeyLeft))

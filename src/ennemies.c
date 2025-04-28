@@ -1,0 +1,118 @@
+/*
+** EPITECH PROJECT, 2025
+** enemies
+** File description:
+** contain what is needed to animate ennemies and display them
+*/
+
+#include "game.h"
+
+static void move_rect(sfIntRect *rect, int offset, int max_value)
+{
+    rect->left += offset;
+    if (max_value <= rect->left)
+        rect->left = 0;
+}
+
+void update_game(sfClock *clock, sfIntRect *rect, sfRenderWindow *window)
+{
+    sfTime time;
+    float seconds;
+
+    time = sfClock_getElapsedTime(clock);
+    seconds = time.microseconds / 100000.0;
+    if (seconds > 1.0) {
+        move_rect(rect, 32, 192);
+        sfClock_restart(clock);
+    }
+}
+
+void add_linkedlist(game_t *game, enemy_t *entity)
+{
+    entity->next = game->info_level.enemies;
+    game->info_level.enemies = entity;
+}
+
+static void create_bacteria(game_t *game, float delay, sfVector2f pos)
+{
+    enemy_t *bacteria = malloc(sizeof(enemy_t));
+
+    if (bacteria == NULL)
+        return;
+    bacteria->position = pos;
+    bacteria->texture = sfTexture_createFromFile("assets/sprites/bacteria_walk.png", NULL);
+    bacteria->rect = (sfIntRect) {0, 0, 1024, 1536};
+    bacteria->scale = (sfVector2f) {15, 15};
+    bacteria->sprite = sfSprite_create();
+    sfSprite_setScale(bacteria->sprite, bacteria->scale);
+    sfSprite_setTexture(bacteria->sprite, bacteria->texture, sfTrue);
+    sfSprite_setTextureRect(bacteria->sprite, bacteria->rect);
+    sfSprite_setOrigin(bacteria->sprite, VECT {bacteria->rect.width / 2.0f, bacteria->rect.height / 2.0f});
+    add_linkedlist(game, bacteria);
+}
+
+static void create_tung_sahur(game_t *game, float delay, sfVector2f pos)
+{
+    enemy_t *tung_sahur = malloc(sizeof(enemy_t));
+
+    if (tung_sahur == NULL)
+        return;
+    tung_sahur->position = pos;
+    tung_sahur->texture = sfTexture_createFromFile("assets/sprites/tung_tung_sahur.png", NULL);
+    tung_sahur->rect = (sfIntRect) {0, 32, 32, 32};
+    tung_sahur->scale = (sfVector2f) {7, 7};
+    tung_sahur->sprite = sfSprite_create();
+    tung_sahur->lost_timer = delay;
+    sfSprite_setScale(tung_sahur->sprite, tung_sahur->scale);
+    sfSprite_setTexture(tung_sahur->sprite, tung_sahur->texture, sfTrue);
+    sfSprite_setTextureRect(tung_sahur->sprite, tung_sahur->rect);
+    sfSprite_setOrigin(tung_sahur->sprite, VECT {tung_sahur->rect.width / 2.0f, tung_sahur->rect.height / 2.0f});
+    add_linkedlist(game, tung_sahur);
+}
+
+void create_enemy(ennemies_t type, game_t *game, float delay, sfVector2f pos)
+{
+    switch (type) {
+        case BACTERIA:
+            create_bacteria(game, delay, pos);
+            break;
+        case TUNG_SAHUR:
+            create_tung_sahur(game, delay, pos);
+            break;
+        default:
+            break;
+    }
+}
+
+void set_sprite_x(game_t *game, enemy_t *e, float angle_to_enemy)
+{
+    float relative_angle = angle_to_enemy - game->player->angle;
+    float screen_x;
+    sfVector2u win = game->game_variable.size_window;
+
+    while (relative_angle < - M_PI)
+        relative_angle += 2 * M_PI;
+    while (relative_angle > M_PI)
+        relative_angle -= 2 * M_PI;
+    if (fabs(relative_angle) > FOV / 2)
+        return;
+    screen_x = ((relative_angle + (FOV / 2)) / FOV) * win.x;
+    sfSprite_setPosition(e->sprite, VECT {screen_x, win.y / 2});
+}
+
+void draw_enemy(game_t *game, float ray_angle, float wall_dist)
+{
+    enemy_t *current;
+
+    if (game == NULL || game->info_level.enemies == NULL) {
+        return;
+    }
+    current = game->info_level.enemies;
+    while (current) {
+        if (is_visible(game, current))
+            // TODO update_sprite();
+            sfRenderWindow_drawSprite(game->game_variable.window, current->sprite,
+                NULL);
+        current = current->next;
+    }
+}

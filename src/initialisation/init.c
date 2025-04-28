@@ -82,6 +82,9 @@ static void init_level_info(game_t *game)
     game->info_level.what_block_looking.material = 0;
     game->info_level.what_block_looking.pos = (sfVector2f){0, 0};
     game->info_level.is_player_is_in_sp_room = STANDARD;
+    game->level = MAIN_MENU;
+    game->info_level.enemies = NULL;
+    create_enemy(BACTERIA, game, 0, (sfVector2f) {80, 112});
 }
 
 game_t *init_game(void)
@@ -98,7 +101,6 @@ game_t *init_game(void)
     init_ui(game);
     update_volume_values(game);
     init_level_info(game);
-    game->level = MAIN_MENU;
     init_sound(game);
     if (!game->player) {
         sfRenderWindow_destroy(game->game_variable.window);

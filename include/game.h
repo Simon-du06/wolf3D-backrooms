@@ -46,6 +46,9 @@
     #define ROOM_SIZE 16
     #define GOD_MODE 0
 
+    //macro
+    #define VECT (sfVector2f)
+
 // ─────────────────────────────────────────────────────
 // ▶ Enums
 // ─────────────────────────────────────────────────────
@@ -123,6 +126,11 @@ typedef enum {
     GET_BACK_TO_THE_ELEVATOR_2,
     RUN,
 } narrative_event_type_t;
+
+typedef enum {
+    BACTERIA,
+    TUNG_SAHUR,
+} ennemies_t;
 
 typedef enum {
     ENEMY_IDLE,
@@ -301,7 +309,7 @@ typedef struct {
     float width;        // Largeur du panel
     float height;       // Hauteur du panel
     float x;            // Position X
-    float y;            // Position Y 
+    float y;            // Position Y
     float title_y;      // Position Y du titre
     unsigned int title_size;  // Taille du texte du titre
     const char *title_text;   // Texte du titre
@@ -438,15 +446,19 @@ typedef struct {
 // ▶ Gameplay
 // ─────────────────────────────────────────────────────
 
-typedef struct {
+typedef struct enemy_s {
     sfVector2f position;
+    sfTexture *texture;
+    sfSprite *sprite;
+    sfVector2f scale;
+    sfIntRect rect;
     enemy_state_t state;
     float detection_radius;
-    float speed;
     float chase_speed;
     sfVector2f target_position;
     float lost_timer;
     bool is_active;
+    struct enemy_s *next;
 } enemy_t;
 
 typedef struct event {
@@ -607,6 +619,7 @@ void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game);
 void destroy_game(game_t *game);
 void init_player(player_t *player);
 int is_wall(room_manager_t *manager, int x, int y, game_t *game);
+bool is_visible(game_t *game, enemy_t *e);
 
 // Step 02 - Raycasting
 void cast_all_rays(game_t *game);
@@ -682,6 +695,12 @@ void save(game_t *game);
 
 // From minimap.c
 void display_minimap(game_t *game);
+
+// From enemies.c
+enemy_t *init_ennemy(char *path, sfIntRect rect, sfVector2f scale);
+void create_enemy(ennemies_t type, game_t *game, float delay, sfVector2f pos);
+void set_sprite_x(game_t *game, enemy_t *e, float angle_to_enemy);
+void draw_enemy(game_t *game, float ray_angle, float wall_dist);
 
 void stop_or_resume_clock(game_t *game, int stop_or_resume);
 #endif /* _WOLF_ */
