@@ -41,7 +41,7 @@ static void init_dda_params(player_t *player, float *ray_dir,
 }
 
 static int perform_dda(room_manager_t *room_manager, dda_params_t *params,
-    int *side)
+    int *side, game_t *game)
 {
     int hit = 0;
     int material_type = 0;
@@ -57,10 +57,10 @@ static int perform_dda(room_manager_t *room_manager, dda_params_t *params,
             *side = 1;
         }
         hit = is_wall(room_manager, params->map_x * TILE_SIZE,
-            params->map_y * TILE_SIZE);
+            params->map_y * TILE_SIZE, game);
         if (hit) {
-            material_type =
-                get_map_material(room_manager, params->map_y, params->map_x);
+            material_type = get_map_material(room_manager, params->map_y,
+                params->map_x, game);
         }
         if ((params->map_x < 0 || params->map_y < 0) ||
             (params->side_dist_x * TILE_SIZE > MAX_RAY_DISTANCE &&
@@ -105,7 +105,7 @@ float cast_single_ray(game_t *game, float ray_angle, int *material, ray_info_t *
 
     ray_info->ray_dir = ray_dir;
     init_dda_params(player, ray_dir, &params);
-    *material = perform_dda(game->room_manager, &params, &ray_info->side);
+    *material = perform_dda(game->room_manager, &params, &ray_info->side, game);
     return calculate_wall_distance(params, ray_info, player, ray_angle);
 }
 
@@ -203,21 +203,28 @@ void last_block(block_t *block, game_t *game, ray_info_t *ray_info, float distan
     block->wall_height2 = (PROJECTION_HEIGHT / block->perp_distance2) * PROJECTION_DIST;
 }
 
-void cast_ray(block_t *block, game_t *game, ray_info_t *ray_info, int *material)
+void cast_ray(block_t *block, game_t *game, ray_info_t *ray_info, int *last_material)
 {
+    int material = 1;
+
     ray_info->ray_angle = ray_info->start_angle + (ray_info->i * ray_info->increment_angle);
     if (ray_info->ray_angle < 0)
         ray_info->ray_angle += 2 * M_PI;
     if (ray_info->ray_angle >= 2 * M_PI)
         ray_info->ray_angle -= 2 * M_PI;
-    float distance = cast_single_ray(game, ray_info->ray_angle, material, ray_info);
-    if (ray_info->i == 0 || !check_if_same_block(block, distance, game->player, ray_info)) {
+    float distance = cast_single_ray(game, ray_info->ray_angle, &material, ray_info);
+    if (distance <= 30 && ray_info->i == NUM_RAYS / 2) {
+        game->info_level.what_block_looking.material = material;
+        game->info_level.what_block_looking.pos = (sfVector2f){block->map_x2, block->map_y2};
+    }
+    if (ray_info->i == 0 || !check_if_same_block(block, distance, game->player, ray_info) || *last_material != material) {
         if (ray_info->i > 0) {
-            render_block(game, block, *material);
+            render_block(game, block, *last_material);
         }
         start_new_block(block, game, ray_info, distance);
     }
     last_block(block, game, ray_info, distance);
+    *last_material = material;
 }
 
 void cast_all_rays(game_t *game) {
@@ -228,6 +235,7 @@ void cast_all_rays(game_t *game) {
         .increment_angle = increment_angle, .side = 0, .material = 0};
     int material;
 
+    game->info_level.what_block_looking.material = 0;
     init_block(&block);
     for (int i = 0; i < NUM_RAYS; i++) {
         ray_info.i = i;
@@ -259,7 +267,7 @@ float cast_sprite_ray(game_t *game, float ray_angle, int *material)
 
     init_ray_direction(ray_angle, ray_dir);
     init_dda_params(game->player, ray_dir, &params);
-    *material = perform_dda(game->room_manager, &params, &side);
+    *material = perform_dda(game->room_manager, &params, &side, game);
     return calculate_sprite_distance(game->player, &params, side,
         ray_dir, ray_angle);
 }

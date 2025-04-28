@@ -29,8 +29,8 @@ void update_game(sfClock *clock, sfIntRect *rect, sfRenderWindow *window)
 
 void add_linkedlist(game_t *game, enemy_t *entity)
 {
-    entity->next = game->map->enemies;
-    game->map->enemies = entity;
+    entity->next = game->info_level.enemies;
+    game->info_level.enemies = entity;
 }
 
 static void create_bacteria(game_t *game, float delay, sfVector2f pos)
@@ -116,11 +116,13 @@ void update_sprite(game_t *game, enemy_t *e)
 
 void draw_enemy(game_t *game, float ray_angle, float wall_dist)
 {
-    for (enemy_t *e = game->map->enemies; e; e = e->next) {
+    if (game == NULL || game->info_level.enemies == NULL)
+        return;
+    for (enemy_t *e = game->info_level.enemies; e; e = e->next) {
         if (is_visible(game, e)) {
             update_sprite(game, e);
             sfRenderWindow_drawSprite(game->game_variable.window, e->sprite,
-                NULL);
+                    NULL);
         }
     }
 }

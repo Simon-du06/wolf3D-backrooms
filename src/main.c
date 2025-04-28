@@ -11,6 +11,7 @@ int main(int ac, char **av)
 {
     game_t *game = init_game();
 
+    srand(time(NULL));
     if (!game)
         return 84;
     while (sfRenderWindow_isOpen(game->game_variable.window)) {

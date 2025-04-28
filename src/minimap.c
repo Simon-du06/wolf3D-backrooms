@@ -19,7 +19,7 @@ void append_minmap_wall(sfVertexArray *mini_map, game_t *game,
     offset.y = (j - (MINIMAP_SIZE / 2.0)) * ((2 * view_range) / MINIMAP_SIZE);
     vertexi.position = (sfVector2f){i, j};
     if (is_wall(game->room_manager,
-    player->x + offset.x, player->y + offset.y))
+    player->x + offset.x, player->y + offset.y, game))
         vertexi.color = sfWhite;
     else
         vertexi.color = sfColor_fromRGBA(50, 50, 50, 150);

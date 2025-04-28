@@ -51,6 +51,11 @@ void init_game_variable(game_t *game)
     game->transition.is_in_transition = false;
     game->transition.delay = 0.0f;
     game->transition.alpha = 0;
+    game->screen_shake.intensity = 0.0f;
+    game->screen_shake.duration = 0.0f;
+    game->screen_shake.time_left = 0.0f;
+    game->screen_shake.is_active = false;
+    game->screen_shake.shake_clock = sfClock_create();
 }
 
 void init_game_texture(game_t *game)
@@ -61,12 +66,26 @@ void init_game_texture(game_t *game)
     sfTexture_createFromFile("./assets/textures/ceiling.png", NULL);
     game->all_text.level1_floor =
     sfTexture_createFromFile("./assets/textures/floor2.png", NULL);
-    game->all_text.floorpixel = sfVertexArray_create();
-    sfVertexArray_setPrimitiveType(game->all_text.floorpixel, sfPoints);
-    game->all_text.ceilpixel = sfVertexArray_create();
-    sfVertexArray_setPrimitiveType(game->all_text.ceilpixel, sfPoints);
+    game->all_text.hotel_wall_1 =
+    sfTexture_createFromFile("./assets/textures/hotel_wall_1.png", NULL);
+    game->all_text.elevator =
+    sfTexture_createFromFile("./assets/textures/elevator.png", NULL);
+    game->all_text.hotel_wall_2 =
+    sfTexture_createFromFile("./assets/textures/hotel_wall_2.png", NULL);
+    game->all_text.bookshelve =
+    sfTexture_createFromFile("./assets/textures/bookshelf.png", NULL);
     game->is_in_pause = false;
     game->all_msg = NULL;
+}
+
+static void init_level_info(game_t *game)
+{
+    game->info_level.what_block_looking.material = 0;
+    game->info_level.what_block_looking.pos = (sfVector2f){0, 0};
+    game->info_level.is_player_is_in_sp_room = STANDARD;
+    game->level = MAIN_MENU;
+    game->info_level.enemies = NULL;
+    create_enemy(BACTERIA, game, 0, (sfVector2f) {80, 112});
 }
 
 game_t *init_game(void)
@@ -81,7 +100,8 @@ game_t *init_game(void)
     init_game_texture(game);
     init_narrative_manager(game);
     init_ui(game);
-    game->level = MAIN_MENU;
+    update_volume_values(game);
+    init_level_info(game);
     init_sound(game);
     if (!game->player) {
         sfRenderWindow_destroy(game->game_variable.window);
@@ -108,9 +128,5 @@ game_t *init_game(void)
         return 0;
         
     }
-    game->map = NULL;
-    game->map = calloc(1, sizeof(level_t));
-    game->level = MAIN_MENU;
-    create_enemy(BACTERIA, game, 0, (sfVector2f) {80, 112});
     return game;
 }
