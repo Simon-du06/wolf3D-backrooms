@@ -32,9 +32,15 @@ void wich_render(game_t *game)
     }
 }
 
+void update_screen_shake(game_t *game)
+{
+    return;
+}
+
 void render(game_t *game)
 {
     sfRenderWindow_clear(game->game_variable.window, sfBlack);
+    update_screen_shake(game);
     wich_render(game);
     render_transition(game);
     sfRenderWindow_display(game->game_variable.window);

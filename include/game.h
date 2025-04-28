@@ -74,6 +74,7 @@ typedef enum {
 
 typedef enum {
     STANDARD,
+    HOTEL,
     BOOK_ROOM,
     MACABRE_ROOM,
     PIPE_ROOM,
@@ -100,7 +101,8 @@ typedef enum {
     EVENT_ENEMY_TRIGGER,
     EVENT_CHANGE_STATE,
     EVENT_ADD_OBJECTIVE,
-    EVENT_TRANSITION
+    EVENT_TRANSITION,
+    EVENT_SCREEN_SHAKE
 } event_type_t;
 
 typedef enum {
@@ -216,8 +218,10 @@ typedef struct all_text {
     sfTexture *level1_wall_1;
     sfTexture *level1_ceiling;
     sfTexture *level1_floor;
-    sfVertexArray *floorpixel;
-    sfVertexArray *ceilpixel;
+    sfTexture *hotel_wall_1;
+    sfTexture *elevator;
+    sfTexture *hotel_wall_2;
+    sfTexture *bookshelve;
 } all_text_t;
 
 typedef struct button_s {
@@ -465,11 +469,14 @@ typedef struct event {
 } event_t;
 
 typedef struct {
-    // game_state_t current_level;
+    sfVector2f pos;
+    int material;
+} middle_look_t;
+
+typedef struct {
     enemy_t *enemies;
-    // event_t *events;
-    // objective_list_t objectives;
     is_special_room_t is_player_is_in_sp_room;
+    middle_look_t what_block_looking;
 } level_t;
 
 typedef struct narrative_event {
@@ -483,6 +490,7 @@ typedef struct {
     narrative_event_t *quest;
     char *current_chapter;
     char *objectif;
+    int chapter;
 } narrative_manager_t;
 
 typedef struct {
@@ -495,9 +503,17 @@ typedef struct {
 } transition_t;
 
 typedef struct {
+    float intensity;     // Intensité du tremblement (amplitude maximale en pixels)
+    float duration;      // Durée totale du tremblement (en secondes)
+    float time_left;     // Temps restant pour le tremblement
+    bool is_active;      // Indique si le tremblement est actif
+    sfClock *shake_clock; // Horloge pour contrôler l'animation du tremblement
+} screen_shake_t;
+
+typedef struct {
     sfEvent event;
     player_t *player;
-    level_t *map;
+    level_t info_level;
     settings_t settings;
     game_state_t level;
     screen_msg_t *all_msg;
@@ -510,6 +526,7 @@ typedef struct {
     room_manager_t *room_manager;
     bool is_in_pause;
     transition_t transition;
+    screen_shake_t screen_shake;
 } game_t;
 
 // ─────────────────────────────────────────────────────
@@ -595,12 +612,13 @@ void init_some_button(game_t *game);
 void init_other_button(game_t *game);
 void init_settings_buttons(settings_ui_t *set_ui,
     game_t *game, panel_info_t *info);
+void update_scenario(game_t *game);
 
 // Step 02 - Raycasting
 void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game);
 void destroy_game(game_t *game);
 void init_player(player_t *player);
-int is_wall(room_manager_t *manager, int x, int y);
+int is_wall(room_manager_t *manager, int x, int y, game_t *game);
 bool is_visible(game_t *game, enemy_t *e);
 
 // Step 02 - Raycasting
@@ -633,26 +651,29 @@ void update_all_screen_msg_positions(game_t *game);
 void check_event_list(game_t *game);
 void create_and_add_event(game_t *game, void *data,
     float delay, event_type_t type);
-int is_event_1_is_finished(game_t *game);
-int is_event_2_is_finished(game_t *game);
+int is_event_1_is_finished(void *game);
+int is_event_2_is_finished(void *game);
 int is_event_3_is_finished(void *game);
 int is_event_4_is_finished(void *game);
 int is_event_5_is_finished(void *game);
 int is_event_6_is_finished(void *game);
 int *get_if_inspected(void);
+void screen_shake_event(game_t *game, float *params);
+void update_volume_values(game_t *game);
 
 // Step 06 - User interaction
 int click_on_button(game_t *game);
 void check_screen_msg(game_t *game);
 void create_screen_msg(game_t *game, char const *text, float time_appear);
 void render_screen_msg(game_t *game);
+void check_in_sp_room(game_t *game);
 
 // Step 07 - Destroy
 
 void destroy_all_ui_menus(game_t *game);
 void update_player(game_t *game, player_t *player);
 
-int get_map_material(room_manager_t *manager, int map_y, int map_x);
+int get_map_material(room_manager_t *manager, int map_y, int map_x, game_t *game);
 int add_room(room_manager_t *manager, float u, float v);
 float dot(float x, float y, float a, float b);
 float noise(float x, float y);

@@ -41,7 +41,17 @@ int get_elevator_material(room_manager_t *manager, float x, float y)
     return (mat < 0) ? 0 : mat;
 }
 
-int get_map_material(room_manager_t *manager, int map_y, int map_x)
+int get_real_world_material(room_manager_t *manager, float x, float y)
+{
+    int xi = (int)x;
+    int yi = (int)y;
+    if (xi < 0 || xi >= ROOM_SIZE || yi < 0 || yi >= ROOM_SIZE)
+        return 0;
+    int mat = manager->spawn[xi][yi];
+    return (mat < 0) ? 0 : mat;
+}
+
+int get_map_material(room_manager_t *manager, int map_y, int map_x, game_t *game)
 {
     float u = (float)map_x - 2.0 / 2.0;
     float v = (float)map_y - 2.0 / 2.0;
@@ -50,6 +60,8 @@ int get_map_material(room_manager_t *manager, int map_y, int map_x)
     float cell;
     int room_material = add_room(manager, u, v);
 
+    if (game->level == REAL_WORLD)
+        return get_real_world_material(manager, u, v);
     if (is_room_elevator(u, v)) {
         return get_elevator_material(manager, u, v);
     }
