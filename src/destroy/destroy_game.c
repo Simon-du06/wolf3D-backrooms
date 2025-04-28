@@ -63,7 +63,6 @@ static void destroy_clock(game_t *game)
 
     sfClock_destroy(clock.click_clock);
     sfClock_destroy(clock.sprite_clock);
-    sfClock_destroy(clock.event_clock);
     sfClock_destroy(clock.trans_clock);
     sfClock_destroy(clock.escape_clock);
     sfClock_destroy(clock.screen_clock);
