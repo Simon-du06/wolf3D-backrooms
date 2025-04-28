@@ -14,7 +14,7 @@ sfRenderWindow *init_window(unsigned int width,
     sfVideoMode video_mode = (sfVideoMode) {width, height, 32};
 
     window = sfRenderWindow_create(video_mode, title,
-        sfResize | sfClose, NULL);
+        sfClose, NULL);
     sfRenderWindow_setFramerateLimit(window, 60);
     return window;
 }
@@ -86,6 +86,7 @@ static void init_level_info(game_t *game)
     game->level = MAIN_MENU;
     game->info_level.enemies = NULL;
     create_enemy(BACTERIA, game, 0, (sfVector2f) {80, 112});
+    create_enemy(TUNG_SAHUR, game, 0, (sfVector2f) {100, 112});
 }
 
 game_t *init_game(void)

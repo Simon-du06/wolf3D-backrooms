@@ -60,11 +60,11 @@ static void create_tung_sahur(game_t *game, float delay, sfVector2f pos)
         return;
     tung_sahur->position = pos;
     tung_sahur->texture = sfTexture_createFromFile("assets/sprites/tung_tung_sahur.png", NULL);
-    tung_sahur->rect = (sfIntRect) {0, 32, 32, 32};
-    tung_sahur->scale = (sfVector2f) {7, 7};
+    tung_sahur->rect = (sfIntRect) {0, 0, 1024, 1024};
+    tung_sahur->scale = (sfVector2f) {10, 10};
     tung_sahur->sprite = sfSprite_create();
     tung_sahur->lost_timer = delay;
-    tung_sahur->nb_frames = 1;
+    tung_sahur->nb_frames = 8;
     sfSprite_setScale(tung_sahur->sprite, tung_sahur->scale);
     sfSprite_setTexture(tung_sahur->sprite, tung_sahur->texture, sfTrue);
     sfSprite_setTextureRect(tung_sahur->sprite, tung_sahur->rect);
