@@ -48,7 +48,6 @@ static void create_bacteria(game_t *game, float delay, sfVector2f pos)
     sfSprite_setTexture(bacteria->sprite, bacteria->texture, sfTrue);
     sfSprite_setTextureRect(bacteria->sprite, bacteria->rect);
     sfSprite_setOrigin(bacteria->sprite, VECT {bacteria->rect.width / 2.0f, bacteria->rect.height / 2.0f});
-    sfSprite_setPosition(bacteria->sprite, VECT {WINDOW_X / 2.0f, WINDOW_Y / 2.0f});
     add_linkedlist(game, bacteria);
 }
 
@@ -59,7 +58,7 @@ static void create_tung_sahur(game_t *game, float delay, sfVector2f pos)
     if (tung_sahur == NULL)
         return;
     tung_sahur->position = pos;
-    tung_sahur->texture = sfTexture_createFromFile("assets/sprites/ducky.png", NULL);
+    tung_sahur->texture = sfTexture_createFromFile("assets/sprites/tung_tung_sahur.png", NULL);
     tung_sahur->rect = (sfIntRect) {0, 32, 32, 32};
     tung_sahur->scale = (sfVector2f) {7, 7};
     tung_sahur->sprite = sfSprite_create();
@@ -67,6 +66,7 @@ static void create_tung_sahur(game_t *game, float delay, sfVector2f pos)
     sfSprite_setScale(tung_sahur->sprite, tung_sahur->scale);
     sfSprite_setTexture(tung_sahur->sprite, tung_sahur->texture, sfTrue);
     sfSprite_setTextureRect(tung_sahur->sprite, tung_sahur->rect);
+    sfSprite_setOrigin(tung_sahur->sprite, VECT {tung_sahur->rect.width / 2.0f, tung_sahur->rect.height / 2.0f});
     add_linkedlist(game, tung_sahur);
 }
 
@@ -88,6 +88,7 @@ void set_sprite_x(game_t *game, enemy_t *e, float angle_to_enemy)
 {
     float relative_angle = angle_to_enemy - game->player->angle;
     float screen_x;
+    sfVector2u win = game->game_variable.size_window;
 
     while (relative_angle < - M_PI)
         relative_angle += 2 * M_PI;
@@ -95,14 +96,15 @@ void set_sprite_x(game_t *game, enemy_t *e, float angle_to_enemy)
         relative_angle -= 2 * M_PI;
     if (fabs(relative_angle) > FOV / 2)
         return;
-    screen_x = ((relative_angle + (FOV / 2)) / FOV) * WINDOW_X;
-    sfSprite_setPosition(e->sprite, VECT {screen_x, WINDOW_Y / 2});
+    screen_x = ((relative_angle + (FOV / 2)) / FOV) * win.x;
+    sfSprite_setPosition(e->sprite, VECT {screen_x, win.y / 2});
 }
 
 void draw_enemy(game_t *game, float ray_angle, float wall_dist)
 {
     for (enemy_t *e = game->map->enemies; e; e = e->next) {
         if (is_visible(game, e))
+            // TODO update_sprite();
             sfRenderWindow_drawSprite(game->game_variable.window, e->sprite,
                 NULL);
     }
