@@ -233,7 +233,7 @@ void cast_all_rays(game_t *game) {
     block_t block;
     ray_info_t ray_info = {.start_angle = start_angle,
         .increment_angle = increment_angle, .side = 0, .material = 0};
-    int material;
+    int material = 1;
 
     game->info_level.what_block_looking.material = 0;
     init_block(&block);
