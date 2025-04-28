@@ -175,6 +175,7 @@ typedef struct game_variable {
     sfClock *escape_clock;
     sfClock *screen_clock;
     sfClock *trans_clock;
+    sfClock *sprite_clock;
 } game_variable_t;
 
 typedef struct block_s {
@@ -454,6 +455,7 @@ typedef struct enemy_s {
     sfVector2f target_position;
     float lost_timer;
     bool is_active;
+    int nb_frames;
     struct enemy_s *next;
 } enemy_t;
 
