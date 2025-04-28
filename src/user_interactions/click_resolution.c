@@ -81,7 +81,7 @@ int click_on_button_sensitivity(game_t *game)
     return 0;
 }
 
-static void update_volume_values(game_t *game)
+void update_volume_values(game_t *game)
 {
     char buffer[8];
 

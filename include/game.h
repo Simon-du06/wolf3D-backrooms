@@ -646,6 +646,7 @@ int is_event_5_is_finished(void *game);
 int is_event_6_is_finished(void *game);
 int *get_if_inspected(void);
 void screen_shake_event(game_t *game, float *params);
+void update_volume_values(game_t *game);
 
 // Step 06 - User interaction
 int click_on_button(game_t *game);

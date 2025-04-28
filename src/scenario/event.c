@@ -110,7 +110,7 @@ void check_event_list(game_t *game)
     event_t *next;
 
     update_scenario(game);
-    
+
     while (current) {
         next = current->next;
         if (current->delay <= 0.0f) {

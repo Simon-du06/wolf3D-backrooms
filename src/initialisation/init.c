@@ -96,6 +96,7 @@ game_t *init_game(void)
     init_game_texture(game);
     init_narrative_manager(game);
     init_ui(game);
+    update_volume_values(game);
     init_level_info(game);
     game->level = MAIN_MENU;
     init_sound(game);
