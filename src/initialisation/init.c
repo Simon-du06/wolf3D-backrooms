@@ -127,7 +127,6 @@ game_t *init_game(void)
         free(game->player);
         sfRenderWindow_destroy(game->game_variable.window);
         return 0;
-        
     }
     return game;
 }

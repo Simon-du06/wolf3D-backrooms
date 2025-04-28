@@ -7,16 +7,6 @@
 
 #include "game.h"
 
-void destroy_game(game_t *game)
-{
-    if (!game)
-        return;
-    destroy_room_manager(game->room_manager);
-    destroy_all_ui_menus(game);
-    free(game->player);
-    sfRenderWindow_destroy(game->game_variable.window);
-}
-
 void init_player(player_t *player)
 {
     player->x = 1000.5 * TILE_SIZE;
