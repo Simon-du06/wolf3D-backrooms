@@ -37,11 +37,30 @@ void update_screen_shake(game_t *game)
     return;
 }
 
+static void render_pl_ui(game_t *game)
+{
+    sfVector2f size;
+    sfVector2f pos = sfRectangleShape_getPosition(game->ui.pl_ui.rect_heal);
+
+    if (game->level != MAIN_MENU)
+        return;
+    size.x = game->ui.pl_ui.og_size.x *
+    (float)(game->game_variable.health / 100.0f);
+    size.y = game->ui.pl_ui.og_size.y;
+    sfRectangleShape_setSize(game->ui.pl_ui.rect_heal, size);
+    sfRectangleShape_setPosition(game->ui.pl_ui.rect_heal, pos);
+    sfRenderWindow_drawRectangleShape(game->game_variable.window,
+        game->ui.pl_ui.rect_heal, NULL);
+    sfRenderWindow_drawSprite(game->game_variable.window,
+        game->ui.pl_ui.healbar_sprite, NULL);
+}
+
 void render(game_t *game)
 {
     sfRenderWindow_clear(game->game_variable.window, sfBlack);
     update_screen_shake(game);
     wich_render(game);
+    render_pl_ui(game);
     render_transition(game);
     sfRenderWindow_display(game->game_variable.window);
 }

@@ -40,8 +40,8 @@ void create_and_add_event(game_t *game,
 static void change_level_one(game_t *game)
 {
     game->level = LEVEL_1;
-    game->player->x = 100;
-    game->player->y = 100;
+    game->player->x = 16179;
+    game->player->y = 16132;
     sfMusic_play(game->sound_effects.main_music);
     sfMusic_setLoop(game->sound_effects.main_music, sfTrue);
 }

@@ -39,10 +39,10 @@
     #define NB_WALL_TYPES 14
 
     //minimap
-    #define MINIMAP_SIZE 100
-    #define VIEW_RANGE 7
+    #define MINIMAP_SIZE 200
+    #define VIEW_RANGE 9
 
-    #define ROOM_PROBAB 5 // higher = less rooms
+    #define ROOM_PROBAB 7 // higher = less rooms
     #define ROOM_SIZE 16
     #define GOD_MODE 0
 
@@ -222,6 +222,7 @@ typedef struct all_text {
     sfTexture *elevator;
     sfTexture *hotel_wall_2;
     sfTexture *bookshelve;
+    sfTexture *hotel_floor;
 } all_text_t;
 
 typedef struct button_s {
@@ -432,6 +433,14 @@ typedef struct {
 } pause_menu_t;
 
 typedef struct {
+    sfTexture *healbar;
+    sfSprite *healbar_sprite;
+    sfRectangleShape *rect_heal;
+    sfVector2f og_size;
+}player_ui_t;
+
+
+typedef struct {
     pause_menu_t pause_menu_ui;
     inventory_ui_t inventory_ui;
     settings_ui_t settings_ui;
@@ -439,6 +448,7 @@ typedef struct {
     volume_ui_t volume_ui;
     sensitivity_ui_t sensitivity_ui;
     main_menu_t main_menu;
+    player_ui_t pl_ui;
     sfFont *font;
 } ui_manager_t;
 
@@ -613,6 +623,7 @@ void init_other_button(game_t *game);
 void init_settings_buttons(settings_ui_t *set_ui,
     game_t *game, panel_info_t *info);
 void update_scenario(game_t *game);
+void init_pl_ui(game_t *game);
 
 // Step 02 - Raycasting
 void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game);

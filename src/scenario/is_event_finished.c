@@ -32,6 +32,8 @@ int is_event_1_is_finished(void *t)
             create_and_add_event(game, (void *)LEVEL_1, 19.0f, EVENT_CHANGE_LEVEL);
             create_and_add_event(game, "New objctif : Inspect the elevator", 19.0f, EVENT_MESSAGE);
             game->narrative.objectif = "Inspect the elevator...";
+            sfText_setString(game->ui.pause_menu_ui.objective_ui.chapter_text, "The Backrooms.");
+            sfText_setString(game->ui.pause_menu_ui.objective_ui.objective_text, "Inspect the elevator...");
             game->narrative.chapter = 1;
             return 1;
         }

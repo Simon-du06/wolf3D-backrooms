@@ -18,7 +18,7 @@ int is_wall(room_manager_t *manager, int x, int y, game_t *game)
 void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game)
 {
     sfVector2u win = game->game_variable.size_window;
-    sfVector2u floor_tex_size = sfTexture_getSize(game->all_text.level1_floor);
+    sfVector2u floor_tex_size = game->level == REAL_WORLD ? sfTexture_getSize(game->all_text.hotel_floor) : sfTexture_getSize(game->all_text.level1_floor);
     sfVector2u ceiling_tex_size = sfTexture_getSize(game->all_text.level1_ceiling);
     float texture_scale = 0.2f; // Controls how large the texture appears
     
@@ -84,9 +84,10 @@ void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game)
             floor.x += floor_step.x;
             floor.y += floor_step.y;
         }
-        
-        // Draw the floor and ceiling for this row
+
         sfRenderStates floor_states = {sfBlendAlpha, sfTransform_Identity, game->all_text.level1_floor, NULL};
+        if (game->level == REAL_WORLD)
+            floor_states.texture = game->all_text.hotel_floor;
         sfRenderStates ceiling_states = {sfBlendAlpha, sfTransform_Identity, game->all_text.level1_ceiling, NULL};
         
         sfRenderWindow_drawPrimitives(window, vertices_floor, win.x * 2, sfLines, &floor_states);

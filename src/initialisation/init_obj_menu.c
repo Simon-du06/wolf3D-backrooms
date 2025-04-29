@@ -44,7 +44,7 @@ static void init_obj_label(objective_ui_t *obj_ui,
     panel_info_t *info, float label_y)
 {
     sfFloatRect label_bounds = sfText_getLocalBounds(obj_ui->objective_label);
-    float label_x = info->x + (info->width - label_bounds.width) / 2.0f
+    float label_x = (info->x / 2) + (info->width - label_bounds.width) / 2.0f
         - label_bounds.left;
 
     init_text(&obj_ui->objective_label, "CURRENT OBJECTIVE:", info->font);

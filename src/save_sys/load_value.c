@@ -97,6 +97,16 @@ static int update_angle(game_t *game, char *token, char **ptr)
     return 0;
 }
 
+static int update_chapter(game_t *game, char *token, char **ptr)
+{
+    char *value = __strtok_r(NULL, ";", ptr);
+
+    if (!value)
+        return 84;
+    game->narrative.chapter = atoi(value);
+    return 0;
+}
+
 int associate_value(char *token, game_t *game, char **ptr)
 {
     if (!strcmp(token, "sensitivity"))
@@ -117,5 +127,7 @@ int associate_value(char *token, game_t *game, char **ptr)
         return update_py(game, token, ptr);
     if (!strcmp(token, "angle"))
         return update_angle(game, token, ptr);
+    if (!strcmp(token, "chapter"))
+        return update_chapter(game, token, ptr);
     return 84;
 }

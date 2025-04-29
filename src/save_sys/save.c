@@ -23,5 +23,6 @@ void save(game_t *game)
     fprintf(fd, "px;%d\n", (int)game->player->x);
     fprintf(fd, "py;%d\n", (int)game->player->y);
     fprintf(fd, "angle;%g\n", game->player->angle);
+    fprintf(fd, "chapter;%d\n", game->narrative.chapter);
     fclose(fd);
 }
