@@ -20,6 +20,7 @@ SRCS	+=	$(wildcard ./src/sound/*.c)
 SRCS	+=	$(wildcard ./src/screen_msg/*.c)
 SRCS	+=  $(wildcard ./src/save_sys/*.c)
 SRCS	+=	$(wildcard ./src/narrative_sys/*.c)
+SRCS	+=	$(wildcard ./src/inv_manager/*.c)
 # SRCS	=	$(wildcard ./src/tests/*.c)
 # SRCS	+=	$(wildcard ./src/map_generation/*.c)
 

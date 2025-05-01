@@ -35,7 +35,7 @@
     #define FOV (M_PI / 3)
     #define NUM_RAYS 800
     #define MAX_RAY_DISTANCE 2048
-    #define MAX_INVENTORY_ITEMS 10
+    #define MAX_INVENTORY_ITEMS 15
     #define NB_WALL_TYPES 14
 
     //minimap
@@ -160,9 +160,22 @@ typedef enum {
     SETTINGS_BACK,
 } settings_option_t;
 
+typedef enum {
+    BOOK,
+    KNIFE
+}wich_item_t;
+
 // ─────────────────────────────────────────────────────
 // ▶ Core Structures
 // ─────────────────────────────────────────────────────
+
+typedef struct {
+    int grid_start_x;
+    int grid_start_y;
+    int slot_size;
+    int slot_gap_h;
+    int slot_gap_v;
+} inv_params_t;
 
 typedef struct game_variable {
     int score;
@@ -259,11 +272,6 @@ typedef struct {
     bool is_found;
 } item_t;
 
-typedef struct {
-    item_t items[MAX_INVENTORY_ITEMS];
-    int item_count;
-} inventory_t;
-
 // typedef struct objective_step {
 //     char *description;
 //     bool is_completed;
@@ -337,10 +345,9 @@ typedef struct {
 } settings_t;
 
 typedef struct {
-    char *name;
+    int id;
+    sfTexture *texture;
     sfSprite *icon;
-    sfText *text_label;
-    bool is_selected;
 } inventory_ui_item_t;
 
 typedef struct {
@@ -395,9 +402,10 @@ typedef struct {
 typedef struct {
     inventory_ui_item_t ui_items[MAX_INVENTORY_ITEMS];
     button_t all_inv[MAX_INVENTORY_ITEMS];
-    int selected_index;
+    int selected_id;
     sfRectangleShape *panel;
     sfVector2f position;
+    int nb_item;
     bool is_visible;
 } inventory_ui_t;
 
@@ -438,7 +446,6 @@ typedef struct {
     sfRectangleShape *rect_heal;
     sfVector2f og_size;
 }player_ui_t;
-
 
 typedef struct {
     pause_menu_t pause_menu_ui;
@@ -693,6 +700,7 @@ float fract(float x);
 void rotate(sfVector2f vec, float angle, float *result_x, float *result_y);
 int **parse_room_file(int i);
 int **parse_room_file_from_path(char *path);
+void add_item_to_inv(game_t *game, wich_item_t item);
 
 // Room Manager
 room_manager_t *create_room_manager(void);

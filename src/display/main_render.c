@@ -37,12 +37,29 @@ void update_screen_shake(game_t *game)
     return;
 }
 
+static void render_inv(game_t *game)
+{
+    inventory_ui_t *inv = &game->ui.inventory_ui;
+
+    sfRenderWindow_drawRectangleShape(game->game_variable.window,
+        game->ui.inventory_ui.panel, NULL);
+    for (int i = 0; i < MAX_INVENTORY_ITEMS; i++) {
+        sfRenderWindow_drawRectangleShape(game->game_variable.window,
+            inv->all_inv[i].rect, NULL);
+        sfRenderWindow_drawText(game->game_variable.window, inv->all_inv[i].text, NULL);
+        if (inv->ui_items[i].id != -1) {
+            sfRenderWindow_drawSprite(game->game_variable.window,
+            inv->ui_items[i].icon, NULL);
+        }
+    }
+}
+
 static void render_pl_ui(game_t *game)
 {
     sfVector2f size;
     sfVector2f pos = sfRectangleShape_getPosition(game->ui.pl_ui.rect_heal);
 
-    if (game->level != MAIN_MENU)
+    if (game->level == MAIN_MENU)
         return;
     size.x = game->ui.pl_ui.og_size.x *
     (float)(game->game_variable.health / 100.0f);
@@ -53,6 +70,8 @@ static void render_pl_ui(game_t *game)
         game->ui.pl_ui.rect_heal, NULL);
     sfRenderWindow_drawSprite(game->game_variable.window,
         game->ui.pl_ui.healbar_sprite, NULL);
+    if (game->ui.inventory_ui.is_visible)
+        render_inv(game);
 }
 
 void render(game_t *game)

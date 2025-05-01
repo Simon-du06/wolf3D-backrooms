@@ -44,6 +44,7 @@ static void check_sp_place_b(game_t *game)
         && game->narrative.chapter == 2) {
         create_screen_msg(game, "Press E to take a book", 0.5f);
         if (sfKeyboard_isKeyPressed(sfKeyE)) {
+            add_item_to_inv(game, BOOK);
             create_screen_msg(game, "You find the elevator notice !", 1.0f);
             create_and_add_event(game, "New objectif : Get back to the elevator", 4.0f, EVENT_MESSAGE);
             sfText_setString(game->ui.pause_menu_ui.objective_ui.objective_text, "Get back to the elevator");

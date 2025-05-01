@@ -46,14 +46,14 @@ void analyse_events(sfRenderWindow *window, sfEvent *event, game_t *game)
         check_screen_msg(game);
     if (sfKeyboard_isKeyPressed(sfKeySpace) && 
     is_clock_good(&game->game_variable.click_clock, 0.5f)) {
-    
-    // Créer un effet de tremblement test
-    float *shake_params = malloc(sizeof(float) * 2);
-    shake_params[0] = 80.0f;
-    shake_params[1] = 1.2f;
-    screen_shake_event(game, shake_params);
-    free(shake_params);  // Libérer la mémoire immédiatement
+    // float *shake_params = malloc(sizeof(float) * 2);
+    // shake_params[0] = 80.0f;
+    // shake_params[1] = 1.2f;
+    // screen_shake_event(game, shake_params);
+    // free(shake_params);
     }
+    if (sfKeyboard_isKeyPressed(sfKeyR) && is_clock_good(&game->game_variable.escape_clock, 0.5f))
+        game->ui.inventory_ui.is_visible = !(game->ui.inventory_ui.is_visible);
     check_in_sp_room(game);
     update_sound(game);
 }
