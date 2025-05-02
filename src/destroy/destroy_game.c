@@ -81,6 +81,7 @@ void destroy_game(game_t *game)
     destroy_music(game);
     destroy_clock(game);
     free(game->player);
+    sfFont_destroy(game->ui.font);
     sfRenderWindow_destroy(game->game_variable.window);
     free(game);
 }

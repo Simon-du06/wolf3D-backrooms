@@ -22,7 +22,7 @@ void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game)
     sfVector2u ceiling_tex_size = sfTexture_getSize(game->all_text.level1_ceiling);
     float texture_scale = 0.2f; // Controls how large the texture appears
     
-    for (int y = win.y / 2; y < win.y; y++) {
+    for (unsigned int y = win.y / 2; y < win.y; y++) {
         sfVector2f raydirleft = {cos(game->player->angle - FOV/2), sin(game->player->angle - FOV/2)};
         sfVector2f raydirright = {cos(game->player->angle + FOV/2), sin(game->player->angle + FOV/2)};
         
@@ -45,7 +45,7 @@ void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game)
         sfVertex vertices_floor[win.x * 2];
         sfVertex vertices_ceiling[win.x * 2];
         
-        for (int x = 0; x < win.x; x++) {
+        for (unsigned int x = 0; x < win.x; x++) {
             // Calculate absolute world position (not relative to player)
             int cell_x = (int)floor.x;
             int cell_y = (int)floor.y;

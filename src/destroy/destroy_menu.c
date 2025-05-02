@@ -32,7 +32,6 @@ void destroy_main_menu(game_t *game)
     sfSprite_destroy(menu->background_s);
     sfTexture_destroy(menu->background_t);
     sfText_destroy(menu->title);
-    sfFont_destroy(game->ui.font);
     menu->background_s = NULL;
     menu->background_t = NULL;
     menu->title = NULL;
