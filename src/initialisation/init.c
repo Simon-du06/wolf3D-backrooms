@@ -46,6 +46,7 @@ void init_game_variable(game_t *game)
     game->game_variable.escape_clock = sfClock_create();
     game->game_variable.screen_clock = sfClock_create();
     game->game_variable.trans_clock = sfClock_create();
+    game->game_variable.sprite_clock = sfClock_create();
     game->transition.is_in_transition = false;
     game->transition.delay = 0.0f;
     game->transition.alpha = 0;
@@ -86,6 +87,7 @@ static void init_level_info(game_t *game)
     game->level = MAIN_MENU;
     game->info_level.enemies = NULL;
     create_enemy(BACTERIA, game, 0, (sfVector2f) {80, 112});
+    create_enemy(TUNG_SAHUR, game, 0, (sfVector2f) {100, 112});
 }
 
 game_t *init_game(void)
@@ -126,7 +128,6 @@ game_t *init_game(void)
         free(game->player);
         sfRenderWindow_destroy(game->game_variable.window);
         return 0;
-        
     }
     return game;
 }
