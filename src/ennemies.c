@@ -44,6 +44,7 @@ static void create_bacteria(game_t *game, float delay, sfVector2f pos)
     bacteria->rect = (sfIntRect) {0, 0, 1024, 1536};
     bacteria->scale = (sfVector2f) {15, 15};
     bacteria->sprite = sfSprite_create();
+    bacteria->nb_frames = 4;
     sfSprite_setScale(bacteria->sprite, bacteria->scale);
     sfSprite_setTexture(bacteria->sprite, bacteria->texture, sfTrue);
     sfSprite_setTextureRect(bacteria->sprite, bacteria->rect);
@@ -59,10 +60,11 @@ static void create_tung_sahur(game_t *game, float delay, sfVector2f pos)
         return;
     tung_sahur->position = pos;
     tung_sahur->texture = sfTexture_createFromFile("assets/sprites/tung_tung_sahur.png", NULL);
-    tung_sahur->rect = (sfIntRect) {0, 32, 32, 32};
-    tung_sahur->scale = (sfVector2f) {7, 7};
+    tung_sahur->rect = (sfIntRect) {0, 1024, 1024, 1024};
+    tung_sahur->scale = (sfVector2f) {10, 10};
     tung_sahur->sprite = sfSprite_create();
     tung_sahur->lost_timer = delay;
+    tung_sahur->nb_frames = 8;
     sfSprite_setScale(tung_sahur->sprite, tung_sahur->scale);
     sfSprite_setTexture(tung_sahur->sprite, tung_sahur->texture, sfTrue);
     sfSprite_setTextureRect(tung_sahur->sprite, tung_sahur->rect);
@@ -100,19 +102,27 @@ void set_sprite_x(game_t *game, enemy_t *e, float angle_to_enemy)
     sfSprite_setPosition(e->sprite, VECT {screen_x, win.y / 2});
 }
 
+void update_sprite(game_t *game, enemy_t *e)
+{
+    int max_value = e->rect.width * e->nb_frames;
+
+    if (!is_clock_good(&game->game_variable.sprite_clock, 0.1))
+        return;
+    e->rect.left += e->rect.width;
+    if (max_value <= e->rect.left)
+        e->rect.left = 0;
+    sfSprite_setTextureRect(e->sprite, e->rect);
+}
+
 void draw_enemy(game_t *game, float ray_angle, float wall_dist)
 {
-    enemy_t *current;
-
-    if (game == NULL || game->info_level.enemies == NULL) {
+    if (game == NULL || game->info_level.enemies == NULL)
         return;
-    }
-    current = game->info_level.enemies;
-    while (current) {
-        if (is_visible(game, current))
-            // TODO update_sprite();
-            sfRenderWindow_drawSprite(game->game_variable.window, current->sprite,
-                NULL);
-        current = current->next;
+    for (enemy_t *e = game->info_level.enemies; e; e = e->next) {
+        if (is_visible(game, e)) {
+            update_sprite(game, e);
+            sfRenderWindow_drawSprite(game->game_variable.window, e->sprite,
+                    NULL);
+        }
     }
 }

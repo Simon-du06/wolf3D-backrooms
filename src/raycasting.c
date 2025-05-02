@@ -213,7 +213,7 @@ void cast_ray(block_t *block, game_t *game, ray_info_t *ray_info, int *last_mate
     if (ray_info->ray_angle >= 2 * M_PI)
         ray_info->ray_angle -= 2 * M_PI;
     float distance = cast_single_ray(game, ray_info->ray_angle, &material, ray_info);
-    if (distance <= 30 && ray_info->i == NUM_RAYS / 2) {
+    if (distance <= 30 && ray_info->i == game->game_variable.size_window.x / 2) {
         game->info_level.what_block_looking.material = material;
         game->info_level.what_block_looking.pos = (sfVector2f){block->map_x2, block->map_y2};
     }
@@ -229,15 +229,15 @@ void cast_ray(block_t *block, game_t *game, ray_info_t *ray_info, int *last_mate
 
 void cast_all_rays(game_t *game) {
     float start_angle = game->player->angle - (FOV / 2.0f);
-    float increment_angle = FOV / NUM_RAYS;
+    float increment_angle = FOV / game->game_variable.size_window.x;
     block_t block;
     ray_info_t ray_info = {.start_angle = start_angle,
         .increment_angle = increment_angle, .side = 0, .material = 0};
-    int material;
+    int material = 1;
 
     game->info_level.what_block_looking.material = 0;
     init_block(&block);
-    for (int i = 0; i < NUM_RAYS; i++) {
+    for (int i = 0; i < game->game_variable.size_window.x; i++) {
         ray_info.i = i;
         cast_ray(&block, game, &ray_info, &material);
     }

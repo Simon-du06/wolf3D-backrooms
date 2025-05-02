@@ -13,8 +13,7 @@ sfRenderWindow *init_window(unsigned int width,
     sfRenderWindow *window;
     sfVideoMode video_mode = (sfVideoMode) {width, height, 32};
 
-    window = sfRenderWindow_create(video_mode, title,
-        sfResize | sfClose, NULL);
+    window = sfRenderWindow_create(video_mode, title, sfClose, NULL);
     sfRenderWindow_setFramerateLimit(window, 60);
     return window;
 }
@@ -47,6 +46,7 @@ void init_game_variable(game_t *game)
     game->game_variable.escape_clock = sfClock_create();
     game->game_variable.screen_clock = sfClock_create();
     game->game_variable.trans_clock = sfClock_create();
+    game->game_variable.sprite_clock = sfClock_create();
     game->transition.is_in_transition = false;
     game->transition.delay = 0.0f;
     game->transition.alpha = 0;
@@ -77,6 +77,8 @@ void init_game_texture(game_t *game)
     sfTexture_createFromFile("./assets/textures/floor.png", NULL);
     game->is_in_pause = false;
     game->all_msg = NULL;
+    sfTexture_setRepeated(game->all_text.level1_floor,   sfTrue);
+    sfTexture_setRepeated(game->all_text.level1_ceiling, sfTrue);
 }
 
 static void init_level_info(game_t *game)
@@ -87,6 +89,7 @@ static void init_level_info(game_t *game)
     game->level = MAIN_MENU;
     game->info_level.enemies = NULL;
     create_enemy(BACTERIA, game, 0, (sfVector2f) {80, 112});
+    create_enemy(TUNG_SAHUR, game, 0, (sfVector2f) {100, 112});
 }
 
 game_t *init_game(void)
@@ -127,7 +130,6 @@ game_t *init_game(void)
         free(game->player);
         sfRenderWindow_destroy(game->game_variable.window);
         return 0;
-        
     }
     return game;
 }

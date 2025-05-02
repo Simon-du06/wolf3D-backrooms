@@ -1,0 +1,87 @@
+/*
+** EPITECH PROJECT, 2025
+** destroy
+** File description:
+** destroy csfml elements
+*/
+
+#include "game.h"
+
+void destroy_sprite(game_t *game)
+{
+    enemy_t *current = game->info_level.enemies;
+    enemy_t *tmp;
+
+    while (current) {
+        tmp = current;
+        sfSprite_destroy(current->sprite);
+        sfTexture_destroy(current->texture);
+        current = current->next;
+        free(tmp);
+    }
+}
+
+void destroy_screen_msgs(game_t *game)
+{
+    screen_msg_t *current = game->all_msg;
+    screen_msg_t *next;
+
+    while (current) {
+        next = current->next;
+        if (current->text)
+            sfText_destroy(current->text);
+        free(current);
+        current = next;
+    }
+    game->all_msg = NULL;
+}
+
+static void destroy_music(game_t *game)
+{
+    sfMusic_destroy(game->sound_effects.hotel_room);
+    sfMusic_destroy(game->sound_effects.main_music);
+    sfMusic_destroy(game->sound_effects.elevator);
+    sfMusic_destroy(game->sound_effects.click);
+}
+
+static void destroy_textures(game_t *game)
+{
+    all_text_t text = game->all_text;
+
+    sfTexture_destroy(text.level1_wall_1);
+    sfTexture_destroy(text.level1_ceiling);
+    sfTexture_destroy(text.level1_floor);
+    sfTexture_destroy(text.hotel_wall_1);
+    sfTexture_destroy(text.elevator);
+    sfTexture_destroy(text.hotel_wall_2);
+    sfTexture_destroy(text.bookshelve);
+}
+
+static void destroy_clock(game_t *game)
+{
+    game_variable_t clock = game->game_variable;
+
+    sfClock_destroy(clock.click_clock);
+    sfClock_destroy(clock.sprite_clock);
+    sfClock_destroy(clock.trans_clock);
+    sfClock_destroy(clock.escape_clock);
+    sfClock_destroy(clock.screen_clock);
+    sfClock_destroy(game->screen_shake.shake_clock);
+}
+
+void destroy_game(game_t *game)
+{
+    if (!game)
+        return;
+    destroy_room_manager(game->room_manager);
+    destroy_all_ui_menus(game);
+    destroy_screen_msgs(game);
+    destroy_sprite(game);
+    destroy_textures(game);
+    destroy_music(game);
+    destroy_clock(game);
+    free(game->player);
+    sfFont_destroy(game->ui.font);
+    sfRenderWindow_destroy(game->game_variable.window);
+    free(game);
+}
