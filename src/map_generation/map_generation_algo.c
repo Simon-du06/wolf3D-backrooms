@@ -22,8 +22,9 @@ static float maze(float u, float v)
 
 int is_room_elevator(int map_y, int map_x)
 {
-    if (map_y > 0 && map_y < 16) {
-        if (map_x > 0 && map_x < 16) {
+    int coo = 1000;
+    if (map_y > 0 + coo && map_y < 16 + coo) {
+        if (map_x > 0 + coo && map_x < 16 + coo) {
             return 1;
         }
     }
@@ -34,7 +35,7 @@ int get_elevator_material(room_manager_t *manager, float x, float y)
 {
     if (!manager || !manager->elevator)
         return 0;
-    int xi = (int)x, yi = (int)y;
+    int xi = (int)x - 1000, yi = (int)y - 1000;
     if (xi < 0 || xi >= ROOM_SIZE || yi < 0 || yi >= ROOM_SIZE)
         return 0;
     int mat = manager->elevator[yi][xi];

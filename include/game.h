@@ -36,14 +36,14 @@
     #define FOV (M_PI / 3)
     #define NUM_RAYS 800
     #define MAX_RAY_DISTANCE 2048
-    #define MAX_INVENTORY_ITEMS 10
+    #define MAX_INVENTORY_ITEMS 15
     #define NB_WALL_TYPES 14
 
     //minimap
-    #define MINIMAP_SIZE 100
-    #define VIEW_RANGE 7
+    #define MINIMAP_SIZE 200
+    #define VIEW_RANGE 9
 
-    #define ROOM_PROBAB 5 // higher = less rooms
+    #define ROOM_PROBAB 7 // higher = less rooms
     #define ROOM_SIZE 16
     #define GOD_MODE 0
 
@@ -161,9 +161,22 @@ typedef enum {
     SETTINGS_BACK,
 } settings_option_t;
 
+typedef enum {
+    BOOK,
+    KNIFE
+}wich_item_t;
+
 // ─────────────────────────────────────────────────────
 // ▶ Core Structures
 // ─────────────────────────────────────────────────────
+
+typedef struct {
+    int grid_start_x;
+    int grid_start_y;
+    int slot_size;
+    int slot_gap_h;
+    int slot_gap_v;
+} inv_params_t;
 
 typedef struct game_variable {
     int score;
@@ -224,6 +237,7 @@ typedef struct all_text {
     sfTexture *elevator;
     sfTexture *hotel_wall_2;
     sfTexture *bookshelve;
+    sfTexture *hotel_floor;
 } all_text_t;
 
 typedef struct button_s {
@@ -259,11 +273,6 @@ typedef struct {
     char *name;
     bool is_found;
 } item_t;
-
-typedef struct {
-    item_t items[MAX_INVENTORY_ITEMS];
-    int item_count;
-} inventory_t;
 
 // typedef struct objective_step {
 //     char *description;
@@ -338,10 +347,9 @@ typedef struct {
 } settings_t;
 
 typedef struct {
-    char *name;
+    int id;
+    sfTexture *texture;
     sfSprite *icon;
-    sfText *text_label;
-    bool is_selected;
 } inventory_ui_item_t;
 
 typedef struct {
@@ -396,9 +404,10 @@ typedef struct {
 typedef struct {
     inventory_ui_item_t ui_items[MAX_INVENTORY_ITEMS];
     button_t all_inv[MAX_INVENTORY_ITEMS];
-    int selected_index;
+    int selected_id;
     sfRectangleShape *panel;
     sfVector2f position;
+    int nb_item;
     bool is_visible;
 } inventory_ui_t;
 
@@ -434,6 +443,13 @@ typedef struct {
 } pause_menu_t;
 
 typedef struct {
+    sfTexture *healbar;
+    sfSprite *healbar_sprite;
+    sfRectangleShape *rect_heal;
+    sfVector2f og_size;
+}player_ui_t;
+
+typedef struct {
     pause_menu_t pause_menu_ui;
     inventory_ui_t inventory_ui;
     settings_ui_t settings_ui;
@@ -441,6 +457,7 @@ typedef struct {
     volume_ui_t volume_ui;
     sensitivity_ui_t sensitivity_ui;
     main_menu_t main_menu;
+    player_ui_t pl_ui;
     sfFont *font;
 } ui_manager_t;
 
@@ -616,6 +633,7 @@ void init_other_button(game_t *game);
 void init_settings_buttons(settings_ui_t *set_ui,
     game_t *game, panel_info_t *info);
 void update_scenario(game_t *game);
+void init_pl_ui(game_t *game);
 
 // Step 02 - Raycasting
 void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game);
@@ -685,6 +703,7 @@ float fract(float x);
 void rotate(sfVector2f vec, float angle, float *result_x, float *result_y);
 int **parse_room_file(int i);
 int **parse_room_file_from_path(char *path);
+void add_item_to_inv(game_t *game, wich_item_t item);
 
 // Room Manager
 room_manager_t *create_room_manager(void);

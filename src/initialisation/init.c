@@ -29,6 +29,7 @@ void init_ui(game_t *game)
     game->transition.rect = sfRectangleShape_create();
     sfRectangleShape_setSize(game->transition.rect, (sfVector2f){
         game->game_variable.size_window.x, game->game_variable.size_window.y});
+    init_pl_ui(game);
 }
 
 void init_game_variable(game_t *game)
@@ -36,7 +37,6 @@ void init_game_variable(game_t *game)
     int *num = get_if_inspected();
 
     *num = 0;
-    game->game_variable = (game_variable_t){0};
     game->game_variable.size_window = (sfVector2u){WINDOW_X, WINDOW_Y};
     game->game_variable.window = init_window(game->game_variable.size_window.x,
         game->game_variable.size_window.y, "wolf3d");
@@ -73,6 +73,8 @@ void init_game_texture(game_t *game)
     sfTexture_createFromFile("./assets/textures/hotel_wall_2.png", NULL);
     game->all_text.bookshelve =
     sfTexture_createFromFile("./assets/textures/bookshelf.png", NULL);
+    game->all_text.hotel_floor =
+    sfTexture_createFromFile("./assets/textures/floor.png", NULL);
     game->is_in_pause = false;
     game->all_msg = NULL;
     sfTexture_setRepeated(game->all_text.level1_floor,   sfTrue);

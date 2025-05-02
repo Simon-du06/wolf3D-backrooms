@@ -135,8 +135,6 @@ static void destroy_inventory_menu(game_t *game)
     for (i = 0; i < MAX_INVENTORY_ITEMS; i++) {
         if (inv->ui_items[i].icon)
             sfSprite_destroy(inv->ui_items[i].icon);
-        if (inv->ui_items[i].text_label)
-            sfText_destroy(inv->ui_items[i].text_label);
         destroy_button(&inv->all_inv[i]);
     }
 }

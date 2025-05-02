@@ -18,6 +18,7 @@ int basic_init(game_t *game)
     game->player->x = 1000.5 * TILE_SIZE;
     game->player->y = 1000.5 * TILE_SIZE;
     game->player->angle = 0.0f;
+    game->narrative.chapter = 0;
     return 0;
 }
 
@@ -32,6 +33,7 @@ void base_init(game_t *game)
     game->player->x = -1;
     game->player->y = -1;
     game->player->angle = -1.0f;
+    game->narrative.chapter = -1;
 }
 
 static void init_game_from_load(game_t *game, char *line)
@@ -62,6 +64,8 @@ static int wrong_file(game_t *game)
     if (game->player->y == -1)
         return 1;
     if (game->player->angle == -1)
+        return 1;
+    if (game->narrative.chapter == -1)
         return 1;
     return 0;
 }

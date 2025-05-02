@@ -38,11 +38,14 @@ int count_files_in_rooms_folder(void)
 int choose_room(room_manager_t *manager, int local_u, int local_v, int random)
 {
     int room;
+    int material;
 
     if (!manager || manager->room_count <= 0)
         return 0;
-    room = random % manager->room_count;
-    return get_room_tile(manager, room, local_u, local_v);
+    room = random % (manager->room_count);
+    material = get_room_tile(manager, room, local_u, local_v);
+    material = material == 0 ? -1 : material;
+    return material;
 }
 
 int add_room(room_manager_t *manager, float u, float v)
@@ -52,7 +55,7 @@ int add_room(room_manager_t *manager, float u, float v)
     int local_u = (int) u % ROOM_SIZE;
     int local_v = (int) v % ROOM_SIZE;
 
-    srand(cell_x * 2000 + cell_y);
+    srand(cell_x * 200000 + cell_y);
     if (rand() % ROOM_PROBAB == 0) {
         return choose_room(manager, local_u, local_v, rand());
     }
