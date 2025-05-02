@@ -40,8 +40,8 @@
     #define NB_WALL_TYPES 14
 
     //minimap
-    #define MINIMAP_SIZE 200
-    #define VIEW_RANGE 9
+    #define MINIMAP_SIZE 100
+    #define VIEW_RANGE 7
 
     #define ROOM_PROBAB 7 // higher = less rooms
     #define ROOM_SIZE 16
@@ -101,7 +101,7 @@ typedef enum {
     EVENT_CHANGE_LEVEL,
     EVENT_ENEMY_TRIGGER,
     EVENT_CHANGE_STATE,
-    EVENT_ADD_OBJECTIVE,
+    EVENT_SUPPR_BLOCK,
     EVENT_TRANSITION,
     EVENT_SCREEN_SHAKE
 } event_type_t;
@@ -238,6 +238,9 @@ typedef struct all_text {
     sfTexture *hotel_wall_2;
     sfTexture *bookshelve;
     sfTexture *hotel_floor;
+    sfTexture *pool_wall;
+    sfTexture *pool_floor;
+    sfTexture *hotel_ceil;
 } all_text_t;
 
 typedef struct button_s {
@@ -310,6 +313,7 @@ typedef struct all_sound_effect {
     sfMusic *main_music;
     sfMusic *elevator;
     sfMusic *hotel_room;
+    sfMusic *pool_room;
 } all_sound_effects_t;
 
 // ─────────────────────────────────────────────────────
@@ -714,6 +718,7 @@ void free_room_layout(int **layout);
 int get_room_tile(room_manager_t *manager, int room_index, int x, int y);
 int count_files_in_rooms_folder(void);
 void save(game_t *game);
+int *create_block_data(int x, int y, int block_type, game_state_t room);
 
 // From minimap.c
 void display_minimap(game_t *game);

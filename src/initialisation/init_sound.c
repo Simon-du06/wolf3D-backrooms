@@ -18,4 +18,6 @@ void init_sound(game_t *game)
         sfMusic_createFromFile("./assets/sound_effect/elevator.mp3");
     game->sound_effects.hotel_room =
         sfMusic_createFromFile("./assets/music/hotel.mp3");
+    game->sound_effects.pool_room =
+    sfMusic_createFromFile("./assets/music/poolroom.mp3");
 }

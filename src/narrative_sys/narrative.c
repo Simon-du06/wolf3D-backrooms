@@ -19,7 +19,11 @@ void update_pool_rooms(game_t *game)
 
 void update_level_1(game_t *game)
 {
+    int value = game->narrative.quest->is_event_finished((void *)game);
 
+    if (value) {
+        game->narrative.quest = game->narrative.quest->next;
+    }
 }
 
 void update_elevator_start(game_t *game)
@@ -42,9 +46,6 @@ void update_scenario(game_t *game)
         case REAL_WORLD:
             update_real_world(game);
             break;
-        // case IN_ELEVATOR_START:
-        //     update_elevator_start(game);
-        //     break;
         case LEVEL_1:
             update_level_1(game);
             break;
@@ -54,8 +55,6 @@ void update_scenario(game_t *game)
         case RUN_LEVEL:
             update_run_level(game);
             break;
-        // case IN_ELEVATOR_END:
-        //     update_elevator_end(game);
         default:
             break;
     }

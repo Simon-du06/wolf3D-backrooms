@@ -125,7 +125,12 @@ static void update_obj_label(game_t *game)
         if (game->narrative.chapter == 3)
             game->narrative.objectif = strdup("Get back to the elevator");
         if (game->narrative.chapter == 4)
-            game->narrative.objectif = strdup("Find the engrenage");   
+            game->narrative.objectif = strdup("Find the engrenage");
+    }
+    if (game->narrative.chapter >= 5) {
+        game->narrative.current_chapter = strdup("The Pool Rooms.");
+        if (game->narrative.chapter == 5)
+            game->narrative.objectif = strdup("Kill 20 Thung Thung Sahur");
     }
 }
 

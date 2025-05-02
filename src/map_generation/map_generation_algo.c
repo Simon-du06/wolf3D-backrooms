@@ -66,7 +66,7 @@ int get_map_material(room_manager_t *manager, int map_y, int map_x, game_t *game
     if (is_room_elevator(u, v)) {
         return get_elevator_material(manager, u, v);
     }
-    if (room_material != 0) {
+    if (room_material != 0 && game->level != POOL_ROOMS) {
         if (room_material == -1)
             return 0;
         return room_material;

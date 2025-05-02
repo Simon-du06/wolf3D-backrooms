@@ -15,8 +15,8 @@ int basic_init(game_t *game)
     game->game_variable.health = 100;
     game->game_variable.stamina = 100;
     game->game_variable.sanity = 100;
-    game->player->x = 1000.5 * TILE_SIZE;
-    game->player->y = 1000.5 * TILE_SIZE;
+    game->player->x = 100;
+    game->player->y = 100;
     game->player->angle = 0.0f;
     game->narrative.chapter = 0;
     return 0;
