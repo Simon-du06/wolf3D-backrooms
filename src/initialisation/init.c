@@ -13,8 +13,7 @@ sfRenderWindow *init_window(unsigned int width,
     sfRenderWindow *window;
     sfVideoMode video_mode = (sfVideoMode) {width, height, 32};
 
-    window = sfRenderWindow_create(video_mode, title,
-        sfResize | sfClose, NULL);
+    window = sfRenderWindow_create(video_mode, title, sfClose, NULL);
     sfRenderWindow_setFramerateLimit(window, 60);
     return window;
 }
@@ -75,6 +74,8 @@ void init_game_texture(game_t *game)
     sfTexture_createFromFile("./assets/textures/bookshelf.png", NULL);
     game->is_in_pause = false;
     game->all_msg = NULL;
+    sfTexture_setRepeated(game->all_text.level1_floor,   sfTrue);
+    sfTexture_setRepeated(game->all_text.level1_ceiling, sfTrue);
 }
 
 static void init_level_info(game_t *game)
