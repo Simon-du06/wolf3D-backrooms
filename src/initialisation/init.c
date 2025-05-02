@@ -75,6 +75,12 @@ void init_game_texture(game_t *game)
     sfTexture_createFromFile("./assets/textures/bookshelf.png", NULL);
     game->all_text.hotel_floor =
     sfTexture_createFromFile("./assets/textures/floor.png", NULL);
+    game->all_text.pool_floor =
+    sfTexture_createFromFile("./assets/textures/poolroom2.png", NULL);
+    game->all_text.pool_wall =
+    sfTexture_createFromFile("./assets/textures/poolrooms.png", NULL);
+    game->all_text.hotel_ceil =
+    sfTexture_createFromFile("./assets/textures/hoteil_ceil.png", NULL);
     game->is_in_pause = false;
     game->all_msg = NULL;
     sfTexture_setRepeated(game->all_text.level1_floor,   sfTrue);

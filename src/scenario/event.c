@@ -53,6 +53,12 @@ static void change_real_world(game_t *game)
     sfMusic_setLoop(game->sound_effects.hotel_room, sfTrue);
 }
 
+static void change_pool_room(game_t *game)
+{
+    game->level = POOL_ROOMS;
+    sfMusic_play(game->sound_effects.pool_room);
+}
+
 static void change_level(game_t *game)
 {
     switch ((game_state_t)game->events_manager->data) {
@@ -62,6 +68,8 @@ static void change_level(game_t *game)
     case REAL_WORLD:
         change_real_world(game);
         break;
+    case POOL_ROOMS:
+        change_pool_room(game);
     default:
         break;
     }
@@ -78,6 +86,23 @@ static void new_transition(game_t *game, int delay)
 void screen_shake_event(game_t *game, float *params)
 {
     return;
+}
+
+static void delete_block(game_t *game, int *data)
+{
+    sfVector2u pos = {data[0], data[1]};
+    int which_block = data[2];
+    game_state_t which_room = data[3];
+    
+    if (data[0] < 0 || data[0] >= ROOM_SIZE || 
+        data[1] < 0 || data[1] >= ROOM_SIZE) {
+        printf("Invalid block coordinates: %d, %d\n", data[0], data[1]);
+        free(data);
+        return;
+    }
+    if (which_room == LEVEL_1 || which_room == POOL_ROOMS)
+        game->room_manager->elevator[pos.x][pos.y] = which_block;
+    free(data);
 }
 
 static void do_event(game_t *game)
@@ -98,6 +123,8 @@ static void do_event(game_t *game)
     case EVENT_SCREEN_SHAKE: 
         screen_shake_event(game, (float *)game->events_manager->data);
         break;
+    case EVENT_SUPPR_BLOCK:
+        delete_block(game, (int *)game->events_manager->data);
     default:
         break;
     }

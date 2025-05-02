@@ -104,6 +104,11 @@ static int update_chapter(game_t *game, char *token, char **ptr)
     if (!value)
         return 84;
     game->narrative.chapter = atoi(value);
+    if (game->narrative.chapter > 5
+        || game->narrative.chapter < 0) {
+        game->narrative.chapter = -1;
+        return 0;
+    }
     return 0;
 }
 

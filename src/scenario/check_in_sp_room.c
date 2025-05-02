@@ -28,8 +28,21 @@ static void check_sp_place_r(game_t *game)
     }
 }
 
+int *create_block_data(int x, int y, int block_type, game_state_t room)
+{
+    int *data = malloc(sizeof(int) * 4);
+
+    data[0] = x;
+    data[1] = y;
+    data[2] = block_type;
+    data[3] = room;
+    return data;
+}
+
 static void check_sp_place_b(game_t *game)
 {
+    int *block_data = create_block_data(7, 11, 0, LEVEL_1);
+
     if (game->info_level.what_block_looking.material == 5
         && game->narrative.chapter == 1) {
         create_screen_msg(game, "Press E to inspect the elevator", 0.5f);
@@ -55,10 +68,10 @@ static void check_sp_place_b(game_t *game)
         && game->narrative.chapter == 3) {
         create_screen_msg(game, "Press E to use the elevator notice", 0.5f);
         if (sfKeyboard_isKeyPressed(sfKeyE)) {
-            create_screen_msg(game, "You opened the elevator but...", 3.0f);
-            create_screen_msg(game, "You need an engrenage", 3.0f);
-            create_and_add_event(game, (void *)"New objectif : Find the engrenage", 5.0f, EVENT_MESSAGE);
-            sfText_setString(game->ui.pause_menu_ui.objective_ui.objective_text, "Find the engrenage");
+            create_screen_msg(game, "You opened the elevator", 3.0f);
+            create_and_add_event(game, (void *)(block_data), 0.0f, EVENT_SUPPR_BLOCK);
+            create_and_add_event(game, (void *)"New objectif : Enter in the elevator", 0.0f, EVENT_MESSAGE);
+            sfText_setString(game->ui.pause_menu_ui.objective_ui.objective_text, "Enter in the elevator");
             game->narrative.chapter = 4;
         }
     }

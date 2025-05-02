@@ -15,11 +15,35 @@ int is_wall(room_manager_t *manager, int x, int y, game_t *game)
     return get_map_material(manager, map_y, map_x, game);
 }
 
+sfTexture *get_floor_tex_from_lev(game_t *game)
+{
+    if (game->level == REAL_WORLD)
+        return game->all_text.hotel_floor;
+    if (game->level == LEVEL_1)
+        return game->all_text.level1_floor;
+    if (game->level == POOL_ROOMS)
+        return game->all_text.pool_floor;
+    printf("ERROR\n");
+    return NULL;
+}
+
+sfTexture *get_ceil_text_from_lev(game_t *game)
+{
+    if (game->level == REAL_WORLD)
+        return game->all_text.hotel_ceil;
+    if (game->level == LEVEL_1)
+        return game->all_text.level1_ceiling;
+    if (game->level == POOL_ROOMS)
+        return game->all_text.pool_wall;
+    printf("ERROR\n");
+    return NULL;
+}
+
 void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game)
 {
     sfVector2u win = game->game_variable.size_window;
-    sfVector2u floor_tex_size = game->level == REAL_WORLD ? sfTexture_getSize(game->all_text.hotel_floor) : sfTexture_getSize(game->all_text.level1_floor);
-    sfVector2u ceiling_tex_size = sfTexture_getSize(game->all_text.level1_ceiling);
+    sfVector2u floor_tex_size = sfTexture_getSize(get_floor_tex_from_lev(game));
+    sfVector2u ceiling_tex_size = sfTexture_getSize(get_ceil_text_from_lev(game));
     float texture_scale = 0.2f; // Controls how large the texture appears
     
     for (unsigned int y = win.y / 2; y < win.y; y++) {
@@ -85,10 +109,10 @@ void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game)
             floor.y += floor_step.y;
         }
 
-        sfRenderStates floor_states = {sfBlendAlpha, sfTransform_Identity, game->all_text.level1_floor, NULL};
+        sfRenderStates floor_states = {sfBlendAlpha, sfTransform_Identity, get_floor_tex_from_lev(game), NULL};
         if (game->level == REAL_WORLD)
             floor_states.texture = game->all_text.hotel_floor;
-        sfRenderStates ceiling_states = {sfBlendAlpha, sfTransform_Identity, game->all_text.level1_ceiling, NULL};
+        sfRenderStates ceiling_states = {sfBlendAlpha, sfTransform_Identity, get_ceil_text_from_lev(game), NULL};
         
         sfRenderWindow_drawPrimitives(window, vertices_floor, win.x * 2, sfLines, &floor_states);
         sfRenderWindow_drawPrimitives(window, vertices_ceiling, win.x * 2, sfLines, &ceiling_states);
@@ -140,7 +164,9 @@ sfTexture* get_texture_for_material(game_t *game, int material)
 {
     switch (material) {
         case 1:
-            return game->all_text.level1_wall_1;
+            if (game->level == LEVEL_1)
+                return game->all_text.level1_wall_1;
+            return game->all_text.pool_wall;
         case 2:
             return game->all_text.bookshelve;
         case 3:
