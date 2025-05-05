@@ -13,7 +13,7 @@ void init_pl_ui(game_t *game)
     float bar_width = window_size.x * 0.3f;
     float bar_height = window_size.y * 0.05f;
     sfVector2f pos = {window_size.x - bar_width - window_size.x * 0.02f,
-        window_size.y - bar_height - window_size.y * 0.02f};
+        window_size.y - bar_height - window_size.y * 0.08f};
 
     game->ui.pl_ui.healbar = sfTexture_createFromFile(
         "./assets/textures/heal.png", NULL);
