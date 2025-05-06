@@ -44,14 +44,14 @@ void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game)
     sfVector2u win = game->game_variable.size_window;
     sfVector2u floor_tex_size = sfTexture_getSize(get_floor_tex_from_lev(game));
     sfVector2u ceiling_tex_size = sfTexture_getSize(get_ceil_text_from_lev(game));
-    float texture_scale = 0.2f; // Controls how large the texture appears
+    float texture_scale = 1.0f; // Controls how large the texture appears
     
     for (unsigned int y = win.y / 2; y < win.y; y++) {
         sfVector2f raydirleft = {cos(game->player->angle - FOV/2), sin(game->player->angle - FOV/2)};
         sfVector2f raydirright = {cos(game->player->angle + FOV/2), sin(game->player->angle + FOV/2)};
         
         // Calculate distance to the floor for this row
-        float row_distance = (win.y / 2.0) / (y - win.y / 2.0);
+        float row_distance = (win.y / 2.0) / (y - win.y / 2.0) * 0.0025 * win.y;
         
         // Calculate step size for the ray at this distance
         sfVector2f floor_step = {

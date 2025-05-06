@@ -149,7 +149,7 @@ static int check_if_same_block(block_t *block, float distance, player_t *player,
     if (block->map_x1 != ray_info->map_x || block->map_y1 != ray_info->map_y)
         return 0;
     angle_diff = fabsf(block->ray_angle1 - ray_info->ray_angle);
-    if (angle_diff > 0.05f)
+    if (angle_diff > 0.01f)
         return 0;
     return 1;
 }
