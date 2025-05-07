@@ -113,6 +113,8 @@ game_t *init_game(void)
     update_volume_values(game);
     init_level_info(game);
     init_sound(game);
+    game->flashlightShader = loadFlashlightShader();
+    game->settings.flashlight_on = false;
     if (!game->player) {
         sfRenderWindow_destroy(game->game_variable.window);
         return 0;

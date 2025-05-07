@@ -51,7 +51,7 @@ void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game)
         sfVector2f raydirright = {cos(game->player->angle + FOV/2), sin(game->player->angle + FOV/2)};
         
         // Calculate distance to the floor for this row
-        float row_distance = (win.y / 2.0) / (y - win.y / 2.0) * 0.0025 * win.y;
+        float row_distance = (win.y / 2.0) / (y - win.y / 2.0) * 0.0022 * win.y;
         
         // Calculate step size for the ray at this distance
         sfVector2f floor_step = {

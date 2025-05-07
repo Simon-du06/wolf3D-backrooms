@@ -7,7 +7,17 @@
 
 #include "game.h"
 
-sfVertexArray *create_flashlight(sfVector2f pos, sfVector2f size, sfColor color)
+sfShader *loadFlashlightShader(void) {
+    sfShader *shader = sfShader_createFromFile(NULL, NULL, "./assets/shaders/flashlight.frag");
+
+    if (!shader) {
+        printf("Failed to load flashlight shader\n");
+        return NULL;
+    }
+    return shader;
+}
+
+sfVertexArray *create_flashlight(sfVector2f pos, sfVector2u size, sfColor color)
 {
     sfVertexArray *flashlight = sfVertexArray_create();
     sfVertex v1 = {.position = {pos.x, pos.y}, .color = color};
@@ -20,19 +30,32 @@ sfVertexArray *create_flashlight(sfVector2f pos, sfVector2f size, sfColor color)
     sfVertexArray_append(flashlight, v2);
     sfVertexArray_append(flashlight, v3);
     sfVertexArray_append(flashlight, v4);
-
     return flashlight;
 }
 
-void draw_flashlight(game_t *game)
+void update_flashlight(game_t *game)
 {
-    sfVector2f pos = {game->player->x, game->player->y};
-    sfVector2f size = {game->game_variable.size_window.x,
-        game->game_variable.size_window.y};
+    game->settings.flashlight_on = !game->settings.flashlight_on;
+}
+
+void draw_flashlight(game_t *game) {
+    sfRenderStates state = {
+        .blendMode = sfBlendMultiply,
+        .transform = sfTransform_Identity,
+        .texture = NULL,
+        .shader = game->flashlightShader
+    };
+    sfVector2f pos = {0, 0};
+    sfVector2u size = game->game_variable.size_window;
     sfColor color = {255, 255, 255, 255};
     sfVertexArray *flashlight = create_flashlight(pos, size, color);
+    sfVector2f resolution = {
+        game->game_variable.size_window.x,
+        game->game_variable.size_window.y
+    };
 
-    sfRenderWindow_drawVertexArray(game->game_variable.window,
-        flashlight, NULL);
+    sfShader_setVec2Uniform(game->flashlightShader, "iResolution", resolution);
+    sfShader_setFloatUniform(game->flashlightShader, "is_on", game->settings.flashlight_on);
+    sfRenderWindow_drawVertexArray(game->game_variable.window, flashlight, &state);
     sfVertexArray_destroy(flashlight);
 }
