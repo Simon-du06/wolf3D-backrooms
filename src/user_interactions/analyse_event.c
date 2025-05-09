@@ -36,6 +36,7 @@ void analyse_events(sfRenderWindow *window, sfEvent *event, game_t *game)
     }
     if (sfMouse_isButtonPressed(sfMouseLeft) &&
         is_clock_good(&game->game_variable.click_clock, 0.3)) {
+        // animate_weapon(current_weapon);
         create_screen_msg(game, "pk tu clike", 2.0f);
         check_click(game, event);
     }
