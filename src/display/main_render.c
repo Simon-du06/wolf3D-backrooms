@@ -11,6 +11,7 @@ void render_map(sfRenderWindow *window, game_t *game)
 {
     draw_floor_and_ceiling(window, game);
     cast_all_rays(game);
+    draw_flashlight(game);
     display_minimap(game);
 }
 
