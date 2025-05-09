@@ -40,12 +40,15 @@ void render_transition(game_t *game)
     }
     if (is_clock_good(&game->game_variable.trans_clock, 0.02)) {
         if (delay >= game->transition.mid_delay) {
-            sfRectangleShape_setFillColor(game->transition.rect, sfColor_fromRGBA(0, 0, 0, get_alpha(game, 0)));
+            sfRectangleShape_setFillColor(game->transition.rect,
+                sfColor_fromRGBA(0, 0, 0, get_alpha(game, 0)));
         }
         if (delay <= game->transition.mid_delay) {
-            sfRectangleShape_setFillColor(game->transition.rect, sfColor_fromRGBA(0, 0, 0, get_alpha(game, 1)));
+            sfRectangleShape_setFillColor(game->transition.rect,
+            sfColor_fromRGBA(0, 0, 0, get_alpha(game, 1)));
         }
         game->transition.delay -= 0.02f;
     }
-    sfRenderWindow_drawRectangleShape(game->game_variable.window, game->transition.rect, NULL);
+    sfRenderWindow_drawRectangleShape(game->game_variable.window,
+        game->transition.rect, NULL);
 }

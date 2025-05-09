@@ -46,7 +46,8 @@ static void render_inv(game_t *game)
     for (int i = 0; i < MAX_INVENTORY_ITEMS; i++) {
         sfRenderWindow_drawRectangleShape(game->game_variable.window,
             inv->all_inv[i].rect, NULL);
-        sfRenderWindow_drawText(game->game_variable.window, inv->all_inv[i].text, NULL);
+        sfRenderWindow_drawText(game->game_variable.window,
+            inv->all_inv[i].text, NULL);
         if (inv->ui_items[i].id != -1) {
             sfRenderWindow_drawSprite(game->game_variable.window,
             inv->ui_items[i].icon, NULL);

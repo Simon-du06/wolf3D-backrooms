@@ -9,12 +9,12 @@
 
 void update_run_level(game_t *game)
 {
-
+    return;
 }
 
 void update_pool_rooms(game_t *game)
 {
-
+    return;
 }
 
 void update_level_1(game_t *game)
@@ -28,7 +28,7 @@ void update_level_1(game_t *game)
 
 void update_elevator_start(game_t *game)
 {
-
+    return;
 }
 
 void update_real_world(game_t *game)

@@ -40,7 +40,8 @@ static void create_bacteria(game_t *game, float delay, sfVector2f pos)
     if (bacteria == NULL)
         return;
     bacteria->position = pos;
-    bacteria->texture = sfTexture_createFromFile("assets/sprites/bacteria_walk.png", NULL);
+    bacteria->texture = sfTexture_createFromFile(
+    "assets/sprites/bacteria_walk.png", NULL);
     bacteria->rect = (sfIntRect) {0, 0, 1024, 1536};
     bacteria->scale = (sfVector2f) {15, 15};
     bacteria->sprite = sfSprite_create();
@@ -48,7 +49,8 @@ static void create_bacteria(game_t *game, float delay, sfVector2f pos)
     sfSprite_setScale(bacteria->sprite, bacteria->scale);
     sfSprite_setTexture(bacteria->sprite, bacteria->texture, sfTrue);
     sfSprite_setTextureRect(bacteria->sprite, bacteria->rect);
-    sfSprite_setOrigin(bacteria->sprite, VECT {bacteria->rect.width / 2.0f, bacteria->rect.height / 2.0f});
+    sfSprite_setOrigin(bacteria->sprite, VECT {bacteria->rect.width / 2.0f,
+    bacteria->rect.height / 2.0f});
     add_linkedlist(game, bacteria);
 }
 
@@ -59,7 +61,8 @@ static void create_tung_sahur(game_t *game, float delay, sfVector2f pos)
     if (tung_sahur == NULL)
         return;
     tung_sahur->position = pos;
-    tung_sahur->texture = sfTexture_createFromFile("assets/sprites/tung_tung_sahur.png", NULL);
+    tung_sahur->texture = sfTexture_createFromFile(
+    "assets/sprites/tung_tung_sahur.png", NULL);
     tung_sahur->rect = (sfIntRect) {0, 1024, 1024, 1024};
     tung_sahur->scale = (sfVector2f) {10, 10};
     tung_sahur->sprite = sfSprite_create();
@@ -68,7 +71,8 @@ static void create_tung_sahur(game_t *game, float delay, sfVector2f pos)
     sfSprite_setScale(tung_sahur->sprite, tung_sahur->scale);
     sfSprite_setTexture(tung_sahur->sprite, tung_sahur->texture, sfTrue);
     sfSprite_setTextureRect(tung_sahur->sprite, tung_sahur->rect);
-    sfSprite_setOrigin(tung_sahur->sprite, VECT {tung_sahur->rect.width / 2.0f, tung_sahur->rect.height / 2.0f});
+    sfSprite_setOrigin(tung_sahur->sprite, VECT {tung_sahur->rect.width / 2.0f,
+    tung_sahur->rect.height / 2.0f});
     add_linkedlist(game, tung_sahur);
 }
 
