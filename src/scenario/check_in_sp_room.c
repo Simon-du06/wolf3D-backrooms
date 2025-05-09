@@ -39,48 +39,63 @@ int *create_block_data(int x, int y, int block_type, game_state_t room)
     return data;
 }
 
-static void check_sp_place_b(game_t *game)
+static void check_third_place(game_t *game)
 {
     int *block_data = create_block_data(7, 11, 0, LEVEL_1);
 
     if (game->info_level.what_block_looking.material == 5
-        && game->narrative.chapter == 1) {
-        create_screen_msg(game, "Press E to inspect the elevator", 0.5f);
-        if (sfKeyboard_isKeyPressed(sfKeyE)) {
-            create_screen_msg(game, "You need to find the elevator notice", 5.0f);
-            create_and_add_event(game, "New objectif : Find the notice", 5.0f, EVENT_MESSAGE);
-            sfText_setString(game->ui.pause_menu_ui.objective_ui.objective_text, "Find the notice");
-            game->narrative.chapter = 2;
-        }
+        && game->narrative.chapter == 3) {
+    create_screen_msg(game, "Press E to use the elevator notice", 0.5f);
+    if (sfKeyboard_isKeyPressed(sfKeyE)) {
+        create_screen_msg(game, "You opened the elevator", 3.0f);
+        create_and_add_event(game, (void *)(block_data), 0.0f,
+        EVENT_SUPPR_BLOCK);
+        create_and_add_event(game, (void *)"New objectif : Enter in the elevator",
+        0.0f, EVENT_MESSAGE);
+        sfText_setString(game->ui.pause_menu_ui.objective_ui.objective_text, "Enter in the elevator");
+        game->narrative.chapter = 4;
     }
+    }
+}
+
+static void check_second_place(game_t *game)
+{
     if (game->info_level.what_block_looking.material == 2
         && game->narrative.chapter == 2) {
         create_screen_msg(game, "Press E to take a book", 0.5f);
         if (sfKeyboard_isKeyPressed(sfKeyE)) {
-            add_item_to_inv(game, BOOK);
-            create_screen_msg(game, "You find the elevator notice !", 1.0f);
-            create_and_add_event(game, "New objectif : Get back to the elevator", 4.0f, EVENT_MESSAGE);
-            sfText_setString(game->ui.pause_menu_ui.objective_ui.objective_text, "Get back to the elevator");
+        add_item_to_inv(game, BOOK);
+        create_screen_msg(game, "You find the elevator notice !", 1.0f);
+        create_and_add_event(game, "New objectif : Get back to the elevator",
+            4.0f, EVENT_MESSAGE);
+        sfText_setString(game->ui.pause_menu_ui.objective_ui.objective_text,
+            "Get back to the elevator");
             game->narrative.chapter = 3;
         }
     }
+    check_third_place(game);
+}
+
+static void check_sp_place_b(game_t *game)
+{
     if (game->info_level.what_block_looking.material == 5
-        && game->narrative.chapter == 3) {
-        create_screen_msg(game, "Press E to use the elevator notice", 0.5f);
-        if (sfKeyboard_isKeyPressed(sfKeyE)) {
-            create_screen_msg(game, "You opened the elevator", 3.0f);
-            create_and_add_event(game, (void *)(block_data), 0.0f, EVENT_SUPPR_BLOCK);
-            create_and_add_event(game, (void *)"New objectif : Enter in the elevator", 0.0f, EVENT_MESSAGE);
-            sfText_setString(game->ui.pause_menu_ui.objective_ui.objective_text, "Enter in the elevator");
-            game->narrative.chapter = 4;
+        && game->narrative.chapter == 1) {
+    create_screen_msg(game, "Press E to inspect the elevator", 0.5f);
+    if (sfKeyboard_isKeyPressed(sfKeyE)) {
+        create_screen_msg(game, "You need to find the elevator notice", 5.0f);
+        create_and_add_event(game, "New objectif : Find the notice", 5.0f,
+            EVENT_MESSAGE);
+        sfText_setString(game->ui.pause_menu_ui.objective_ui.objective_text,
+            "Find the notice");
+        game->narrative.chapter = 2;
         }
     }
+    check_second_place(game);
 }
 
 void check_in_sp_room(game_t *game)
 {
-    switch (game->level)
-    {
+    switch (game->level) {
     case REAL_WORLD:
         check_sp_place_r(game);
         break;

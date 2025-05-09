@@ -7,24 +7,34 @@
 
 #include "game.h"
 
+static void initialisation(game_t *game, game_state_t new_state)
+{
+    if (game->narrative.chapter >= 5) {
+        new_state = POOL_ROOMS;
+        create_and_add_event(game,
+        (void *)new_state, 3.0f, EVENT_CHANGE_LEVEL);
+    }
+}
+
 static void start_game(game_t *game)
 {
     game_state_t new_state = REAL_WORLD;
 
     create_and_add_event(game, (void *)4, 0.0f, EVENT_TRANSITION);
     if (game->narrative.chapter == 0) {
-        create_and_add_event(game, (void *)new_state, 3.0f, EVENT_CHANGE_LEVEL);
-        create_and_add_event(game, "Ahh, I should go home now", 6.0f, EVENT_MESSAGE);
-        create_and_add_event(game, "New objetif : Go to the elevator", 8.0f, EVENT_MESSAGE);
+        create_and_add_event(game, (void *)new_state, 3.0f,
+        EVENT_CHANGE_LEVEL);
+        create_and_add_event(game, "Ahh, I should go home now", 6.0f,
+            EVENT_MESSAGE);
+        create_and_add_event(game, "New objetif : Go to the elevator",
+            8.0f, EVENT_MESSAGE);
         game->info_level.is_player_is_in_sp_room = HOTEL;
     } else if (game->narrative.chapter < 5) {
         new_state = LEVEL_1;
-        create_and_add_event(game, (void *)new_state, 3.0f, EVENT_CHANGE_LEVEL);
+        create_and_add_event(game, (void *)new_state,
+        3.0f, EVENT_CHANGE_LEVEL);
     }
-    if (game->narrative.chapter >= 5) {
-        new_state = POOL_ROOMS;
-        create_and_add_event(game, (void *)new_state, 3.0f, EVENT_CHANGE_LEVEL);
-    }
+    initialisation(game, new_state);
 }
 
 static void open_settings(game_t *game)
