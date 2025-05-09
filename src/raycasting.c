@@ -13,6 +13,19 @@ static void init_ray_direction(float ray_angle, float *ray_dir)
     ray_dir[1] = sin(ray_angle);
 }
 
+static void check_ray1(dda_params_t *params, float *ray_dir, player_t *player)
+{
+    if (ray_dir[1] < 0) {
+        params->step_y = -1;
+        params->side_dist_y = ((player->y / TILE_SIZE) -
+            params->map_y) * params->delta_dist_y;
+    } else {
+        params->step_y = 1;
+        params->side_dist_y = (params->map_y + 1.0 -
+            (player->y / TILE_SIZE)) * params->delta_dist_y;
+    }
+}
+
 static void init_dda_params(player_t *player, float *ray_dir,
     dda_params_t *params)
 {
@@ -29,15 +42,7 @@ static void init_dda_params(player_t *player, float *ray_dir,
         params->side_dist_x = (params->map_x + 1.0 -
             (player->x / TILE_SIZE)) * params->delta_dist_x;
     }
-    if (ray_dir[1] < 0) {
-        params->step_y = -1;
-        params->side_dist_y = ((player->y / TILE_SIZE) -
-            params->map_y) * params->delta_dist_y;
-    } else {
-        params->step_y = 1;
-        params->side_dist_y = (params->map_y + 1.0 -
-            (player->y / TILE_SIZE)) * params->delta_dist_y;
-    }
+    check_ray1(params, ray_dir, player);
 }
 
 static int perform_dda(room_manager_t *room_manager, dda_params_t *params,
@@ -149,7 +154,7 @@ static int check_if_same_block(block_t *block, float distance, player_t *player,
     if (block->map_x1 != ray_info->map_x || block->map_y1 != ray_info->map_y)
         return 0;
     angle_diff = fabsf(block->ray_angle1 - ray_info->ray_angle);
-    if (angle_diff > 0.01f)
+    if (angle_diff > 0.02f)
         return 0;
     return 1;
 }

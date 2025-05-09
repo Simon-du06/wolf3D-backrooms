@@ -18,6 +18,7 @@ void update_sound(game_t *game)
     if (game->is_in_pause == true) {
         sfMusic_pause(game->sound_effects.main_music);
         sfMusic_pause(game->sound_effects.hotel_room);
+        sfMusic_pause(game->sound_effects.pool_room);
     }
     if (game->is_in_pause == false &&
         sfMusic_getStatus(game->sound_effects.main_music) == sfPaused)
@@ -25,4 +26,7 @@ void update_sound(game_t *game)
     if (game->is_in_pause == false &&
         sfMusic_getStatus(game->sound_effects.hotel_room) == sfPaused)
         sfMusic_play(game->sound_effects.hotel_room);
+    if (game->is_in_pause == false && sfMusic_getStatus(
+        game->sound_effects.pool_room) == sfPaused)
+        sfMusic_play(game->sound_effects.pool_room);
 }

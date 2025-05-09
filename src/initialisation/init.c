@@ -32,21 +32,27 @@ void init_ui(game_t *game)
     init_pl_ui(game);
 }
 
-void init_game_variable(game_t *game)
+static void create_clock(game_t *game)
 {
-    int *num = get_if_inspected();
-
-    *num = 0;
-    game->game_variable.size_window = (sfVector2u){WINDOW_X, WINDOW_Y};
-    game->game_variable.window = init_window(game->game_variable.size_window.x,
-        game->game_variable.size_window.y, "wolf3d");
-    game->game_variable.event = (sfEvent){0};
     game->game_variable.click_clock = sfClock_create();
     game->game_variable.event_clock = sfClock_create();
     game->game_variable.escape_clock = sfClock_create();
     game->game_variable.screen_clock = sfClock_create();
     game->game_variable.trans_clock = sfClock_create();
     game->game_variable.sprite_clock = sfClock_create();
+    game->screen_shake.shake_clock = sfClock_create();
+}
+
+void init_game_variable(game_t *game)
+{
+    int *num = get_if_inspected();
+
+    *num = 0;
+    create_clock(game);
+    game->game_variable.size_window = (sfVector2u){WINDOW_X, WINDOW_Y};
+    game->game_variable.window = init_window(game->game_variable.size_window.x,
+        game->game_variable.size_window.y, "wolf3d");
+    game->game_variable.event = (sfEvent){0};
     game->transition.is_in_transition = false;
     game->transition.delay = 0.0f;
     game->transition.alpha = 0;
@@ -54,7 +60,20 @@ void init_game_variable(game_t *game)
     game->screen_shake.duration = 0.0f;
     game->screen_shake.time_left = 0.0f;
     game->screen_shake.is_active = false;
-    game->screen_shake.shake_clock = sfClock_create();
+}
+
+static init_other_text(game_t *game)
+{
+    game->all_text.bookshelve =
+    sfTexture_createFromFile("./assets/textures/bookshelf.png", NULL);
+    game->all_text.hotel_floor =
+    sfTexture_createFromFile("./assets/textures/floor.png", NULL);
+    game->all_text.pool_floor =
+    sfTexture_createFromFile("./assets/textures/poolroom2.png", NULL);
+    game->all_text.pool_wall =
+    sfTexture_createFromFile("./assets/textures/poolrooms.png", NULL);
+    game->all_text.hotel_ceil =
+    sfTexture_createFromFile("./assets/textures/hoteil_ceil.png", NULL);
 }
 
 void init_game_texture(game_t *game)
@@ -71,19 +90,10 @@ void init_game_texture(game_t *game)
     sfTexture_createFromFile("./assets/textures/elevator.png", NULL);
     game->all_text.hotel_wall_2 =
     sfTexture_createFromFile("./assets/textures/hotel_wall_2.png", NULL);
-    game->all_text.bookshelve =
-    sfTexture_createFromFile("./assets/textures/bookshelf.png", NULL);
-    game->all_text.hotel_floor =
-    sfTexture_createFromFile("./assets/textures/floor.png", NULL);
-    game->all_text.pool_floor =
-    sfTexture_createFromFile("./assets/textures/poolroom2.png", NULL);
-    game->all_text.pool_wall =
-    sfTexture_createFromFile("./assets/textures/poolrooms.png", NULL);
-    game->all_text.hotel_ceil =
-    sfTexture_createFromFile("./assets/textures/hoteil_ceil.png", NULL);
+    init_other_text(game);
     game->is_in_pause = false;
     game->all_msg = NULL;
-    sfTexture_setRepeated(game->all_text.level1_floor,   sfTrue);
+    sfTexture_setRepeated(game->all_text.level1_floor, sfTrue);
     sfTexture_setRepeated(game->all_text.level1_ceiling, sfTrue);
 }
 
@@ -94,14 +104,12 @@ static void init_level_info(game_t *game)
     game->info_level.is_player_is_in_sp_room = STANDARD;
     game->level = MAIN_MENU;
     game->info_level.enemies = NULL;
-    create_enemy(BACTERIA, game, 0, (sfVector2f) {80, 112});
-    create_enemy(TUNG_SAHUR, game, 0, (sfVector2f) {100, 112});
+    create_enemy(BACTERIA, game, 0, (sfVector2f) {16158, 16101});
+    create_enemy(TUNG_SAHUR, game, 0, (sfVector2f) {16110, 16101});
 }
 
-game_t *init_game(void)
+static void init_all(game_t *game)
 {
-    game_t *game = malloc(sizeof(game_t));
-
     game->player = malloc(sizeof(player_t));
     game->ui = (ui_manager_t){0};
     game->ui.font = sfFont_createFromFile("./assets/font/backroom_font.ttf");
@@ -115,11 +123,10 @@ game_t *init_game(void)
     init_sound(game);
     game->flashlightShader = loadFlashlightShader();
     game->settings.flashlight_on = false;
-    if (!game->player) {
-        sfRenderWindow_destroy(game->game_variable.window);
-        return 0;
-    }
-    game->room_manager = create_room_manager();
+}
+
+static int check_error_room(game_t *game)
+{
     if (!game->room_manager) {
         printf("Error: Failed to create room manager\n");
         free(game->player);
@@ -139,5 +146,20 @@ game_t *init_game(void)
         sfRenderWindow_destroy(game->game_variable.window);
         return 0;
     }
+    return 1;
+}
+
+game_t *init_game(void)
+{
+    game_t *game = malloc(sizeof(game_t));
+
+    init_all(game);
+    if (!game->player) {
+        sfRenderWindow_destroy(game->game_variable.window);
+        return 0;
+    }
+    game->room_manager = create_room_manager();
+    if (!check_error_room(game))
+        exit(1);
     return game;
 }

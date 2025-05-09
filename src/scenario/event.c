@@ -93,8 +93,8 @@ static void delete_block(game_t *game, int *data)
     sfVector2u pos = {data[0], data[1]};
     int which_block = data[2];
     game_state_t which_room = data[3];
-    
-    if (data[0] < 0 || data[0] >= ROOM_SIZE || 
+
+    if (data[0] < 0 || data[0] >= ROOM_SIZE ||
         data[1] < 0 || data[1] >= ROOM_SIZE) {
         printf("Invalid block coordinates: %d, %d\n", data[0], data[1]);
         free(data);
@@ -120,13 +120,29 @@ static void do_event(game_t *game)
     case EVENT_PLAY_SOUND:
         sfMusic_play((sfMusic *)game->events_manager->data);
         break;
-    case EVENT_SCREEN_SHAKE: 
+    case EVENT_SCREEN_SHAKE:
         screen_shake_event(game, (float *)game->events_manager->data);
         break;
     case EVENT_SUPPR_BLOCK:
         delete_block(game, (int *)game->events_manager->data);
     default:
-        break;
+    }
+}
+
+static void delete_event(game_t *game, event_t *current,
+    event_t *next, event_t *prev)
+{
+    if (current->delay <= 0.0f) {
+        do_event(game);
+        if (prev == NULL) {
+            game->events_manager = next;
+        } else {
+            prev->next = next;
+        }
+        free(current);
+    } else {
+        current->delay -= 0.1;
+        prev = current;
     }
 }
 
@@ -137,21 +153,9 @@ void check_event_list(game_t *game)
     event_t *next;
 
     update_scenario(game);
-
     while (current) {
         next = current->next;
-        if (current->delay <= 0.0f) {
-            do_event(game);
-            if (prev == NULL) {
-                game->events_manager = next;
-            } else {
-                prev->next = next;
-            }
-            free(current);
-        } else {
-            current->delay -= 0.1;
-            prev = current;
-        }
+        delete_event(game, current, next, prev);
         current = next;
     }
 }
