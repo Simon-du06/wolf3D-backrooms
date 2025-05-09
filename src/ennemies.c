@@ -42,7 +42,7 @@ static void create_bacteria(game_t *game, float delay, sfVector2f pos)
     bacteria->position = pos;
     bacteria->texture = sfTexture_createFromFile(
     "assets/sprites/bacteria_walk.png", NULL);
-    bacteria->rect = (sfIntRect) {0, 0, 1024, 1536};
+    bacteria->rect = (sfIntRect) {0, 0, 512, 768};
     bacteria->scale = (sfVector2f) {15, 15};
     bacteria->sprite = sfSprite_create();
     bacteria->nb_frames = 4;

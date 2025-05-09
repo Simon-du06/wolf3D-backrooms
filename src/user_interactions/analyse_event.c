@@ -18,12 +18,6 @@ void start_pause_menu(game_t *game)
     stop_or_resume_clock(game, 0);
 }
 
-void check_click(game_t *game, sfEvent *event)
-{
-    if (click_on_button(game))
-        return;
-}
-
 void analyse_events(sfRenderWindow *window, sfEvent *event, game_t *game)
 {
     while (sfRenderWindow_pollEvent(window, event)) {
@@ -36,7 +30,7 @@ void analyse_events(sfRenderWindow *window, sfEvent *event, game_t *game)
     }
     if (sfMouse_isButtonPressed(sfMouseLeft) &&
         is_clock_good(&game->game_variable.click_clock, 0.3))
-        check_click(game, event);
+        click_on_button(game);
     if (game->is_in_pause == false &&
     is_clock_good(&game->game_variable.event_clock, 0.1))
         check_event_list(game);
