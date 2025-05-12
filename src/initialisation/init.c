@@ -47,6 +47,7 @@ void init_game_variable(game_t *game)
     game->game_variable.screen_clock = sfClock_create();
     game->game_variable.trans_clock = sfClock_create();
     game->game_variable.sprite_clock = sfClock_create();
+    game->game_variable.flashlight_clock = sfClock_create();
     game->transition.is_in_transition = false;
     game->transition.delay = 0.0f;
     game->transition.alpha = 0;

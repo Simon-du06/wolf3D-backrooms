@@ -192,6 +192,7 @@ typedef struct game_variable {
     sfClock *screen_clock;
     sfClock *trans_clock;
     sfClock *sprite_clock;
+    sfClock *flashlight_clock;
 } game_variable_t;
 
 typedef struct block_s {

@@ -56,6 +56,7 @@ void draw_flashlight(game_t *game) {
 
     sfShader_setVec2Uniform(game->flashlightShader, "iResolution", resolution);
     sfShader_setFloatUniform(game->flashlightShader, "is_on", game->settings.flashlight_on);
+    sfShader_setFloatUniform(game->flashlightShader, "iTime", sfClock_getElapsedTime(game->game_variable.flashlight_clock).microseconds / 5000000.0f);
     sfRenderWindow_drawVertexArray(game->game_variable.window, flashlight, &state);
     sfVertexArray_destroy(flashlight);
 }
