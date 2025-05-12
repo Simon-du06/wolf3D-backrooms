@@ -32,12 +32,6 @@ static int **allocate_tiles(int height, int width)
         return NULL;
     for (int y = 0; y < height; y++) {
         tiles[y] = malloc(width * sizeof(int));
-        if (tiles[y] == NULL) {
-            for (int j = 0; j < y; j++)
-                free(tiles[j]);
-            free(tiles);
-            return NULL;
-        }
     }
     return tiles;
 }
@@ -46,8 +40,7 @@ static int read_tiles_data(FILE *file, int **tiles, int height, int width)
 {
     for (int y = 0; y < height; y++) {
         for (int x = 0; x < width; x++) {
-            if (fscanf(file, "%d", &tiles[y][x]) != 1)
-                return 0;
+            fscanf(file, "%d", &tiles[y][x]);
         }
     }
     return 1;

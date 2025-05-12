@@ -206,15 +206,15 @@ typedef struct block_s {
     float wall_height2;
     int side1;
     int side2;
-    int wall_type;               // Type de mur (pour sélectionner différentes textures)
-    sfVector2f hit_point1;       // Position exacte où le rayon 1 touche le mur
-    sfVector2f hit_point2;       // Position exacte où le rayon 2 touche le mur
-    float tex_u1;                // Coordonnée U de texture pour le premier rayon (0.0-1.0)
-    float tex_u2;                // Coordonnée U de texture pour le dernier rayon (0.0-1.0)
-    float perp_distance1;        // Distance perpendiculaire corrigée pour le rayon 1
-    float perp_distance2;        // Distance perpendiculaire corrigée pour le rayon 2
-    int map_x1, map_y1;          // Coordonnées de la tuile touchée par le rayon 1
-    int map_x2, map_y2;          // Coordonnées de la tuile touchée par le rayon 2
+    int wall_type;
+    sfVector2f hit_point1;
+    sfVector2f hit_point2;
+    float tex_u1;
+    float tex_u2;
+    float perp_distance1;
+    float perp_distance2;
+    int map_x1, map_y1;
+    int map_x2, map_y2;
 } block_t;
 
 typedef struct {
