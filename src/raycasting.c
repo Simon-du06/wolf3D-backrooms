@@ -277,6 +277,13 @@ float cast_sprite_ray(game_t *game, float ray_angle, int *material)
         ray_dir, ray_angle);
 }
 
+static float coef_win(game_t *game)
+{
+    int x = game->game_variable.size_window.y;
+
+    return 0.002083 * x - 0.25;
+}
+
 bool is_visible(game_t *game, enemy_t *e)
 {
     float dx = e->position.x - game->player->x;
@@ -286,9 +293,15 @@ bool is_visible(game_t *game, enemy_t *e)
     float dist_to_enemy = sqrtf(dx * dx + dy * dy);
     float dist_to_wall = cast_sprite_ray(game, angle_to_enemy, &material);
 
+    if (dist_to_enemy <= 30 && game->is_attacking) {
+        create_and_add_event(game, (void *)&e->position, 0.0f, EVENT_DEL_ENEMY);
+        game->is_attacking = false;
+        return false;
+    }
     if (dist_to_enemy < dist_to_wall) {
         sfSprite_setScale(e->sprite,
-            VECT {e->scale.x / dist_to_enemy, e->scale.y / dist_to_enemy});
+            VECT {(e->scale.x / dist_to_enemy) * coef_win(game),
+            (e->scale.y / dist_to_enemy) * coef_win(game)});
         set_sprite_x(game, e, angle_to_enemy);
         return true;
     } else

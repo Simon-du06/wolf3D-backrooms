@@ -125,6 +125,8 @@ static void do_event(game_t *game)
         break;
     case EVENT_SUPPR_BLOCK:
         delete_block(game, (int *)game->events_manager->data);
+    case EVENT_DEL_ENEMY:
+        delete_enemy(game, (sfVector2f *)game->events_manager->data);
     default:
     }
 }
