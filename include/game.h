@@ -131,6 +131,7 @@ typedef enum {
 typedef enum {
     BACTERIA,
     TUNG_SAHUR,
+    ENTITY_BULLET
 } ennemies_t;
 
 typedef enum {

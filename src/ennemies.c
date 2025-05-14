@@ -76,6 +76,27 @@ static void create_tung_sahur(game_t *game, float delay, sfVector2f pos)
     add_linkedlist(game, tung_sahur);
 }
 
+void create_bullet(game_t *game, sfVector2f pos)
+{
+    enemy_t *bullet = malloc(sizeof(enemy_t));
+
+    if (bullet == NULL)
+        return;
+    bullet->position = pos;
+    bullet->texture = sfTexture_createFromFile(
+    "assets/sprites/bullet.png", NULL);
+    bullet->rect = (sfIntRect) {0, 30, 30, 30};
+    bullet->scale = (sfVector2f) {4, 4};
+    bullet->sprite = sfSprite_create();
+    bullet->nb_frames = 8;
+    sfSprite_setScale(bullet->sprite, bullet->scale);
+    sfSprite_setTexture(bullet->sprite, bullet->texture, sfTrue);
+    sfSprite_setTextureRect(bullet->sprite, bullet->rect);
+    sfSprite_setOrigin(bullet->sprite, VECT {bullet->rect.width / 2.0f,
+    bullet->rect.height / 2.0f});
+    add_linkedlist(game, bullet);
+}
+
 void create_enemy(ennemies_t type, game_t *game, float delay, sfVector2f pos)
 {
     switch (type) {
@@ -85,6 +106,8 @@ void create_enemy(ennemies_t type, game_t *game, float delay, sfVector2f pos)
         case TUNG_SAHUR:
             create_tung_sahur(game, delay, pos);
             break;
+        case ENTITY_BULLET:
+            create_bullet(game, pos);
         default:
             break;
     }
