@@ -100,6 +100,7 @@ typedef enum {
     EVENT_PLAY_SOUND,
     EVENT_CHANGE_LEVEL,
     EVENT_ENEMY_TRIGGER,
+    EVENT_DEL_ENEMY,
     EVENT_CHANGE_STATE,
     EVENT_SUPPR_BLOCK,
     EVENT_TRANSITION,
@@ -193,6 +194,7 @@ typedef struct game_variable {
     sfClock *screen_clock;
     sfClock *trans_clock;
     sfClock *sprite_clock;
+    sfClock *weapons_clock;
 } game_variable_t;
 
 typedef struct block_s {
@@ -563,6 +565,7 @@ typedef struct {
     all_text_t all_text;
     room_manager_t *room_manager;
     bool is_in_pause;
+    bool is_attacking;
     transition_t transition;
     screen_shake_t screen_shake;
     sfShader *flashlightShader;
@@ -752,5 +755,6 @@ void stop_or_resume_clock(game_t *game, int stop_or_resume);
 sfShader *loadFlashlightShader(void);
 void draw_flashlight(game_t *game);
 void update_flashlight(game_t *game);
+void delete_enemy(game_t *game, sfVector2f *pos);
 
 #endif /* _WOLF_ */

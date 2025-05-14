@@ -44,7 +44,7 @@ static void create_tung_sahur(game_t *game, float delay, sfVector2f pos)
     tung_sahur->texture = sfTexture_createFromFile(
     "assets/sprites/tung_tung_sahur.png", NULL);
     tung_sahur->rect = (sfIntRect) {0, 1024, 1024, 1024};
-    tung_sahur->scale = (sfVector2f) {10, 10};
+    tung_sahur->scale = (sfVector2f) {20, 20};
     tung_sahur->sprite = sfSprite_create();
     tung_sahur->lost_timer = delay;
     tung_sahur->nb_frames = 8;
@@ -103,7 +103,7 @@ void set_sprite_x(game_t *game, enemy_t *e, float angle_to_enemy)
         relative_angle += 2 * M_PI;
     while (relative_angle > M_PI)
         relative_angle -= 2 * M_PI;
-    if (fabs(relative_angle) > FOV / 2)
+    if (fabs(relative_angle) > FOV)
         return;
     screen_x = ((relative_angle + (FOV / 2)) / FOV) * win.x;
     sfSprite_setPosition(e->sprite, VECT {screen_x, win.y / 2});

@@ -7,12 +7,6 @@
 
 #include "game.h"
 
-static void hit_enemy(game_t *game)
-{
-    // launch_animation(game);
-    // damage_enemy(game);
-}
-
 void start_pause_menu(game_t *game)
 {
     if (game->is_in_pause == true) {
@@ -28,7 +22,7 @@ void check_click(game_t *game, sfEvent *event)
 {
     if (click_on_button(game))
         return;
-    hit_enemy(game);
+    // game->is_attacking = true;
 }
 
 void analyse_events(sfRenderWindow *window, sfEvent *event, game_t *game)
