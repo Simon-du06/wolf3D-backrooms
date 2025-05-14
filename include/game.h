@@ -349,6 +349,7 @@ typedef struct {
     float sfx_volume;
     resolution_t resolution;
     float mouse_sensitivity;
+    bool flashlight_on;
 } settings_t;
 
 typedef struct {
@@ -552,6 +553,7 @@ typedef struct {
     bool is_in_pause;
     transition_t transition;
     screen_shake_t screen_shake;
+    sfShader *flashlightShader;
 } game_t;
 
 // ─────────────────────────────────────────────────────
@@ -731,4 +733,9 @@ void set_sprite_x(game_t *game, enemy_t *e, float angle_to_enemy);
 void draw_enemy(game_t *game, float ray_angle, float wall_dist);
 
 void stop_or_resume_clock(game_t *game, int stop_or_resume);
+
+sfShader *loadFlashlightShader(void);
+void draw_flashlight(game_t *game);
+void update_flashlight(game_t *game);
+
 #endif /* _WOLF_ */

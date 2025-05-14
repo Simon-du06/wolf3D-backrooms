@@ -53,6 +53,11 @@ void analyse_events(sfRenderWindow *window, sfEvent *event, game_t *game)
     if (sfKeyboard_isKeyPressed(sfKeyR) &&
     is_clock_good(&game->game_variable.escape_clock, 0.5f))
         game->ui.inventory_ui.is_visible = !(game->ui.inventory_ui.is_visible);
+    if (event->type == sfEvtKeyPressed) {
+        if (event->key.code == sfKeyF) {
+            game->settings.flashlight_on = !game->settings.flashlight_on;
+        }
+    }
     check_in_sp_room(game);
     update_sound(game);
 }
