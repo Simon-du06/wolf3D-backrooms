@@ -115,7 +115,7 @@ void wich_settings_menu(game_t *game)
     }
 }
 
-void wich_main_menu(game_t *game)
+void which_main_menu(game_t *game)
 {
     sfRenderWindow_drawSprite(game->game_variable.window,
         game->ui.main_menu.background_s, NULL);

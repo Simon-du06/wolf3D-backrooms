@@ -13,6 +13,7 @@ void render_map(sfRenderWindow *window, game_t *game)
     cast_all_rays(game);
     draw_flashlight(game);
     display_minimap(game);
+    create_knife(game);
 }
 
 void render_level(game_t *game)
@@ -24,12 +25,12 @@ void render_level(game_t *game)
     }
 }
 
-void wich_render(game_t *game)
+void which_render(game_t *game)
 {
     if (game->level > 0) {
         render_level(game);
     } else {
-        wich_main_menu(game);
+        which_main_menu(game);
     }
 }
 
@@ -80,7 +81,7 @@ void render(game_t *game)
 {
     sfRenderWindow_clear(game->game_variable.window, sfBlack);
     update_screen_shake(game);
-    wich_render(game);
+    which_render(game);
     render_pl_ui(game);
     render_transition(game);
     sfRenderWindow_display(game->game_variable.window);

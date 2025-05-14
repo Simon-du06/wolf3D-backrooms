@@ -9,8 +9,8 @@
 
 static void hit_enemy(game_t *game)
 {
-    launch_animation(game);
-    damage_enemy(game);
+    // launch_animation(game);
+    // damage_enemy(game);
 }
 
 void start_pause_menu(game_t *game)

@@ -7,26 +7,6 @@
 
 #include "game.h"
 
-static void move_rect(sfIntRect *rect, int offset, int max_value)
-{
-    rect->left += offset;
-    if (max_value <= rect->left)
-        rect->left = 0;
-}
-
-void update_game(sfClock *clock, sfIntRect *rect, sfRenderWindow *window)
-{
-    sfTime time;
-    float seconds;
-
-    time = sfClock_getElapsedTime(clock);
-    seconds = time.microseconds / 100000.0;
-    if (seconds > 1.0) {
-        move_rect(rect, 32, 192);
-        sfClock_restart(clock);
-    }
-}
-
 void add_linkedlist(game_t *game, enemy_t *entity)
 {
     entity->next = game->info_level.enemies;

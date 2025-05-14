@@ -50,7 +50,7 @@ static void add_book(game_t *game, int i)
     setting_pos(game, i);
 }
 
-static void add_item_at(game_t *game, wich_item_t item, int i)
+static void add_item_at(game_t *game, which_item_t item, int i)
 {
     switch (item) {
     case BOOK:
@@ -61,7 +61,7 @@ static void add_item_at(game_t *game, wich_item_t item, int i)
     }
 }
 
-void add_item_to_inv(game_t *game, wich_item_t item)
+void add_item_to_inv(game_t *game, which_item_t item)
 {
     int i = 0;
 
