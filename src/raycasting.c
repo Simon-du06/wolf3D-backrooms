@@ -232,7 +232,8 @@ void cast_ray(block_t *block, game_t *game, ray_info_t *ray_info, int *last_mate
     *last_material = material;
 }
 
-void cast_all_rays(game_t *game) {
+void cast_all_rays(game_t *game)
+{
     float start_angle = game->player->angle - (FOV / 2.0f);
     float increment_angle = FOV / game->game_variable.size_window.x;
     block_t block;
@@ -250,8 +251,8 @@ void cast_all_rays(game_t *game) {
     draw_enemy(game, ray_info.ray_angle, block.distance2);
 }
 
-float calculate_sprite_distance(player_t *player, dda_params_t *params, int side,
-    float *ray_dir, float ray_angle)
+float calculate_sprite_distance(player_t *player, dda_params_t *params,
+    int side, float *ray_dir, float ray_angle)
 {
     float perp_wall_dist;
 
