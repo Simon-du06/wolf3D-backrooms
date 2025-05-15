@@ -114,6 +114,7 @@ static void init_all(game_t *game)
     game->player = malloc(sizeof(player_t));
     game->ui = (ui_manager_t){0};
     game->ui.font = sfFont_createFromFile("./assets/font/backroom_font.ttf");
+    game->is_attacking = false;
     load(game);
     init_game_variable(game);
     init_game_texture(game);
