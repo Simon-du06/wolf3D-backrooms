@@ -774,7 +774,7 @@ void create_knife(game_t *game);
 
 void stop_or_resume_clock(game_t *game, int stop_or_resume);
 
-sfShader *loadFlashlightShader(void);
+sfShader *load_flashlight_shader(void);
 void draw_flashlight(game_t *game);
 void update_flashlight(game_t *game);
 void delete_enemy(game_t *game, sfVector2f *pos);
