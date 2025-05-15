@@ -755,7 +755,7 @@ void draw_enemy(game_t *game, float ray_angle, float wall_dist);
 
 void stop_or_resume_clock(game_t *game, int stop_or_resume);
 
-sfShader *loadFlashlightShader(void);
+sfShader *load_flashlight_shader(void);
 void draw_flashlight(game_t *game);
 void update_flashlight(game_t *game);
 
