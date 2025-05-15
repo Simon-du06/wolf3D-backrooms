@@ -529,11 +529,11 @@ typedef struct {
 } transition_t;
 
 typedef struct {
-    float intensity;     // Intensité du tremblement (amplitude maximale en pixels)
-    float duration;      // Durée totale du tremblement (en secondes)
-    float time_left;     // Temps restant pour le tremblement
-    bool is_active;      // Indique si le tremblement est actif
-    sfClock *shake_clock; // Horloge pour contrôler l'animation du tremblement
+    float intensity;
+    float duration;
+    float time_left;
+    bool is_active;
+    sfClock *shake_clock;
 } screen_shake_t;
 
 typedef struct {
