@@ -1,0 +1,116 @@
+/*
+** EPITECH PROJECT, 2025
+** bootstrap
+** File description:
+** Functions for rendering floor and ceiling
+*/
+
+#include "game.h"
+
+static void init_floor_ceiling_params(game_t *game,
+    floor_ceiling_params_t *params)
+{
+    params->win = game->game_variable.size_window;
+    params->floor_tex_size = sfTexture_getSize(get_floor_tex_from_lev(game));
+    params->ceiling_tex_size = sfTexture_getSize(get_ceil_text_from_lev(game));
+    params->texture_scale = 1.0f;
+}
+
+static void calculate_ray_params(game_t *game, unsigned int y,
+    floor_ceiling_params_t *params, ray_params_t *ray)
+{
+    ray->raydirleft.x = cos(game->player->angle - FOV/2);
+    ray->raydirleft.y = sin(game->player->angle - FOV/2);
+    ray->raydirright.x = cos(game->player->angle + FOV/2);
+    ray->raydirright.y = sin(game->player->angle + FOV/2);
+
+    ray->row_distance = (params->win.y / 2.0) / (y - params->win.y / 2.0)
+        * 0.0022 * params->win.y;
+
+    ray->floor_step.x = ray->row_distance * (ray->raydirright.x - ray->raydirleft.x)
+        / params->win.x;
+    ray->floor_step.y = ray->row_distance * (ray->raydirright.y - ray->raydirleft.y)
+        / params->win.x;
+
+    ray->floor.x = game->player->x / TILE_SIZE + ray->row_distance * ray->raydirleft.x;
+    ray->floor.y = game->player->y / TILE_SIZE + ray->row_distance * ray->raydirleft.y;
+}
+
+static void set_vertex(sfVertex *vertex, sfVector2f position,
+    sfVector2f tex_coords)
+{
+    vertex->position = position;
+    vertex->color = sfWhite;
+    vertex->texCoords = tex_coords;
+}
+
+static void calculate_tex_coords(ray_params_t *ray,
+    floor_ceiling_params_t *params, float *tx, float *ty)
+{
+    int cell_x = (int)ray->floor.x;
+    int cell_y = (int)ray->floor.y;
+
+    *tx = (ray->floor.x - cell_x) * params->floor_tex_size.x;
+    *ty = (ray->floor.y - cell_y) * params->floor_tex_size.y;
+    *tx *= params->texture_scale;
+    *ty *= params->texture_scale;
+}
+
+static void set_floor_ceiling_vertices(unsigned int x, unsigned int y,
+    vertex_arrays_t *vertices, floor_ceiling_params_t *params,
+    float tx, float ty)
+{
+    int ceiling_y = params->win.y - y - 1;
+
+    set_vertex(&vertices->floor[x * 2],
+        (sfVector2f){x, y}, (sfVector2f){tx, ty});
+    set_vertex(&vertices->floor[x * 2 + 1],
+        (sfVector2f){x + 1, y}, (sfVector2f){tx + 1, ty});
+    set_vertex(&vertices->ceiling[x * 2],
+        (sfVector2f){x, ceiling_y}, (sfVector2f){tx, ty});
+    set_vertex(&vertices->ceiling[x * 2 + 1],
+        (sfVector2f){x + 1, ceiling_y}, (sfVector2f){tx + 1, ty});
+}
+
+static void render_floor_ceiling_row(sfRenderWindow *window, game_t *game,
+    vertex_arrays_t *vertices, floor_ceiling_params_t *params)
+{
+    sfRenderStates floor_states = {sfBlendAlpha, sfTransform_Identity,
+        get_floor_tex_from_lev(game), NULL};
+    sfRenderStates ceiling_states = {sfBlendAlpha, sfTransform_Identity,
+        get_ceil_text_from_lev(game), NULL};
+
+    if (game->level == REAL_WORLD)
+        floor_states.texture = game->all_text.hotel_floor;
+    sfRenderWindow_drawPrimitives(window, vertices->floor,
+        params->win.x * 2, sfLines, &floor_states);
+    sfRenderWindow_drawPrimitives(window, vertices->ceiling,
+        params->win.x * 2, sfLines, &ceiling_states);
+}
+
+void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game)
+{
+    floor_ceiling_params_t params;
+    ray_params_t ray;
+    vertex_arrays_t vertices;
+    sfVertex vertices_floor[game->game_variable.size_window.x * 2];
+    sfVertex vertices_ceiling[game->game_variable.size_window.x * 2];
+    unsigned int x;
+    unsigned int y;
+    float tx;
+    float ty;
+
+    init_floor_ceiling_params(game, &params);
+    for (y = params.win.y / 2; y < params.win.y; y++) {
+        calculate_ray_params(game, y, &params, &ray);
+        vertices.floor = vertices_floor;
+        vertices.ceiling = vertices_ceiling;
+        for (x = 0; x < params.win.x; x++) {
+            calculate_tex_coords(&ray, &params, &tx, &ty);
+            set_floor_ceiling_vertices(x, y, &vertices, &params, tx, ty);
+            ray.floor.x += ray.floor_step.x;
+            ray.floor.y += ray.floor_step.y;
+        }
+        render_floor_ceiling_row(window, game, &vertices, &params);
+    }
+}

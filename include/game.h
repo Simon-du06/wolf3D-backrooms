@@ -192,6 +192,7 @@ typedef struct game_variable {
     sfClock *screen_clock;
     sfClock *trans_clock;
     sfClock *sprite_clock;
+    sfClock *flashlight_clock;
 } game_variable_t;
 
 typedef struct block_s {
@@ -528,11 +529,11 @@ typedef struct {
 } transition_t;
 
 typedef struct {
-    float intensity;     // Intensité du tremblement (amplitude maximale en pixels)
-    float duration;      // Durée totale du tremblement (en secondes)
-    float time_left;     // Temps restant pour le tremblement
-    bool is_active;      // Indique si le tremblement est actif
-    sfClock *shake_clock; // Horloge pour contrôler l'animation du tremblement
+    float intensity;
+    float duration;
+    float time_left;
+    bool is_active;
+    sfClock *shake_clock;
 } screen_shake_t;
 
 typedef struct {
@@ -571,6 +572,28 @@ typedef struct dda_params_s {
     float wall_x;  // Add this
     float wall_y;  // Add this
 } dda_params_t;
+
+// rendering
+
+typedef struct {
+    sfVector2u win;
+    sfVector2u floor_tex_size;
+    sfVector2u ceiling_tex_size;
+    float texture_scale;
+} floor_ceiling_params_t;
+
+typedef struct {
+    sfVector2f raydirleft;
+    sfVector2f raydirright;
+    float row_distance;
+    sfVector2f floor_step;
+    sfVector2f floor;
+} ray_params_t;
+
+typedef struct {
+    sfVertex *floor;
+    sfVertex *ceiling;
+} vertex_arrays_t;
 
 // ─────────────────────────────────────────────────────
 // ▶ Memory Management
@@ -650,8 +673,6 @@ bool is_visible(game_t *game, enemy_t *e);
 
 // Step 02 - Raycasting
 void cast_all_rays(game_t *game);
-// In game.h, update the declaration:
-//float cast_single_ray(game_t *game, float ray_angle, int *material, ray_info_t *ray_info);
 
 // Step 03 - Rendering
 void render(game_t *game);
@@ -700,7 +721,8 @@ void check_in_sp_room(game_t *game);
 void destroy_all_ui_menus(game_t *game);
 void update_player(game_t *game, player_t *player);
 
-int get_map_material(room_manager_t *manager, int map_y, int map_x, game_t *game);
+int get_map_material(room_manager_t *manager, int map_y,
+    int map_x, game_t *game);
 int add_room(room_manager_t *manager, float u, float v);
 float dot(float x, float y, float a, float b);
 float noise(float x, float y);
@@ -736,5 +758,23 @@ void stop_or_resume_clock(game_t *game, int stop_or_resume);
 sfShader *loadFlashlightShader(void);
 void draw_flashlight(game_t *game);
 void update_flashlight(game_t *game);
+
+int is_wall(room_manager_t *manager, int x, int y, game_t *game);
+
+/* Texture management */
+sfTexture *get_floor_tex_from_lev(game_t *game);
+sfTexture *get_ceil_text_from_lev(game_t *game);
+sfTexture *get_texture_for_material(game_t *game, int material);
+
+/* Floor and ceiling rendering */
+void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game);
+
+/* Wall rendering */
+void render_wall_convex(sfRenderWindow *window, block_t *block,
+    int material, game_t *game);
+
+/* Player movement */
+void try_move_player(game_t *game, player_t *player, float new_x, float new_y);
+void update_player(game_t *game, player_t *player);
 
 #endif /* _WOLF_ */
