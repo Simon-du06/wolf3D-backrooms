@@ -13,7 +13,7 @@ void render_map(sfRenderWindow *window, game_t *game)
     cast_all_rays(game);
     draw_flashlight(game);
     display_minimap(game);
-    create_knife(game);
+    draw_weapon(game, &game->ui.knife);
 }
 
 void render_level(game_t *game)

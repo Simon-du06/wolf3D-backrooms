@@ -124,7 +124,7 @@ static void init_all(game_t *game)
     init_level_info(game);
     init_sound(game);
     game->flashlightShader = load_flashlight_shader();
-    game->settings.flashlight_on = false;
+    game->settings.flashlight_on = true;
 }
 
 static int check_error_room(game_t *game)

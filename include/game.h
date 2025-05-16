@@ -771,6 +771,7 @@ void draw_enemy(game_t *game, float ray_angle, float wall_dist);
 
 // From weapons feature
 void create_knife(game_t *game);
+void draw_weapon(game_t *game, weapon_t *weapon);
 
 void stop_or_resume_clock(game_t *game, int stop_or_resume);
 
