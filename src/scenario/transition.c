@@ -7,9 +7,9 @@
 
 #include "game.h"
 
-static int get_alpha(game_t *game, int wich)
+static int get_alpha(game_t *game, int which)
 {
-    if (wich == 1) {
+    if (which == 1) {
         game->transition.alpha -= 3;
         if (game->transition.alpha <= 0)
             game->transition.alpha = 0;

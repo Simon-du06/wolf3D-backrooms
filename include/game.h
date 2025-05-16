@@ -100,6 +100,7 @@ typedef enum {
     EVENT_PLAY_SOUND,
     EVENT_CHANGE_LEVEL,
     EVENT_ENEMY_TRIGGER,
+    EVENT_DEL_ENEMY,
     EVENT_CHANGE_STATE,
     EVENT_SUPPR_BLOCK,
     EVENT_TRANSITION,
@@ -131,6 +132,7 @@ typedef enum {
 typedef enum {
     BACTERIA,
     TUNG_SAHUR,
+    ENTITY_BULLET
 } ennemies_t;
 
 typedef enum {
@@ -164,7 +166,7 @@ typedef enum {
 typedef enum {
     BOOK,
     KNIFE
-}wich_item_t;
+} which_item_t;
 
 // ─────────────────────────────────────────────────────
 // ▶ Core Structures
@@ -193,6 +195,7 @@ typedef struct game_variable {
     sfClock *trans_clock;
     sfClock *sprite_clock;
     sfClock *flashlight_clock;
+    sfClock *weapons_clock;
 } game_variable_t;
 
 typedef struct block_s {
@@ -352,6 +355,16 @@ typedef struct {
     bool flashlight_on;
 } settings_t;
 
+typedef struct weapon_s {
+    sfVector2f position;
+    sfTexture *texture;
+    sfSprite *sprite;
+    sfVector2f scale;
+    sfIntRect rect;
+    sfVector2f target_position;
+    int nb_frames;
+} weapon_t;
+
 typedef struct {
     int id;
     sfTexture *texture;
@@ -456,6 +469,8 @@ typedef struct {
 }player_ui_t;
 
 typedef struct {
+    weapon_t knife;
+    weapon_t gun;
     pause_menu_t pause_menu_ui;
     inventory_ui_t inventory_ui;
     settings_ui_t settings_ui;
@@ -551,6 +566,7 @@ typedef struct {
     all_text_t all_text;
     room_manager_t *room_manager;
     bool is_in_pause;
+    bool is_attacking;
     transition_t transition;
     screen_shake_t screen_shake;
     sfShader *flashlightShader;
@@ -680,7 +696,7 @@ void render_wall_column(sfRenderWindow *window, int column,
     float wall_height, sfColor color);
 void render_wall_convex(sfRenderWindow *window,
     block_t *block, int material, game_t *game);
-void wich_main_menu(game_t *game);
+void which_main_menu(game_t *game);
 void wich_settings_menu(game_t *game);
 void render_pause_menu(game_t *game);
 
@@ -731,7 +747,7 @@ float fract(float x);
 void rotate(sfVector2f vec, float angle, float *result_x, float *result_y);
 int **parse_room_file(int i);
 int **parse_room_file_from_path(char *path);
-void add_item_to_inv(game_t *game, wich_item_t item);
+void add_item_to_inv(game_t *game, which_item_t item);
 
 // Room Manager
 room_manager_t *create_room_manager(void);
@@ -753,11 +769,16 @@ void create_enemy(ennemies_t type, game_t *game, float delay, sfVector2f pos);
 void set_sprite_x(game_t *game, enemy_t *e, float angle_to_enemy);
 void draw_enemy(game_t *game, float ray_angle, float wall_dist);
 
+// From weapons feature
+void create_knife(game_t *game);
+void draw_weapon(game_t *game, weapon_t *weapon);
+
 void stop_or_resume_clock(game_t *game, int stop_or_resume);
 
 sfShader *load_flashlight_shader(void);
 void draw_flashlight(game_t *game);
 void update_flashlight(game_t *game);
+void delete_enemy(game_t *game, sfVector2f *pos);
 
 int is_wall(room_manager_t *manager, int x, int y, game_t *game);
 

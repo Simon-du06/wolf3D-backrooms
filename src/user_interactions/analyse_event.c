@@ -22,6 +22,7 @@ void check_click(game_t *game, sfEvent *event)
 {
     if (click_on_button(game))
         return;
+    game->is_attacking = true;
 }
 
 void analyse_events(sfRenderWindow *window, sfEvent *event, game_t *game)

@@ -7,26 +7,6 @@
 
 #include "game.h"
 
-static void move_rect(sfIntRect *rect, int offset, int max_value)
-{
-    rect->left += offset;
-    if (max_value <= rect->left)
-        rect->left = 0;
-}
-
-void update_game(sfClock *clock, sfIntRect *rect, sfRenderWindow *window)
-{
-    sfTime time;
-    float seconds;
-
-    time = sfClock_getElapsedTime(clock);
-    seconds = time.microseconds / 100000.0;
-    if (seconds > 1.0) {
-        move_rect(rect, 32, 192);
-        sfClock_restart(clock);
-    }
-}
-
 void add_linkedlist(game_t *game, enemy_t *entity)
 {
     entity->next = game->info_level.enemies;
@@ -42,7 +22,7 @@ static void create_bacteria(game_t *game, float delay, sfVector2f pos)
     bacteria->position = pos;
     bacteria->texture = sfTexture_createFromFile(
     "assets/sprites/bacteria_walk.png", NULL);
-    bacteria->rect = (sfIntRect) {0, 0, 1024, 1536};
+    bacteria->rect = (sfIntRect) {0, 0, 512, 768};
     bacteria->scale = (sfVector2f) {15, 15};
     bacteria->sprite = sfSprite_create();
     bacteria->nb_frames = 4;
@@ -64,7 +44,7 @@ static void create_tung_sahur(game_t *game, float delay, sfVector2f pos)
     tung_sahur->texture = sfTexture_createFromFile(
     "assets/sprites/tung_tung_sahur.png", NULL);
     tung_sahur->rect = (sfIntRect) {0, 1024, 1024, 1024};
-    tung_sahur->scale = (sfVector2f) {10, 10};
+    tung_sahur->scale = (sfVector2f) {20, 20};
     tung_sahur->sprite = sfSprite_create();
     tung_sahur->lost_timer = delay;
     tung_sahur->nb_frames = 8;
@@ -76,6 +56,27 @@ static void create_tung_sahur(game_t *game, float delay, sfVector2f pos)
     add_linkedlist(game, tung_sahur);
 }
 
+void create_bullet(game_t *game, sfVector2f pos)
+{
+    enemy_t *bullet = malloc(sizeof(enemy_t));
+
+    if (bullet == NULL)
+        return;
+    bullet->position = pos;
+    bullet->texture = sfTexture_createFromFile(
+    "assets/sprites/bullet.png", NULL);
+    bullet->rect = (sfIntRect) {0, 30, 30, 30};
+    bullet->scale = (sfVector2f) {4, 4};
+    bullet->sprite = sfSprite_create();
+    bullet->nb_frames = 8;
+    sfSprite_setScale(bullet->sprite, bullet->scale);
+    sfSprite_setTexture(bullet->sprite, bullet->texture, sfTrue);
+    sfSprite_setTextureRect(bullet->sprite, bullet->rect);
+    sfSprite_setOrigin(bullet->sprite, VECT {bullet->rect.width / 2.0f,
+    bullet->rect.height / 2.0f});
+    add_linkedlist(game, bullet);
+}
+
 void create_enemy(ennemies_t type, game_t *game, float delay, sfVector2f pos)
 {
     switch (type) {
@@ -85,6 +86,8 @@ void create_enemy(ennemies_t type, game_t *game, float delay, sfVector2f pos)
         case TUNG_SAHUR:
             create_tung_sahur(game, delay, pos);
             break;
+        case ENTITY_BULLET:
+            create_bullet(game, pos);
         default:
             break;
     }
@@ -100,7 +103,7 @@ void set_sprite_x(game_t *game, enemy_t *e, float angle_to_enemy)
         relative_angle += 2 * M_PI;
     while (relative_angle > M_PI)
         relative_angle -= 2 * M_PI;
-    if (fabs(relative_angle) > FOV / 2)
+    if (fabs(relative_angle) > FOV)
         return;
     screen_x = ((relative_angle + (FOV / 2)) / FOV) * win.x;
     sfSprite_setPosition(e->sprite, VECT {screen_x, win.y / 2});
