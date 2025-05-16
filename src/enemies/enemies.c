@@ -41,8 +41,7 @@ static void create_tung_sahur(game_t *game, float delay, sfVector2f pos)
     if (tung_sahur == NULL)
         return;
     tung_sahur->position = pos;
-    tung_sahur->texture = sfTexture_createFromFile(
-    "assets/sprites/tung_tung_sahur.png", NULL);
+    tung_sahur->texture = game->tung_sahur_texture;
     tung_sahur->rect = (sfIntRect) {0, 1024, 1024, 1024};
     tung_sahur->scale = (sfVector2f) {20, 20};
     tung_sahur->sprite = sfSprite_create();
@@ -64,7 +63,7 @@ void create_bullet(game_t *game, sfVector2f pos)
         return;
     bullet->position = pos;
     bullet->texture = sfTexture_createFromFile(
-    "assets/sprites/bullet.png", NULL);
+    "assets/sprites/ducky.png", NULL);
     bullet->rect = (sfIntRect) {0, 30, 30, 30};
     bullet->scale = (sfVector2f) {4, 4};
     bullet->sprite = sfSprite_create();

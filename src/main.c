@@ -17,6 +17,7 @@ int main(int ac, char **av)
     while (sfRenderWindow_isOpen(game->game_variable.window)) {
         analyse_events(game->game_variable.window,
             &game->game_variable.event, game);
+        move_all_enemies(game);
         update_player(game, game->player);
         render(game);
     }
