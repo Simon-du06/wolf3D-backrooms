@@ -41,6 +41,7 @@ static void create_clock(game_t *game)
     game->game_variable.trans_clock = sfClock_create();
     game->game_variable.sprite_clock = sfClock_create();
     game->game_variable.flashlight_clock = sfClock_create();
+    game->game_variable.weapons_clock = sfClock_create();
     game->screen_shake.shake_clock = sfClock_create();
 }
 

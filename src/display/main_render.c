@@ -11,9 +11,9 @@ void render_map(sfRenderWindow *window, game_t *game)
 {
     draw_floor_and_ceiling(window, game);
     cast_all_rays(game);
+    draw_weapon(game, &game->ui.knife);
     draw_flashlight(game);
     display_minimap(game);
-    draw_weapon(game, &game->ui.knife);
 }
 
 void render_level(game_t *game)
