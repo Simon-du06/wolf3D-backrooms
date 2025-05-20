@@ -90,7 +90,7 @@ static void render_floor_ceiling_row(sfRenderWindow *window, game_t *game,
         params->win.x * 2, sfLines, &ceiling_states);
 }
 
-void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game)
+static void draw_floor_and_ceiling_normal(sfRenderWindow *window, game_t *game)
 {
     floor_ceiling_params_t params;
     ray_params_t ray;
@@ -111,5 +111,16 @@ void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game)
             ray.floor.y += ray.floor_step.y;
         }
         render_floor_ceiling_row(window, game, &vertices, &params);
+    }
+}
+
+void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game)
+{
+    int use_shaders = 1;
+
+    if (!use_shaders) {
+        draw_floor_and_ceiling_normal(window, game);
+    } else {
+        draw_floor_and_ceiling_shader(window, game);
     }
 }

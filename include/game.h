@@ -572,6 +572,9 @@ typedef struct {
     sfTexture *tung_sahur_texture;
     sfTexture *bacteria_texture;
     sfTexture *bullet_texture;
+    sfShader *floor_ceiling_shader;
+    sfRectangleShape *floor_ceiling_rect;
+
 } game_t;
 
 // ─────────────────────────────────────────────────────
