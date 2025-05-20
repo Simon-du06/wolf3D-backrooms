@@ -7,6 +7,17 @@
 
 #include "game.h"
 
+static void print_all_inv(FILE *fd, game_t *game)
+{
+    for (int i = 0; i < MAX_INVENTORY_ITEMS; i++)
+    {
+        fprintf(fd, "%d", game->ui.inventory_ui.ui_items[i].id);
+        if (i != MAX_INVENTORY_ITEMS - 1) {
+            fprintf(fd, ";");
+        }
+    }
+}
+
 void save(game_t *game)
 {
     FILE *fd = fopen("./assets/save/backroom.save", "w");
@@ -24,5 +35,8 @@ void save(game_t *game)
     fprintf(fd, "py;%d\n", (int)game->player->y);
     fprintf(fd, "angle;%g\n", game->player->angle);
     fprintf(fd, "chapter;%d\n", game->narrative.chapter);
+    fprintf(fd, "inventory;");
+    print_all_inv(fd, game);
+    fprintf(fd, "\n");
     fclose(fd);
 }

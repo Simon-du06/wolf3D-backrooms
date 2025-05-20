@@ -34,6 +34,9 @@ void base_init(game_t *game)
     game->player->y = -1;
     game->player->angle = -1.0f;
     game->narrative.chapter = -1;
+    for (int i = 0; i < MAX_INVENTORY_ITEMS; i++) {
+        game->ui.inventory_ui.ui_items[i].id = -1;
+    }
 }
 
 static void init_game_from_load(game_t *game, char *line)
