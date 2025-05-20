@@ -29,6 +29,7 @@ static void start_game(game_t *game)
         create_and_add_event(game, "New objetif : Go to the elevator",
             8.0f, EVENT_MESSAGE);
         game->info_level.is_player_is_in_sp_room = HOTEL;
+        add_item_to_inv(game, KNIFE);
     } else if (game->narrative.chapter < 5) {
         new_state = LEVEL_1;
         create_and_add_event(game, (void *)new_state,

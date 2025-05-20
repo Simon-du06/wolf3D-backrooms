@@ -57,6 +57,22 @@ void check_click_from_obj(game_t *game)
     }
 }
 
+static void check_click_from_inv(game_t *game)
+{
+    sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(
+        game->game_variable.window);
+    sfFloatRect button_bounds;
+
+    for (int i = 0; i < 15; i++) {
+        button_bounds = sfRectangleShape_getGlobalBounds(game->ui.inventory_ui.all_inv[i].rect);
+        if (sfFloatRect_contains(&button_bounds, mouse_pos.x, mouse_pos.y)) {
+            sfMusic_play(game->sound_effects.click);
+            game->ui.inventory_ui.selected_id = game->ui.inventory_ui.ui_items[i].id;
+            return;
+        }
+    }
+}
+
 void check_click_pause(game_t *game)
 {
     if (game->is_in_pause == true) {
@@ -72,5 +88,8 @@ void check_click_pause(game_t *game)
             which_settings_menu(game);
             return;
         }
+    }
+    if (game->ui.inventory_ui.is_visible) {
+        check_click_from_inv(game);
     }
 }
