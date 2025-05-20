@@ -25,7 +25,7 @@ static void create_bacteria(game_t *game, float delay, sfVector2f pos)
     bacteria->scale = (sfVector2f) {15, 15};
     bacteria->sprite = sfSprite_create();
     bacteria->nb_frames = 4;
-    bacteria->speed = 0.2f;
+    bacteria->speed = 0.8f;
     sfSprite_setScale(bacteria->sprite, bacteria->scale);
     sfSprite_setTexture(bacteria->sprite, bacteria->texture, sfTrue);
     sfSprite_setTextureRect(bacteria->sprite, bacteria->rect);
