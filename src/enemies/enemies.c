@@ -20,12 +20,12 @@ static void create_bacteria(game_t *game, float delay, sfVector2f pos)
     if (bacteria == NULL)
         return;
     bacteria->position = pos;
-    bacteria->texture = sfTexture_createFromFile(
-    "assets/sprites/bacteria_walk.png", NULL);
+    bacteria->texture = game->bacteria_texture;
     bacteria->rect = (sfIntRect) {0, 0, 512, 768};
     bacteria->scale = (sfVector2f) {15, 15};
     bacteria->sprite = sfSprite_create();
     bacteria->nb_frames = 4;
+    bacteria->speed = 0.2f;
     sfSprite_setScale(bacteria->sprite, bacteria->scale);
     sfSprite_setTexture(bacteria->sprite, bacteria->texture, sfTrue);
     sfSprite_setTextureRect(bacteria->sprite, bacteria->rect);
@@ -47,6 +47,7 @@ static void create_tung_sahur(game_t *game, float delay, sfVector2f pos)
     tung_sahur->sprite = sfSprite_create();
     tung_sahur->lost_timer = delay;
     tung_sahur->nb_frames = 8;
+    tung_sahur->speed = 0.75f;
     sfSprite_setScale(tung_sahur->sprite, tung_sahur->scale);
     sfSprite_setTexture(tung_sahur->sprite, tung_sahur->texture, sfTrue);
     sfSprite_setTextureRect(tung_sahur->sprite, tung_sahur->rect);
@@ -62,8 +63,7 @@ void create_bullet(game_t *game, sfVector2f pos)
     if (bullet == NULL)
         return;
     bullet->position = pos;
-    bullet->texture = sfTexture_createFromFile(
-    "assets/sprites/ducky.png", NULL);
+    bullet->texture = game->bullet_texture;
     bullet->rect = (sfIntRect) {0, 30, 30, 30};
     bullet->scale = (sfVector2f) {4, 4};
     bullet->sprite = sfSprite_create();
