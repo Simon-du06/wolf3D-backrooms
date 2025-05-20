@@ -23,6 +23,7 @@ static void apply_resolution(game_t *game, sfVector2u new_size, int i)
         game->game_variable.window);
     destroy_all_ui_menus(game);
     init_ui(game);
+    update_floor_ceiling_rect(game);
 }
 
 int click_on_button_resolution(game_t *game)
