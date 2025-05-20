@@ -569,6 +569,9 @@ typedef struct {
     transition_t transition;
     screen_shake_t screen_shake;
     sfShader *flashlightShader;
+    sfTexture *tung_sahur_texture;
+    sfTexture *bacteria_texture;
+    sfTexture *bullet_texture;
 } game_t;
 
 // ─────────────────────────────────────────────────────
@@ -775,6 +778,8 @@ enemy_t *init_ennemy(char *path, sfIntRect rect, sfVector2f scale);
 void create_enemy(ennemies_t type, game_t *game, float delay, sfVector2f pos);
 void set_sprite_x(game_t *game, enemy_t *e, float angle_to_enemy);
 void draw_enemy(game_t *game, float ray_angle, float wall_dist);
+void delete_enemy(game_t *game, sfVector2f *pos);
+void move_all_enemies(game_t *game);
 
 // From weapons feature
 void create_knife(game_t *game);
@@ -782,10 +787,11 @@ void draw_weapon(game_t *game, weapon_t *weapon);
 
 void stop_or_resume_clock(game_t *game, int stop_or_resume);
 
+/* flashlight */
+
 sfShader *load_flashlight_shader(void);
 void draw_flashlight(game_t *game);
 void update_flashlight(game_t *game);
-void delete_enemy(game_t *game, sfVector2f *pos);
 
 int is_wall(room_manager_t *manager, int x, int y, game_t *game);
 

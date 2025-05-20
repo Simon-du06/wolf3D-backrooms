@@ -36,7 +36,7 @@ static void delete_enemy_in_list(game_t *game, sfVector2f *pos)
         if (current->position.x == pos->x && current->position.y == pos->y) {
             prev->next = current->next;
             sfSprite_destroy(current->sprite);
-            sfTexture_destroy(current->texture);
+            //sfTexture_destroy(current->texture);
             free(current);
             return;
         }

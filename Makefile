@@ -23,6 +23,7 @@ SRCS	+=	$(wildcard ./src/narrative_sys/*.c)
 SRCS	+=	$(wildcard ./src/inv_manager/*.c)
 SRCS	+=	$(wildcard ./src/display/rendering/*.c)
 SRCS	+=	$(wildcard ./src/weapons/*.c)
+SRCS	+=	$(wildcard ./src/enemies/*.c)
 # SRCS	=	$(wildcard ./src/tests/*.c)
 # SRCS	+=	$(wildcard ./src/map_generation/*.c)
 
