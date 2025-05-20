@@ -14,6 +14,7 @@ void calculateRayDirections(out vec2 rayDirLeft, out vec2 rayDirRight)
         cos(playerAngle - fov / 2.0),
         sin(playerAngle - fov / 2.0)
     );
+    
     rayDirRight = vec2(
         cos(playerAngle + fov / 2.0),
         sin(playerAngle + fov / 2.0)
@@ -22,15 +23,16 @@ void calculateRayDirections(out vec2 rayDirLeft, out vec2 rayDirRight)
 
 vec2 calculateFloorPosition(bool isFloor, vec2 rayDirLeft, vec2 rayDirRight)
 {
-    float posZ = screenSize.y / 2.0;
+    float halfHeight = screenSize.y / 2.0;
     float rowDistance;
+    float verticalPos = gl_FragCoord.y - halfHeight;
+    float rowDistanceFactor = 0.5;
     vec2 floorStep;
-    float rowDistanceFactor = 0.0007 * screenSize.y;
-
+    
     if (isFloor) {
-        rowDistance = posZ / (gl_FragCoord.y - screenSize.y / 2.0) * rowDistanceFactor;
+        rowDistance = halfHeight / verticalPos * rowDistanceFactor;
     } else {
-        rowDistance = posZ / (screenSize.y / 2.0 - gl_FragCoord.y) * rowDistanceFactor;
+        rowDistance = halfHeight / -verticalPos * rowDistanceFactor;
     }
     floorStep = vec2(
         rowDistance * (rayDirRight.x - rayDirLeft.x) / screenSize.x,
@@ -52,20 +54,19 @@ vec4 sampleTextureForSurface(bool isFloor, vec2 floor)
     );
     
     if (isFloor) {
-        return texture2D(ceilingTexture, texCoord / floorTexSize);
+        return texture2D(floorTexture, texCoord / floorTexSize);
     } else {
-        return texture2D(floorTexture, texCoord / ceilingTexSize);
+        return texture2D(ceilingTexture, texCoord / ceilingTexSize);
     }
 }
 
 void main()
 {
     bool isFloor = gl_FragCoord.y > screenSize.y / 2.0;
-    vec2 rayDirLeft;
-    vec2 rayDirRight;
-    vec2 floor;
-
+    
+    vec2 rayDirLeft, rayDirRight;
     calculateRayDirections(rayDirLeft, rayDirRight);
-    floor = calculateFloorPosition(isFloor, rayDirLeft, rayDirRight);
+    
+    vec2 floor = calculateFloorPosition(isFloor, rayDirLeft, rayDirRight);
     gl_FragColor = sampleTextureForSurface(isFloor, floor);
 }
