@@ -119,6 +119,7 @@ static int is_hitting_enemy(game_t *game, enemy_t *e)
             all->position.y + 10 > e->position.y)) {
             create_and_add_event(game, (void *)&all->position, 0.0f,
             EVENT_DEL_ENEMY);
+            update_score(game);
             return 1;
         }
     }

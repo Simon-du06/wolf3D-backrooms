@@ -51,6 +51,15 @@ void create_knife(game_t *game)
     game->ui.knife = knife;
 }
 
+void update_score(game_t *game)
+{
+    game->game_variable.score += 1;
+    if (game->narrative.chapter == 5) {
+        snprintf(game->narrative.objectif, 64, "Kill %d/20 Thung Thung Sahur", game->game_variable.score);
+        sfText_setString(game->ui.pause_menu_ui.objective_ui.objective_text, game->narrative.objectif);
+    }
+}
+
 void launch_animation(weapon_t *weapon, which_item_t type)
 {
     move_rect(&weapon->rect, weapon->nb_frames);
