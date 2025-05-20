@@ -15,6 +15,8 @@ void update_sound(game_t *game)
         game->settings.music_volume);
     sfMusic_setVolume(game->sound_effects.click,
         game->settings.sfx_volume);
+    sfMusic_setVolume(game->sound_effects.elevator, game->settings.sfx_volume);
+    sfMusic_setVolume(game->sound_effects.gunshot, game->settings.sfx_volume);
     if (game->is_in_pause == true) {
         sfMusic_pause(game->sound_effects.main_music);
         sfMusic_pause(game->sound_effects.hotel_room);

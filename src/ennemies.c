@@ -128,8 +128,8 @@ static int is_hitting_enemy(game_t *game, enemy_t *e)
 
 static void update_bullet(game_t *game, enemy_t *e)
 {
-    e->position.x += e->target_position.x * 3;
-    e->position.y += e->target_position.y * 3;
+    e->position.x += e->target_position.x * 10;
+    e->position.y += e->target_position.y * 10;
     if (!is_visible(game, e))
         return;
     if (is_wall(game->room_manager, e->position.x, e->position.y, game) ||

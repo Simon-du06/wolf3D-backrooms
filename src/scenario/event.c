@@ -57,6 +57,7 @@ static void change_pool_room(game_t *game)
 {
     game->level = POOL_ROOMS;
     sfMusic_play(game->sound_effects.pool_room);
+    sfMusic_setLoop(game->sound_effects.pool_room, sfTrue);
 }
 
 static void change_level(game_t *game)

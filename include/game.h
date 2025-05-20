@@ -307,12 +307,10 @@ typedef struct {
 
 typedef struct all_sound_effect {
     sfMusic *scary_voice;
-    sfMusic *door_open;
-    sfMusic *door_close;
-    sfMusic *door_knock;
     sfMusic *footsteps;
     sfMusic *sizzling;
     sfMusic *scream;
+    sfMusic *gunshot;
     sfMusic *click;
     sfMusic *main_music;
     sfMusic *elevator;
