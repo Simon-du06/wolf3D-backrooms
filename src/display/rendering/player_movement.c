@@ -48,7 +48,8 @@ static void handle_forward_movement(game_t *game, player_t *player,
     try_move_player(game, player, tmp_x, tmp_y);
 }
 
-static void handle_backward_movement(game_t *game, player_t *player, int move_speed)
+static void handle_backward_movement(game_t *game,
+    player_t *player, int move_speed)
 {
     float tmp_x = get_backward_position_x(player, move_speed);
     float tmp_y = get_backward_position_y(player, move_speed);

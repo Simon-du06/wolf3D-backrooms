@@ -1,10 +1,11 @@
 sensitivity;1.000000
-music;75
+music;100
 sfx;100
 health;100
 stamina;100
 sanity;100
-px;16125
-py;16101
-angle;15.8096
-chapter;1
+px;16158
+py;16178
+angle;-7.98003
+chapter;5
+inventory;-1;-1;-1;-1;-1;-1;-1;-1;-1;-1;-1;-1;-1;-1;-1

@@ -499,6 +499,7 @@ typedef struct enemy_s {
     float lost_timer;
     bool is_active;
     int nb_frames;
+    ennemies_t type;
     struct enemy_s *next;
 } enemy_t;
 
@@ -587,6 +588,7 @@ typedef struct dda_params_s {
     int step_x;
     float wall_x;  // Add this
     float wall_y;  // Add this
+    float ray_angle;
 } dda_params_t;
 
 // rendering
@@ -619,6 +621,13 @@ typedef struct malloc_s {
     void *ptr;
     struct malloc_s *next;
 } malloc_t;
+
+typedef struct fc_params_s {
+    unsigned int x;
+    unsigned int y;
+    float tx;
+    float ty;
+} fc_params_t;
 
 void *my_malloc(size_t size);
 void free_all(void);

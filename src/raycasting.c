@@ -208,21 +208,32 @@ void last_block(block_t *block, game_t *game, ray_info_t *ray_info, float distan
     block->wall_height2 = (PROJECTION_HEIGHT / block->perp_distance2) * PROJECTION_DIST;
 }
 
-void cast_ray(block_t *block, game_t *game, ray_info_t *ray_info, int *last_material)
+static float calculate_ray(game_t *game, ray_info_t *ray_info, int *material, block_t *block)
 {
-    int material = 1;
+    float distance;
 
     ray_info->ray_angle = ray_info->start_angle + (ray_info->i * ray_info->increment_angle);
     if (ray_info->ray_angle < 0)
         ray_info->ray_angle += 2 * M_PI;
     if (ray_info->ray_angle >= 2 * M_PI)
         ray_info->ray_angle -= 2 * M_PI;
-    float distance = cast_single_ray(game, ray_info->ray_angle, &material, ray_info);
-    if (distance <= 30 && ray_info->i == game->game_variable.size_window.x / 2) {
+    distance = cast_single_ray(game, ray_info->ray_angle, material, ray_info);
+    if (distance <= 30 &&
+        ray_info->i == game->game_variable.size_window.x / 2) {
         game->info_level.what_block_looking.material = material;
-        game->info_level.what_block_looking.pos = (sfVector2f){block->map_x2, block->map_y2};
+        game->info_level.what_block_looking.pos =
+        VECT{block->map_x2, block->map_y2};
     }
-    if (ray_info->i == 0 || !check_if_same_block(block, distance, game->player, ray_info) || *last_material != material) {
+    return distance;
+}
+
+void cast_ray(block_t *block, game_t *game, ray_info_t *ray_info, int *last_material)
+{
+    int material = 1;
+    float distance = calculate_ray(game, ray_info, &material, block);
+
+    if (ray_info->i == 0 || !check_if_same_block(block, distance,
+        game->player, ray_info) || *last_material != material) {
         if (ray_info->i > 0) {
             render_block(game, block, *last_material);
         }
@@ -252,9 +263,10 @@ void cast_all_rays(game_t *game)
 }
 
 float calculate_sprite_distance(player_t *player, dda_params_t *params,
-    int side, float *ray_dir, float ray_angle)
+    int side, float *ray_dir)
 {
     float perp_wall_dist;
+    float ray_angle = params->ray_angle;
 
     if (side == 0)
         perp_wall_dist = (params->map_x - player->x / TILE_SIZE +
@@ -274,8 +286,9 @@ float cast_sprite_ray(game_t *game, float ray_angle, int *material)
     init_ray_direction(ray_angle, ray_dir);
     init_dda_params(game->player, ray_dir, &params);
     *material = perform_dda(game->room_manager, &params, &side, game);
+    params.ray_angle = ray_angle;
     return calculate_sprite_distance(game->player, &params, side,
-        ray_dir, ray_angle);
+        ray_dir);
 }
 
 static float coef_win(game_t *game)
@@ -294,10 +307,9 @@ bool is_visible(game_t *game, enemy_t *e)
     float dist_to_enemy = sqrtf(dx * dx + dy * dy);
     float dist_to_wall = cast_sprite_ray(game, angle_to_enemy, &material);
 
-    if (dist_to_enemy <= 30 && game->is_attacking) {
-        create_and_add_event(game, (void *)&e->position, 0.0f, EVENT_DEL_ENEMY);
-        return false;
-    }
+    if (dist_to_enemy <= 30 && game->is_attacking)
+        create_and_add_event(game, (void *)&e->position, 0.0f,
+        EVENT_DEL_ENEMY);
     if (dist_to_enemy < dist_to_wall) {
         sfSprite_setScale(e->sprite,
             VECT {(e->scale.x / dist_to_enemy) * coef_win(game),

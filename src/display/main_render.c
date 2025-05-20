@@ -11,7 +11,8 @@ void render_map(sfRenderWindow *window, game_t *game)
 {
     draw_floor_and_ceiling(window, game);
     cast_all_rays(game);
-    draw_weapon(game, &game->ui.knife);
+    if (game->ui.inventory_ui.selected_id == 2)
+        draw_weapon(game, &game->ui.knife);
     draw_flashlight(game);
     display_minimap(game);
 }
@@ -69,6 +70,7 @@ static void render_pl_ui(game_t *game)
     size.y = game->ui.pl_ui.og_size.y;
     sfRectangleShape_setSize(game->ui.pl_ui.rect_heal, size);
     sfRectangleShape_setPosition(game->ui.pl_ui.rect_heal, pos);
+    sfSprite_setPosition(game->ui.pl_ui.healbar_sprite, pos);
     sfRenderWindow_drawRectangleShape(game->game_variable.window,
         game->ui.pl_ui.rect_heal, NULL);
     sfRenderWindow_drawSprite(game->game_variable.window,

@@ -26,6 +26,7 @@ static void create_bacteria(game_t *game, float delay, sfVector2f pos)
     bacteria->scale = (sfVector2f) {15, 15};
     bacteria->sprite = sfSprite_create();
     bacteria->nb_frames = 4;
+    bacteria->type = BACTERIA;
     sfSprite_setScale(bacteria->sprite, bacteria->scale);
     sfSprite_setTexture(bacteria->sprite, bacteria->texture, sfTrue);
     sfSprite_setTextureRect(bacteria->sprite, bacteria->rect);
@@ -48,6 +49,7 @@ static void create_tung_sahur(game_t *game, float delay, sfVector2f pos)
     tung_sahur->sprite = sfSprite_create();
     tung_sahur->lost_timer = delay;
     tung_sahur->nb_frames = 8;
+    tung_sahur->type = TUNG_SAHUR;
     sfSprite_setScale(tung_sahur->sprite, tung_sahur->scale);
     sfSprite_setTexture(tung_sahur->sprite, tung_sahur->texture, sfTrue);
     sfSprite_setTextureRect(tung_sahur->sprite, tung_sahur->rect);
@@ -65,15 +67,13 @@ void create_bullet(game_t *game, sfVector2f pos)
     bullet->position = pos;
     bullet->texture = sfTexture_createFromFile(
     "assets/sprites/bullet.png", NULL);
-    bullet->rect = (sfIntRect) {0, 30, 30, 30};
-    bullet->scale = (sfVector2f) {4, 4};
+    bullet->scale = (sfVector2f) {5, 5};
     bullet->sprite = sfSprite_create();
     bullet->nb_frames = 8;
+    bullet->target_position = VECT {cos(game->player->angle), sin(game->player->angle)};
+    bullet->type = ENTITY_BULLET;
     sfSprite_setScale(bullet->sprite, bullet->scale);
     sfSprite_setTexture(bullet->sprite, bullet->texture, sfTrue);
-    sfSprite_setTextureRect(bullet->sprite, bullet->rect);
-    sfSprite_setOrigin(bullet->sprite, VECT {bullet->rect.width / 2.0f,
-    bullet->rect.height / 2.0f});
     add_linkedlist(game, bullet);
 }
 
@@ -109,7 +109,40 @@ void set_sprite_x(game_t *game, enemy_t *e, float angle_to_enemy)
     sfSprite_setPosition(e->sprite, VECT {screen_x, win.y / 2});
 }
 
-void update_sprite(game_t *game, enemy_t *e)
+static int is_hitting_enemy(game_t *game, enemy_t *e)
+{
+    for (enemy_t *all = game->info_level.enemies; all; all = all->next) {
+        if (all->type == ENTITY_BULLET)
+            continue;
+        if ((all->position.x - 10 < e->position.x &&
+            all->position.x + 10 > e->position.x) &&
+            (all->position.y - 10 < e->position.y &&
+            all->position.y + 10 > e->position.y)) {
+            create_and_add_event(game, (void *)&all->position, 0.0f,
+            EVENT_DEL_ENEMY);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+static void update_bullet(game_t *game, enemy_t *e)
+{
+    e->position.x += e->target_position.x * 3;
+    e->position.y += e->target_position.y * 3;
+    if (!is_visible(game, e))
+        return;
+    if (is_wall(game->room_manager, e->position.x, e->position.y, game) ||
+        is_hitting_enemy(game, e)) {
+        create_and_add_event(game, (void *)&e->position, 0.0f,
+        EVENT_DEL_ENEMY);
+    } else {
+        sfRenderWindow_drawSprite(game->game_variable.window, e->sprite,
+        NULL);
+    }
+}
+
+static void update_sprite(game_t *game, enemy_t *e)
 {
     int max_value = e->rect.width * e->nb_frames;
 
@@ -126,10 +159,14 @@ void draw_enemy(game_t *game, float ray_angle, float wall_dist)
     if (game == NULL || game->info_level.enemies == NULL)
         return;
     for (enemy_t *e = game->info_level.enemies; e; e = e->next) {
+        if (e->type == ENTITY_BULLET) {
+            update_bullet(game, e);
+            continue;
+        }
         if (is_visible(game, e)) {
             update_sprite(game, e);
             sfRenderWindow_drawSprite(game->game_variable.window, e->sprite,
-                    NULL);
+            NULL);
         }
     }
 }

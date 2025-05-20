@@ -20,8 +20,11 @@ static void calculate_columns(block_t *block, game_t *game,
 }
 
 static void calculate_vertices(sfVector2u size, block_t *block,
-    float first_col, float second_col, sfVector2f vertices[4])
+    float *col, sfVector2f vertices[4])
 {
+    float first_col = col[0];
+    float second_col = col[1];
+
     vertices[0] = (sfVector2f){first_col, (size.y + block->wall_height1) / 2};
     vertices[1] = (sfVector2f){second_col, (size.y + block->wall_height2) / 2};
     vertices[2] = (sfVector2f){second_col,
@@ -96,7 +99,8 @@ void render_wall_convex(sfRenderWindow *window, block_t *block,
 
     size = sfRenderWindow_getSize(window);
     calculate_columns(block, game, &first_col, &second_col);
-    calculate_vertices(size, block, first_col, second_col, vertices);
+    calculate_vertices(size, block, (float[2]){first_col, second_col},
+    vertices);
     trapez = create_quad(vertices, block, game, material);
     sfRenderWindow_drawVertexArray(window, trapez, &states);
     sfVertexArray_destroy(trapez);
