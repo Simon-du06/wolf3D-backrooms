@@ -24,8 +24,10 @@ void check_click(game_t *game, sfEvent *event)
         return;
     if (game->ui.inventory_ui.selected_id == 2)
         game->is_attacking = true;
-    create_enemy(ENTITY_BULLET, game, 0.0f, VECT {game->player->x, game->player->y});
-    sfMusic_play(game->sound_effects.gunshot);
+    if (game->level > 0 && !game->is_in_pause) {
+        create_enemy(ENTITY_BULLET, game, 0.0f, VECT {game->player->x, game->player->y});
+        sfMusic_play(game->sound_effects.gunshot);
+    }
 }
 
 void analyse_events(sfRenderWindow *window, sfEvent *event, game_t *game)

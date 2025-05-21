@@ -498,6 +498,7 @@ typedef struct enemy_s {
     bool is_active;
     int nb_frames;
     ennemies_t type;
+    float speed;
     struct enemy_s *next;
 } enemy_t;
 

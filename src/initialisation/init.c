@@ -107,7 +107,7 @@ static void init_level_info(game_t *game)
     game->level = MAIN_MENU;
     game->info_level.enemies = NULL;
     create_enemy(BACTERIA, game, 0, (sfVector2f) {16158, 16101});
-    for (int i = 0; i < 1000; ++i) {
+    for (int i = 0; i < 5; ++i) {
         float x = 13000 + (rand() % 8000);
         float y = 13000 + (rand() % 8000);
         create_enemy(TUNG_SAHUR, game, 0, (sfVector2f){x, y});
@@ -120,8 +120,8 @@ void init_enemy_textures(game_t *game)
         "assets/sprites/tung_tung_sahur.png", NULL);
     game->bacteria_texture = sfTexture_createFromFile(
         "assets/sprites/bacteria_walk.png", NULL);
-    // game->bullet_texture = sfTexture_createFromFile(
-    //     "assets/sprites/bullet.png", NULL);
+    game->bullet_texture = sfTexture_createFromFile(
+        "assets/sprites/bullet.png", NULL);
 }
 
 static void init_all(game_t *game)

@@ -257,6 +257,9 @@ void cast_all_rays(game_t *game)
     for (int i = 0; i < game->game_variable.size_window.x; i++) {
         ray_info.i = i;
         cast_ray(&block, game, &ray_info, &material);
+        if (i == game->game_variable.size_window.x / 2 && block.distance2 < 50) {
+        game->info_level.what_block_looking.material = material;
+        }
     }
     render_block(game, &block, material);
     draw_enemy(game, ray_info.ray_angle, block.distance2);
