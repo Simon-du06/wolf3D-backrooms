@@ -166,7 +166,8 @@ typedef enum {
 
 typedef enum {
     BOOK,
-    KNIFE
+    KNIFE,
+    GUN
 } which_item_t;
 
 // ─────────────────────────────────────────────────────

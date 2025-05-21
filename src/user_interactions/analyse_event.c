@@ -22,12 +22,9 @@ void check_click(game_t *game, sfEvent *event)
 {
     if (click_on_button(game))
         return;
-    if (game->ui.inventory_ui.selected_id > 2)
+    if (game->level > 0 && !game->is_in_pause 
+    && game->ui.inventory_ui.selected_id > 2)
         game->is_attacking = true;
-    // if (game->level > 0 && !game->is_in_pause) {
-    //     create_enemy(ENTITY_BULLET, game, 0.0f, VECT {game->player->x, game->player->y});
-    //     sfMusic_play(game->sound_effects.gunshot);
-    // }
 }
 
 static void check_input(game_t *game, sfEvent *event)
