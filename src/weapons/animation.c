@@ -71,7 +71,7 @@ void create_gun(game_t *game)
     sfSprite_setScale(gun.sprite, gun.scale);
     sfSprite_setTexture(gun.sprite, gun.texture, sfTrue);
     sfSprite_setTextureRect(gun.sprite, gun.rect);
-    sfSprite_setOrigin(gun.sprite, VECT {gun.rect.width / 2.0f,
+    sfSprite_setOrigin(gun.sprite, VECT {gun.rect.width / 2.0f - 75,
     gun.rect.height});
     game->ui.gun = gun;
 }
