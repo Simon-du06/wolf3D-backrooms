@@ -16,19 +16,22 @@ void move_rect(sfIntRect *rect, int nb_frames)
         rect->left = 0;
 }
 
-void draw_weapon(game_t *game, weapon_t *weapon)
+void draw_weapon(game_t *game, weapon_t *weapon, float delay)
 {
     if (game->is_attacking &&
-        is_clock_good(&game->game_variable.weapons_clock, 0.05)) {
+    is_clock_good(&game->game_variable.weapons_clock, delay)) {
         move_rect(&weapon->rect, weapon->nb_frames);
         sfSprite_setTextureRect(weapon->sprite, weapon->rect);
         if (weapon->rect.left == 0) {
             move_rect(&weapon->rect, weapon->nb_frames);
             game->is_attacking = false;
         }
+        create_enemy(ENTITY_BULLET, game, 0.0f,
+            VECT {game->player->x, game->player->y});
+        sfMusic_play(game->sound_effects.gunshot);
     }
     sfRenderWindow_drawSprite(game->game_variable.window,
-        game->ui.knife.sprite, NULL);
+        weapon->sprite, NULL);
 }
 
 void create_knife(game_t *game)
@@ -49,7 +52,28 @@ void create_knife(game_t *game)
     sfSprite_setTextureRect(knife.sprite, knife.rect);
     sfSprite_setOrigin(knife.sprite, VECT {knife.rect.width / 2.0f,
     knife.rect.height});
-    game->ui.knife = knife;
+    game->ui.gun = knife;
+}
+
+void create_gun(game_t *game)
+{
+    weapon_t gun;
+
+    gun.texture = sfTexture_createFromFile(
+    "assets/sprites/pistol.png", NULL);
+    gun.rect = (sfIntRect) {0, 0, 110, 169};
+    gun.position = VECT {game->game_variable.size_window.x / 2,
+        game->game_variable.size_window.y};
+    gun.scale = (sfVector2f) {2, 2};
+    gun.sprite = sfSprite_create();
+    gun.nb_frames = 5;
+    sfSprite_setPosition(gun.sprite, gun.position);
+    sfSprite_setScale(gun.sprite, gun.scale);
+    sfSprite_setTexture(gun.sprite, gun.texture, sfTrue);
+    sfSprite_setTextureRect(gun.sprite, gun.rect);
+    sfSprite_setOrigin(gun.sprite, VECT {gun.rect.width / 2.0f - 75,
+    gun.rect.height});
+    game->ui.gun = gun;
 }
 
 void update_score(game_t *game)
@@ -69,5 +93,6 @@ void update_timer(game_t *game)
 
     game->game_variable.seconds += 1;
     snprintf(timer, sizeof(timer), "Time: %d", game->game_variable.seconds);
+    // TODO change dunction:
     create_screen_msg(game, timer, 0.999f);
 }

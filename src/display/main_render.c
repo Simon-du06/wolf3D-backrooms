@@ -12,7 +12,10 @@ void render_map(sfRenderWindow *window, game_t *game)
     draw_floor_and_ceiling(window, game);
     cast_all_rays(game);
     if (game->ui.inventory_ui.selected_id == 2)
-        draw_weapon(game, &game->ui.knife);
+        draw_weapon(game, &game->ui.knife, 0.05);
+    else if (game->ui.inventory_ui.selected_id == 3) {
+        draw_weapon(game, &game->ui.gun, 0.08);
+    }
     draw_flashlight(game);
     display_minimap(game);
 }
