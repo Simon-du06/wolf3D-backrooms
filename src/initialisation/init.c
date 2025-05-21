@@ -44,6 +44,7 @@ static void create_clock(game_t *game)
     game->game_variable.weapons_clock = sfClock_create();
     game->game_variable.timer_clock = sfClock_create();
     game->screen_shake.shake_clock = sfClock_create();
+    game->game_variable.degat_clock = sfClock_create();
 }
 
 void init_game_variable(game_t *game)
@@ -112,12 +113,8 @@ static void init_level_info(game_t *game)
     game->info_level.is_player_is_in_sp_room = STANDARD;
     game->level = MAIN_MENU;
     game->info_level.enemies = NULL;
-    create_enemy(BACTERIA, game, 0, (sfVector2f) {16158, 16101});
-    for (int i = 0; i < 5; ++i) {
-        x = 13000 + (rand() % 8000);
-        y = 13000 + (rand() % 8000);
-        create_enemy(TUNG_SAHUR, game, 0, (sfVector2f){x, y});
-    }
+    create_enemy(BACTERIA, game, 0, (sfVector2f) {15271, 15465});
+    create_enemy(BACTERIA, game, 0, (sfVector2f) {15488, 16014});
 }
 
 void init_enemy_textures(game_t *game)
@@ -178,6 +175,7 @@ game_t *init_game(void)
 {
     game_t *game = malloc(sizeof(game_t));
 
+    game->events_manager = NULL;
     init_all(game);
     if (!game->player) {
         sfRenderWindow_destroy(game->game_variable.window);

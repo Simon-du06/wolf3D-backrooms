@@ -7,20 +7,20 @@
 
 #include "game.h"
 
-void init_floor_ceiling_shader(game_t *game)
-{
-    game->floor_ceiling_shader =
-    sfShader_createFromFile(NULL, NULL, "./assets/shaders/floor_ceiling.frag");
-    game->floor_ceiling_rect = sfRectangleShape_create();
-    update_floor_ceiling_rect(game);
-}
-
 void update_floor_ceiling_rect(game_t *game)
 {
     sfRectangleShape_setSize(game->floor_ceiling_rect,
         (sfVector2f){game->game_variable.size_window.x,
             game->game_variable.size_window.y});
     sfRectangleShape_setPosition(game->floor_ceiling_rect, (sfVector2f){0, 0});
+}
+
+void init_floor_ceiling_shader(game_t *game)
+{
+    game->floor_ceiling_shader =
+    sfShader_createFromFile(NULL, NULL, "./assets/shaders/floor_ceiling.frag");
+    game->floor_ceiling_rect = sfRectangleShape_create();
+    update_floor_ceiling_rect(game);
 }
 
 static sfTexture *get_floor_texture(game_t *game)

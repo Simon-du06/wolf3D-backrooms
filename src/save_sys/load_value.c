@@ -122,19 +122,6 @@ static int update_inv(game_t *game, char *token, char **ptr)
     i < MAX_INVENTORY_ITEMS; value = __strtok_r(NULL, ";", ptr)) {
         id = atoi(value);
         game->ui.inventory_ui.ui_items[i].id = id;
-        if (id == 1) {
-        game->ui.inventory_ui.ui_items[i].texture = sfTexture_createFromFile(
-                "./assets/textures/book.png", NULL);
-            game->ui.inventory_ui.ui_items[i].icon = sfSprite_create();
-            sfSprite_setTexture(game->ui.inventory_ui.ui_items[i].icon,
-                game->ui.inventory_ui.ui_items[i].texture, sfTrue);
-        } else if (id == 2) {
-        game->ui.inventory_ui.ui_items[i].texture = sfTexture_createFromFile(
-            "./assets/textures/knifeitem.png", NULL);
-        game->ui.inventory_ui.ui_items[i].icon = sfSprite_create();
-        sfSprite_setTexture(game->ui.inventory_ui.ui_items[i].icon,
-            game->ui.inventory_ui.ui_items[i].texture, sfTrue);
-        }
         i++;
     }
     return 0;

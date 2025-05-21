@@ -30,14 +30,8 @@ void check_click(game_t *game, sfEvent *event)
     // }
 }
 
-void analyse_events(sfRenderWindow *window, sfEvent *event, game_t *game)
+static void check_input(game_t *game, sfEvent *event)
 {
-    while (sfRenderWindow_pollEvent(window, event)) {
-        if (event->type == sfEvtClosed)
-            sfRenderWindow_close(window);
-    }
-    if (is_clock_good(&game->game_variable.timer_clock, 1.0))
-        update_timer(game);
     if (sfKeyboard_isKeyPressed(sfKeyEscape)
         && is_clock_good(&game->game_variable.escape_clock, 0.5)) {
         start_pause_menu(game);
@@ -54,6 +48,17 @@ void analyse_events(sfRenderWindow *window, sfEvent *event, game_t *game)
     if (sfKeyboard_isKeyPressed(sfKeyR) &&
     is_clock_good(&game->game_variable.escape_clock, 0.5f))
         game->ui.inventory_ui.is_visible = !(game->ui.inventory_ui.is_visible);
+}
+
+void analyse_events(sfRenderWindow *window, sfEvent *event, game_t *game)
+{
+    while (sfRenderWindow_pollEvent(window, event)) {
+        if (event->type == sfEvtClosed)
+            sfRenderWindow_close(window);
+    }
+    if (is_clock_good(&game->game_variable.timer_clock, 1.0))
+        update_timer(game);
+    check_input(game, event);
     if (event->type == sfEvtKeyPressed) {
         if (event->key.code == sfKeyF) {
             game->settings.flashlight_on = !game->settings.flashlight_on;

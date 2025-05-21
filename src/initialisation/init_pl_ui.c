@@ -24,10 +24,12 @@ void init_healthbar(game_t *game, int bar_height,
     sfSprite_setTexture(game->ui.pl_ui.healbar_sprite,
         game->ui.pl_ui.healbar, sfTrue);
     game->ui.pl_ui.og_size = (sfVector2f){bar_width, bar_height};
-    sfSprite_setPosition(game->ui.pl_ui.healbar_sprite, pos);
     tex_size = sfTexture_getSize(game->ui.pl_ui.healbar);
     sfSprite_setScale(game->ui.pl_ui.healbar_sprite,
-        (sfVector2f){(bar_width) / tex_size.x, (bar_height + 2) / tex_size.y});
+        (sfVector2f){
+            ((float)bar_width / (float)tex_size.x),
+            ((float)bar_height / (float)tex_size.y)});
+    sfSprite_setPosition(game->ui.pl_ui.healbar_sprite, pos);
 }
 
 void init_pl_ui(game_t *game)

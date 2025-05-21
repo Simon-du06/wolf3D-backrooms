@@ -40,8 +40,8 @@
     #define NB_WALL_TYPES 14
 
     //minimap
-    #define MINIMAP_SIZE 100
-    #define VIEW_RANGE 7
+    #define MINIMAP_SIZE 200
+    #define VIEW_RANGE 9
 
     #define ROOM_PROBAB 7 // higher = less rooms
     #define ROOM_SIZE 16
@@ -104,7 +104,8 @@ typedef enum {
     EVENT_CHANGE_STATE,
     EVENT_SUPPR_BLOCK,
     EVENT_TRANSITION,
-    EVENT_SCREEN_SHAKE
+    EVENT_SCREEN_SHAKE,
+    EVENT_ADD_ITEM
 } event_type_t;
 
 typedef enum {
@@ -198,6 +199,7 @@ typedef struct game_variable {
     sfClock *flashlight_clock;
     sfClock *weapons_clock;
     sfClock *timer_clock;
+    sfClock *degat_clock;
 } game_variable_t;
 
 typedef struct block_s {
@@ -755,6 +757,8 @@ void check_screen_msg(game_t *game);
 void create_screen_msg(game_t *game, char const *text, float time_appear);
 void render_screen_msg(game_t *game);
 void check_in_sp_room(game_t *game);
+void draw_floor_and_ceiling_shader(sfRenderWindow *window, game_t *game);
+void update_floor_ceiling_rect(game_t *game);
 
 // Step 07 - Destroy
 
@@ -772,6 +776,7 @@ void rotate(sfVector2f vec, float angle, float *result_x, float *result_y);
 int **parse_room_file(int i);
 int **parse_room_file_from_path(char *path);
 void add_item_to_inv(game_t *game, which_item_t item);
+void add_item_at(game_t *game, which_item_t item, int i);
 
 // Room Manager
 room_manager_t *create_room_manager(void);
@@ -783,6 +788,7 @@ int get_room_tile(room_manager_t *manager, int room_index, int x, int y);
 int count_files_in_rooms_folder(void);
 void save(game_t *game);
 int *create_block_data(int x, int y, int block_type, game_state_t room);
+void init_floor_ceiling_shader(game_t *game);
 
 // From minimap.c
 void display_minimap(game_t *game);

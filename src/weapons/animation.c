@@ -81,9 +81,9 @@ void update_score(game_t *game)
     game->game_variable.score += 1;
     if (game->narrative.chapter == 5) {
         snprintf(game->narrative.objectif, 64,
-        "Kill %d/20 Thung Thung Sahur", game->game_variable.score);
+            "Kill %d/20 Thung Thung Sahur", game->game_variable.score);
         sfText_setString(game->ui.pause_menu_ui.objective_ui.objective_text,
-        game->narrative.objectif);
+            game->narrative.objectif);
     }
 }
 

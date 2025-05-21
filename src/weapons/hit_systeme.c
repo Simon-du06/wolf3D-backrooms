@@ -10,7 +10,7 @@
 static int delete_head_enemy(game_t *game, sfVector2f *pos)
 {
     enemy_t *current = game->info_level.enemies;
-    
+
     if (!current || !pos)
         return 0;
     if (current->position.x == pos->x && current->position.y == pos->y) {
@@ -26,7 +26,7 @@ static void delete_enemy_in_list(game_t *game, sfVector2f *pos)
 {
     enemy_t *current = game->info_level.enemies;
     enemy_t *prev = NULL;
-    
+
     if (!current || !pos)
         return;
     prev = current;
@@ -35,7 +35,6 @@ static void delete_enemy_in_list(game_t *game, sfVector2f *pos)
         if (current->position.x == pos->x && current->position.y == pos->y) {
             prev->next = current->next;
             sfSprite_destroy(current->sprite);
-            //sfTexture_destroy(current->texture);
             free(current);
             return;
         }

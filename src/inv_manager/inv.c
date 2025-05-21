@@ -62,7 +62,7 @@ static void add_knife(game_t *game, int i)
     setting_pos(game, i);
 }
 
-static void add_item_at(game_t *game, which_item_t item, int i)
+void add_item_at(game_t *game, which_item_t item, int i)
 {
     switch (item) {
     case BOOK:
