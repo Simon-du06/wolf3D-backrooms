@@ -139,6 +139,7 @@ static void init_all(game_t *game)
     init_enemy_textures(game);
     init_level_info(game);
     init_sound(game);
+    init_floor_ceiling_shader(game);
     game->flashlightShader = load_flashlight_shader();
     game->settings.flashlight_on = true;
 }
