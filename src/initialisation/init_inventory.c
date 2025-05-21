@@ -79,7 +79,7 @@ static void fill_item(game_t *game)
             add_item_at(game, KNIFE, i);
         }
         if (game->ui.inventory_ui.ui_items[i].id == 3) {
-            add_item_at(game, KNIFE, i);
+            add_item_at(game, GUN, i);
         }
     }
 }

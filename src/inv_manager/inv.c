@@ -89,6 +89,7 @@ void add_item_at(game_t *game, which_item_t item, int i)
         break;
     case KNIFE:
         add_knife(game, i);
+        break;
     case GUN:
         add_gun(game, i);
     default:
