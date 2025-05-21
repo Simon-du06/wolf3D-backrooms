@@ -40,4 +40,6 @@ void init_pl_ui(game_t *game)
 
     init_healthbar(game, bar_height, bar_width, pos);
     create_knife(game);
+    create_gun(game);
+    game->ui.inventory_ui.selected_id = 3;
 }

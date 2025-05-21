@@ -797,7 +797,8 @@ void move_all_enemies(game_t *game);
 
 // From weapons feature
 void create_knife(game_t *game);
-void draw_weapon(game_t *game, weapon_t *weapon);
+void create_gun(game_t *game);
+void draw_weapon(game_t *game, weapon_t *weapon, float delay);
 void update_score(game_t *game);
 
 void stop_or_resume_clock(game_t *game, int stop_or_resume);
