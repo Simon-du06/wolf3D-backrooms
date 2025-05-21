@@ -310,9 +310,11 @@ bool is_visible(game_t *game, enemy_t *e)
     float dist_to_enemy = sqrtf(dx * dx + dy * dy);
     float dist_to_wall = cast_sprite_ray(game, angle_to_enemy, &material);
 
-    if (dist_to_enemy <= 30 && game->is_attacking)
+    if (dist_to_enemy <= 30 && game->is_attacking) {
         create_and_add_event(game, (void *)&e->position, 0.0f,
         EVENT_DEL_ENEMY);
+        update_score(game);
+    }
     if (dist_to_enemy < dist_to_wall) {
         sfSprite_setScale(e->sprite,
             VECT {(e->scale.x / dist_to_enemy) * coef_win(game),

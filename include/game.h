@@ -185,6 +185,7 @@ typedef struct game_variable {
     int health;
     int sanity;
     int stamina;
+    int seconds;
     sfRenderWindow *window;
     sfVector2u size_window;
     sfEvent event;
@@ -196,6 +197,7 @@ typedef struct game_variable {
     sfClock *sprite_clock;
     sfClock *flashlight_clock;
     sfClock *weapons_clock;
+    sfClock *timer_clock;
 } game_variable_t;
 
 typedef struct block_s {
@@ -464,7 +466,7 @@ typedef struct {
     sfSprite *healbar_sprite;
     sfRectangleShape *rect_heal;
     sfVector2f og_size;
-}player_ui_t;
+} player_ui_t;
 
 typedef struct {
     weapon_t knife;
@@ -788,6 +790,7 @@ void move_all_enemies(game_t *game);
 // From weapons feature
 void create_knife(game_t *game);
 void draw_weapon(game_t *game, weapon_t *weapon);
+void update_score(game_t *game);
 
 void stop_or_resume_clock(game_t *game, int stop_or_resume);
 

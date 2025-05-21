@@ -38,5 +38,6 @@ void save(game_t *game)
     fprintf(fd, "inventory;");
     print_all_inv(fd, game);
     fprintf(fd, "\n");
+    fprintf(fd, "score;%d\n", game->game_variable.score);
     fclose(fd);
 }
