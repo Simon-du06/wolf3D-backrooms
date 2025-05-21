@@ -123,30 +123,22 @@ static int update_inv(game_t *game, char *token, char **ptr)
         id = atoi(value);
         game->ui.inventory_ui.ui_items[i].id = id;
         if (id == 1) {
-            game->ui.inventory_ui.ui_items[i].texture = sfTexture_createFromFile(
+        game->ui.inventory_ui.ui_items[i].texture = sfTexture_createFromFile(
                 "./assets/textures/book.png", NULL);
             game->ui.inventory_ui.ui_items[i].icon = sfSprite_create();
             sfSprite_setTexture(game->ui.inventory_ui.ui_items[i].icon,
                 game->ui.inventory_ui.ui_items[i].texture, sfTrue);
-        } else if (id == 2) { // Knife
-            game->ui.inventory_ui.ui_items[i].texture = sfTexture_createFromFile(
-                "./assets/textures/knifeitem.png", NULL);
-            game->ui.inventory_ui.ui_items[i].icon = sfSprite_create();
-            sfSprite_setTexture(game->ui.inventory_ui.ui_items[i].icon,
-                game->ui.inventory_ui.ui_items[i].texture, sfTrue);
+        } else if (id == 2) {
+        game->ui.inventory_ui.ui_items[i].texture = sfTexture_createFromFile(
+            "./assets/textures/knifeitem.png", NULL);
+        game->ui.inventory_ui.ui_items[i].icon = sfSprite_create();
+        sfSprite_setTexture(game->ui.inventory_ui.ui_items[i].icon,
+            game->ui.inventory_ui.ui_items[i].texture, sfTrue);
         }
         i++;
     }
-    
     return 0;
 }
-
-typedef int (*update_func_t)(game_t *, char *, char **);
-
-typedef struct {
-    const char *token;
-    update_func_t func;
-} token_func_pair_t;
 
 int associate_value(char *token, game_t *game, char **ptr)
 {
@@ -162,14 +154,12 @@ int associate_value(char *token, game_t *game, char **ptr)
         {"angle", update_angle},
         {"chapter", update_chapter},
         {"inventory", update_inv},
-        {NULL, NULL}  // End marker
-    };
+        {NULL, NULL}};
 
     for (int i = 0; token_funcs[i].token != NULL; i++) {
         if (!strcmp(token, token_funcs[i].token)) {
             return token_funcs[i].func(game, token, ptr);
         }
     }
-    
     return 84;
 }

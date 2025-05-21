@@ -104,6 +104,9 @@ void init_game_texture(game_t *game)
 
 static void init_level_info(game_t *game)
 {
+    float x;
+    float y;
+
     game->info_level.what_block_looking.material = 0;
     game->info_level.what_block_looking.pos = (sfVector2f){0, 0};
     game->info_level.is_player_is_in_sp_room = STANDARD;
@@ -111,8 +114,8 @@ static void init_level_info(game_t *game)
     game->info_level.enemies = NULL;
     create_enemy(BACTERIA, game, 0, (sfVector2f) {16158, 16101});
     for (int i = 0; i < 5; ++i) {
-        float x = 13000 + (rand() % 8000);
-        float y = 13000 + (rand() % 8000);
+        x = 13000 + (rand() % 8000);
+        y = 13000 + (rand() % 8000);
         create_enemy(TUNG_SAHUR, game, 0, (sfVector2f){x, y});
     }
 }

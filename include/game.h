@@ -636,6 +636,13 @@ typedef struct fc_params_s {
     float ty;
 } fc_params_t;
 
+typedef int (*update_func_t)(game_t *, char *, char **);
+
+typedef struct {
+    const char *token;
+    update_func_t func;
+} token_func_pair_t;
+
 void *my_malloc(size_t size);
 void free_all(void);
 void my_free(void *ptr);
@@ -726,6 +733,7 @@ void quit_game(game_t *game);
 int which_settings_menu(game_t *game);
 void update_sound(game_t *game);
 void update_all_screen_msg_positions(game_t *game);
+void update_timer(game_t *game);
 
 // Step 05 - Check_if_event_finished
 void check_event_list(game_t *game);

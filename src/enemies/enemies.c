@@ -71,7 +71,8 @@ void create_bullet(game_t *game, sfVector2f pos)
     bullet->scale = (sfVector2f) {4, 4};
     bullet->sprite = sfSprite_create();
     bullet->nb_frames = 8;
-    bullet->target_position = VECT {cos(game->player->angle), sin(game->player->angle)};
+    bullet->target_position = VECT {cos(game->player->angle),
+        sin(game->player->angle)};
     bullet->type = ENTITY_BULLET;
     sfSprite_setScale(bullet->sprite, bullet->scale);
     sfSprite_setTexture(bullet->sprite, bullet->texture, sfTrue);

@@ -9,8 +9,7 @@
 
 static void print_all_inv(FILE *fd, game_t *game)
 {
-    for (int i = 0; i < MAX_INVENTORY_ITEMS; i++)
-    {
+    for (int i = 0; i < MAX_INVENTORY_ITEMS; i++) {
         fprintf(fd, "%d", game->ui.inventory_ui.ui_items[i].id);
         if (i != MAX_INVENTORY_ITEMS - 1) {
             fprintf(fd, ";");
