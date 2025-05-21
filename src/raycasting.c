@@ -45,6 +45,20 @@ static void init_dda_params(player_t *player, float *ray_dir,
     check_ray1(params, ray_dir, player);
 }
 
+static void get_side(dda_params_t *params, int *side,
+    room_manager_t *room_manager)
+{
+    if (params->side_dist_x < params->side_dist_y) {
+        params->side_dist_x += params->delta_dist_x;
+        params->map_x += params->step_x;
+        *side = 0;
+    } else {
+        params->side_dist_y += params->delta_dist_y;
+        params->map_y += params->step_y;
+        *side = 1;
+    }
+}
+
 static int perform_dda(room_manager_t *room_manager, dda_params_t *params,
     int *side, game_t *game)
 {
@@ -52,15 +66,7 @@ static int perform_dda(room_manager_t *room_manager, dda_params_t *params,
     int material_type = 0;
 
     while (hit == 0) {
-        if (params->side_dist_x < params->side_dist_y) {
-            params->side_dist_x += params->delta_dist_x;
-            params->map_x += params->step_x;
-            *side = 0;
-        } else {
-            params->side_dist_y += params->delta_dist_y;
-            params->map_y += params->step_y;
-            *side = 1;
-        }
+        get_side(params, side, room_manager);
         hit = is_wall(room_manager, params->map_x * TILE_SIZE,
             params->map_y * TILE_SIZE, game);
         if (hit) {
@@ -96,8 +102,6 @@ float calculate_wall_distance(dda_params_t params, ray_info_t *ray_info,
         ray_info->hit_point.y = player->y + ray_dir[1] * distance;
         params.wall_x = fmodf(ray_info->hit_point.x, TILE_SIZE);
     }
-    ray_info->map_x = params.map_x;
-    ray_info->map_y = params.map_y;
     return distance * cos(ray_angle - player->angle);
 }
 
@@ -113,6 +117,8 @@ float cast_single_ray(game_t *game, float ray_angle,
     init_dda_params(player, ray_dir, &params);
     *material = perform_dda(game->room_manager, &params,
         &ray_info->side, game);
+    ray_info->map_x = params.map_x;
+    ray_info->map_y = params.map_y;
     return calculate_wall_distance(params, ray_info, player, ray_angle);
 }
 

@@ -48,6 +48,18 @@ static void init_game_from_load(game_t *game, char *line)
     associate_value(token, game, &tkn_ptr);
 }
 
+static int get_wrong_player(game_t *game)
+{
+    if (game->player->x == -1)
+        return 1;
+    if (game->player->y == -1)
+        return 1;
+    if (game->player->angle == -1)
+        return 1;
+    if (game->narrative.chapter == -1)
+        return 1;
+}
+
 static int wrong_file(game_t *game)
 {
     if (game->settings.mouse_sensitivity == -1)
@@ -62,13 +74,7 @@ static int wrong_file(game_t *game)
         return 1;
     if (game->game_variable.sanity == -1)
         return 1;
-    if (game->player->x == -1)
-        return 1;
-    if (game->player->y == -1)
-        return 1;
-    if (game->player->angle == -1)
-        return 1;
-    if (game->narrative.chapter == -1)
+    if (get_wrong_player(game))
         return 1;
     return 0;
 }

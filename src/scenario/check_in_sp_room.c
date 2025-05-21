@@ -52,7 +52,8 @@ static void check_third_place(game_t *game)
         EVENT_SUPPR_BLOCK);
         create_and_add_event(game,
         (void *)"New objectif : Enter in the elevator", 0.0f, EVENT_MESSAGE);
-        sfText_setString(game->ui.pause_menu_ui.objective_ui.objective_text, "Enter in the elevator");
+        sfText_setString(game->ui.pause_menu_ui.objective_ui.objective_text,
+            "Enter in the elevator");
         game->narrative.chapter = 4;
     }
     }

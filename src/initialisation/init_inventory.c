@@ -43,7 +43,6 @@ void fill_each_item(game_t *game, int i, inv_params_t p)
     sfText_setPosition(inv->all_inv[i].text, (sfVector2f){
         x + (p.slot_size - textBounds.width) / 2,
         y + (p.slot_size - textBounds.height) / 2 - textBounds.top / 2});
-    inv->ui_items[i].id = -1;
 }
 
 void init_all_rect(game_t *game, sfVector2u window_size)
@@ -70,6 +69,18 @@ void init_all_rect(game_t *game, sfVector2u window_size)
             slot_size, grid_width * 0.02f, slot_gap_v});
 }
 
+static void fill_item(game_t *game)
+{
+    for (int i = 0; i < MAX_INVENTORY_ITEMS; i++) {
+        if (game->ui.inventory_ui.ui_items[i].id == 1) {
+            add_item_at(game, BOOK, i);
+        }
+        if (game->ui.inventory_ui.ui_items[i].id == 2) {
+            add_item_at(game, KNIFE, i);
+        }
+    }
+}
+
 void init_inventory_menu(game_t *game)
 {
     inventory_ui_t *inv = &game->ui.inventory_ui;
@@ -79,7 +90,7 @@ void init_inventory_menu(game_t *game)
     float panel_x = (window_size.x - panel_width) / 2.0f;
     float panel_y = (window_size.y - panel_height) / 2.0f;
 
-    inv->selected_id = 0;
+    inv->selected_id = -1;
     inv->panel = sfRectangleShape_create();
     sfRectangleShape_setPosition(inv->panel, (sfVector2f){panel_x, panel_y});
     sfRectangleShape_setSize(inv->panel,
@@ -90,5 +101,6 @@ void init_inventory_menu(game_t *game)
     sfRectangleShape_setOutlineColor(inv->panel,
         sfColor_fromRGBA(80, 80, 100, 255));
     init_all_rect(game, window_size);
+    fill_item(game);
     inv->is_visible = false;
 }

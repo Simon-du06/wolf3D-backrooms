@@ -7,14 +7,19 @@
 
 #include "game.h"
 
+static int is_pause(game_t *game, sfMusic *music)
+{
+    return (game->is_in_pause == false &&
+        sfMusic_getStatus(music) == sfPaused);
+}
+
 void update_sound(game_t *game)
 {
     sfMusic_setVolume(game->sound_effects.main_music,
-        game->settings.music_volume);
+    game->settings.music_volume);
     sfMusic_setVolume(game->sound_effects.hotel_room,
-        game->settings.music_volume);
-    sfMusic_setVolume(game->sound_effects.click,
-        game->settings.sfx_volume);
+    game->settings.music_volume);
+    sfMusic_setVolume(game->sound_effects.click, game->settings.sfx_volume);
     sfMusic_setVolume(game->sound_effects.elevator, game->settings.sfx_volume);
     sfMusic_setVolume(game->sound_effects.gunshot, game->settings.sfx_volume);
     if (game->is_in_pause == true) {
@@ -22,13 +27,10 @@ void update_sound(game_t *game)
         sfMusic_pause(game->sound_effects.hotel_room);
         sfMusic_pause(game->sound_effects.pool_room);
     }
-    if (game->is_in_pause == false &&
-        sfMusic_getStatus(game->sound_effects.main_music) == sfPaused)
+    if (is_pause(game, game->sound_effects.main_music))
         sfMusic_play(game->sound_effects.main_music);
-    if (game->is_in_pause == false &&
-        sfMusic_getStatus(game->sound_effects.hotel_room) == sfPaused)
+    if (is_pause(game, game->sound_effects.hotel_room))
         sfMusic_play(game->sound_effects.hotel_room);
-    if (game->is_in_pause == false && sfMusic_getStatus(
-        game->sound_effects.pool_room) == sfPaused)
+    if (is_pause(game, game->sound_effects.pool_room))
         sfMusic_play(game->sound_effects.pool_room);
 }

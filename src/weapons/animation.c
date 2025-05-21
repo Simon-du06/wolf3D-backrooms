@@ -18,7 +18,8 @@ void move_rect(sfIntRect *rect, int nb_frames)
 
 void draw_weapon(game_t *game, weapon_t *weapon)
 {
-    if (game->is_attacking && is_clock_good(&game->game_variable.weapons_clock, 0.05)) {
+    if (game->is_attacking &&
+        is_clock_good(&game->game_variable.weapons_clock, 0.05)) {
         move_rect(&weapon->rect, weapon->nb_frames);
         sfSprite_setTextureRect(weapon->sprite, weapon->rect);
         if (weapon->rect.left == 0) {
@@ -55,8 +56,10 @@ void update_score(game_t *game)
 {
     game->game_variable.score += 1;
     if (game->narrative.chapter == 5) {
-        snprintf(game->narrative.objectif, 64, "Kill %d/20 Thung Thung Sahur", game->game_variable.score);
-        sfText_setString(game->ui.pause_menu_ui.objective_ui.objective_text, game->narrative.objectif);
+        snprintf(game->narrative.objectif, 64,
+            "Kill %d/20 Thung Thung Sahur", game->game_variable.score);
+        sfText_setString(game->ui.pause_menu_ui.objective_ui.objective_text,
+            game->narrative.objectif);
     }
 }
 

@@ -106,6 +106,28 @@ static void delete_block(game_t *game, int *data)
     free(data);
 }
 
+static void new_switch(game_t *game)
+{
+    switch (game->events_manager->type) {
+    case EVENT_PLAY_SOUND:
+        sfMusic_play((sfMusic *)game->events_manager->data);
+        break;
+    case EVENT_SCREEN_SHAKE:
+        screen_shake_event(game, (float *)game->events_manager->data);
+        break;
+    case EVENT_SUPPR_BLOCK:
+        delete_block(game, (int *)game->events_manager->data);
+        break;
+    case EVENT_DEL_ENEMY:
+        delete_enemy(game, (sfVector2f *)game->events_manager->data);
+        break;
+    case EVENT_ADD_ITEM:
+        add_item_to_inv(game, (which_item_t)game->events_manager->data);
+        break;
+    default:
+    }
+}
+
 static void do_event(game_t *game)
 {
     switch (game->events_manager->type) {
@@ -118,17 +140,8 @@ static void do_event(game_t *game)
     case EVENT_TRANSITION:
         new_transition(game, (int)game->events_manager->data);
         break;
-    case EVENT_PLAY_SOUND:
-        sfMusic_play((sfMusic *)game->events_manager->data);
-        break;
-    case EVENT_SCREEN_SHAKE:
-        screen_shake_event(game, (float *)game->events_manager->data);
-        break;
-    case EVENT_SUPPR_BLOCK:
-        delete_block(game, (int *)game->events_manager->data);
-    case EVENT_DEL_ENEMY:
-        delete_enemy(game, (sfVector2f *)game->events_manager->data);
     default:
+        new_switch(game);
     }
 }
 

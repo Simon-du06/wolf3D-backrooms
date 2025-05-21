@@ -157,11 +157,33 @@ static void update_sprite(game_t *game, enemy_t *e)
     sfSprite_setTextureRect(e->sprite, e->rect);
 }
 
+static int is_enemy_near(game_t *game, enemy_t *e)
+{
+    if ((game->player->x - 10 < e->position.x &&
+    game->player->x + 10 > e->position.x) &&
+    (game->player->y - 10 < e->position.y &&
+    game->player->y + 10 > e->position.y)) {
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
+static void check_if_degat(game_t *game, enemy_t *e)
+{
+    if (is_enemy_near(game, e) &&
+    is_clock_good(&game->game_variable.degat_clock, 0.5f)) {
+        if (game->game_variable.health != 0 && e->type != ENTITY_BULLET)
+            game->game_variable.health -= 10;
+    }
+}
+
 void draw_enemy(game_t *game, float ray_angle, float wall_dist)
 {
     if (game == NULL || game->info_level.enemies == NULL)
         return;
     for (enemy_t *e = game->info_level.enemies; e; e = e->next) {
+        check_if_degat(game, e);
         if (e->type == ENTITY_BULLET) {
             update_bullet(game, e);
             continue;
