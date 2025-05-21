@@ -23,7 +23,7 @@ void check_click(game_t *game, sfEvent *event)
     if (click_on_button(game))
         return;
     if (game->level != REAL_WORLD && !game->is_in_pause 
-    && game->ui.inventory_ui.selected_id > 2)
+    && game->ui.inventory_ui.selected_id > BOOK)
         game->is_attacking = true;
 }
 
