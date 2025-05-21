@@ -60,7 +60,11 @@ void update_score(game_t *game)
     }
 }
 
-void launch_animation(weapon_t *weapon, which_item_t type)
+void update_timer(game_t *game)
 {
-    move_rect(&weapon->rect, weapon->nb_frames);
+    char timer[32];
+
+    game->game_variable.seconds += 1;
+    snprintf(timer, sizeof(timer), "Time: %d", game->game_variable.seconds);
+    create_screen_msg(game, timer, 0.999f);
 }

@@ -34,6 +34,8 @@ void analyse_events(sfRenderWindow *window, sfEvent *event, game_t *game)
         if (event->type == sfEvtClosed)
             sfRenderWindow_close(window);
     }
+    if (is_clock_good(&game->game_variable.timer_clock, 1.0))
+        update_timer(game);
     if (sfKeyboard_isKeyPressed(sfKeyEscape)
         && is_clock_good(&game->game_variable.escape_clock, 0.5)) {
         start_pause_menu(game);

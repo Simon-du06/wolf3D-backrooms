@@ -42,6 +42,7 @@ static void create_clock(game_t *game)
     game->game_variable.sprite_clock = sfClock_create();
     game->game_variable.flashlight_clock = sfClock_create();
     game->game_variable.weapons_clock = sfClock_create();
+    game->game_variable.timer_clock = sfClock_create();
     game->screen_shake.shake_clock = sfClock_create();
 }
 
@@ -56,6 +57,7 @@ void init_game_variable(game_t *game)
         game->game_variable.size_window.y, "wolf3d");
     game->game_variable.event = (sfEvent){0};
     game->game_variable.score = 0;
+    game->game_variable.seconds = 0;
     game->transition.is_in_transition = false;
     game->transition.delay = 0.0f;
     game->transition.alpha = 0;
