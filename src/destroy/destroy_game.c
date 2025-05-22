@@ -74,6 +74,22 @@ static void destroy_clock(game_t *game)
     sfClock_destroy(game->screen_shake.shake_clock);
 }
 
+static void destroy_narrative(game_t *game)
+{
+    narrative_event_t *current = game->narrative.quest;
+    narrative_event_t *next;
+
+    if (game->narrative.current_chapter)
+        free(game->narrative.current_chapter);
+    if (game->narrative.objectif)
+        free(game->narrative.objectif);
+    while (current) {
+        next = current->next;
+        free(current);
+        current = next;
+    }
+}
+
 void destroy_game(game_t *game)
 {
     if (!game)
@@ -82,6 +98,7 @@ void destroy_game(game_t *game)
     destroy_all_ui_menus(game);
     destroy_screen_msgs(game);
     destroy_sprite(game);
+    destroy_narrative(game);
     destroy_textures(game);
     destroy_music(game);
     destroy_clock(game);

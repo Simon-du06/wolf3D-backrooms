@@ -43,11 +43,13 @@ static void init_chapter_text(objective_ui_t *obj_ui,
 static void init_obj_label(objective_ui_t *obj_ui,
     panel_info_t *info, float label_y)
 {
-    sfFloatRect label_bounds = sfText_getLocalBounds(obj_ui->objective_label);
-    float label_x = (info->x / 2) + (info->width - label_bounds.width) / 2.0f
-        - label_bounds.left;
+    sfFloatRect label_bounds;
+    float label_x;
 
     init_text(&obj_ui->objective_label, "CURRENT OBJECTIVE:", info->font);
+    label_bounds = sfText_getLocalBounds(obj_ui->objective_label);
+    label_x = (info->x / 2) + (info->width - label_bounds.width) / 2.0f
+        - label_bounds.left;
     sfText_setCharacterSize(obj_ui->objective_label, info->title_size * 0.7f);
     sfText_setPosition(obj_ui->objective_label,
         (sfVector2f){label_x, label_y});

@@ -14,6 +14,7 @@ int main(int ac, char **av)
     srand(time(NULL));
     if (!game)
         return 84;
+    fflush(stdin);
     while (sfRenderWindow_isOpen(game->game_variable.window)) {
         analyse_events(game->game_variable.window,
             &game->game_variable.event, game);
