@@ -2,6 +2,10 @@ uniform vec2 iResolution;
 uniform bool is_on;
 uniform float iTime;
 
+float hash(vec2 p){
+    return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
 bool shouldFlickerOff(float time) {
     return mod(time, 45.0) < 0.1 || (sin(time * 2.7) > 0.97 && sin(time * 7.3) > 0.97);
 }
@@ -40,8 +44,8 @@ float calculateFlicker(float time) {
 
 vec3 brightnessToColor(float brightness) {
     float redValue = brightness * 1.0;
-    float greenValue = brightness * 0.98;
-    float blueValue = brightness * 0.8;
+    float greenValue = brightness * 1.0;
+    float blueValue = brightness * 1.0;
     
     return vec3(redValue, greenValue, blueValue);
 }
@@ -57,11 +61,12 @@ vec3 on(vec2 iResolution, vec2 fragCoord, float time) {
 }
 
 vec3 off(vec2 fragCoord) {
-    return vec3(0.1, 0.1, 0.14);
+    return vec3(0.1, 0.1, 0.14) * 2.0;
 }
 
 void main() {
     vec2 fragCoord = gl_FragCoord.xy;
+    vec2 uv = fragCoord/iResolution.xy;
     vec3 color = vec3(0.0);
 
     if (!is_on) {
@@ -73,5 +78,7 @@ void main() {
             color = on(iResolution, fragCoord, iTime) + off(fragCoord);
         }
     }
-    gl_FragColor = vec4(color, 1.0);
+    uv = floor(uv * 500.0) / 500.0;
+    color.yz = color.yz - hash(uv+0.1) / pow(1.0, 1.5);
+    gl_FragColor = vec4(color * 1.2, 1.0);
 }
