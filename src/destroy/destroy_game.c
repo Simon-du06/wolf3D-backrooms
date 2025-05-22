@@ -15,7 +15,6 @@ void destroy_sprite(game_t *game)
     while (current) {
         tmp = current;
         sfSprite_destroy(current->sprite);
-        sfTexture_destroy(current->texture);
         current = current->next;
         free(tmp);
     }
@@ -55,6 +54,9 @@ static void destroy_textures(game_t *game)
     sfTexture_destroy(text.elevator);
     sfTexture_destroy(text.hotel_wall_2);
     sfTexture_destroy(text.bookshelve);
+    sfTexture_destroy(game->bacteria_texture);
+    sfTexture_destroy(game->tung_sahur_texture);
+    sfTexture_destroy(game->bullet_texture);
 }
 
 static void destroy_clock(game_t *game)
