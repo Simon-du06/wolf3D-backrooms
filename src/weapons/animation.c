@@ -60,7 +60,7 @@ void create_knife(game_t *game)
     sfSprite_setTextureRect(knife.sprite, knife.rect);
     sfSprite_setOrigin(knife.sprite, VECT {knife.rect.width / 2.0f,
     knife.rect.height});
-    game->ui.gun = knife;
+    game->ui.knife = knife;
 }
 
 void create_gun(game_t *game)

@@ -58,6 +58,7 @@ static int get_wrong_player(game_t *game)
         return 1;
     if (game->narrative.chapter == -1)
         return 1;
+    return 0;
 }
 
 static int wrong_file(game_t *game)
