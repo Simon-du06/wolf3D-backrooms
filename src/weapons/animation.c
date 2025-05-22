@@ -18,10 +18,10 @@ void move_rect(sfIntRect *rect, int nb_frames)
 
 static void animate_gun(game_t *game, weapon_t *weapon)
 {
-    if (weapon->type == GUN && weapon->rect.left == weapon->rect.width * 2) {
-        create_enemy(ENTITY_BULLET, game, 0.0f,
-            VECT {game->player->x, game->player->y});
+    if (weapon->type == GUN && weapon->rect.left == 0) {
         sfMusic_play(game->sound_effects.gunshot);
+        create_enemy(ENTITY_BULLET, game, 0.0f,
+        VECT {game->player->x, game->player->y});
     }
 }
 
