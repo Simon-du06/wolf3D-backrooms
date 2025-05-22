@@ -470,6 +470,7 @@ typedef struct {
     sfSprite *healbar_sprite;
     sfRectangleShape *rect_heal;
     sfVector2f og_size;
+    sfText *timer;
 } player_ui_t;
 
 typedef struct {
