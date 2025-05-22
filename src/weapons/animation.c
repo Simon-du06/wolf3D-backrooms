@@ -85,8 +85,10 @@ void create_gun(game_t *game)
     game->ui.gun = gun;
 }
 
-void update_score(game_t *game)
+void update_score(game_t *game, enemy_t *e)
 {
+    if (e->type != TUNG_SAHUR)
+        return;
     game->game_variable.score += 1;
     if (game->narrative.chapter == 5) {
         snprintf(game->narrative.objectif, 64,

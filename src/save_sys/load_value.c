@@ -104,7 +104,7 @@ static int update_chapter(game_t *game, char *token, char **ptr)
     if (!value)
         return 84;
     game->narrative.chapter = atoi(value);
-    if (game->narrative.chapter > 5
+    if (game->narrative.chapter > 6
         || game->narrative.chapter < 0) {
         game->narrative.chapter = -1;
         return 0;
@@ -127,6 +127,16 @@ static int update_inv(game_t *game, char *token, char **ptr)
     return 0;
 }
 
+static int parse_score(game_t *game, char *token, char **ptr)
+{
+    char *value = __strtok_r(NULL, ";", ptr);
+
+    if (!value)
+        return 84;
+    game->game_variable.score = atoi(value);
+    return 0;
+}
+
 int associate_value(char *token, game_t *game, char **ptr)
 {
     token_func_pair_t token_funcs[] = {
@@ -141,6 +151,7 @@ int associate_value(char *token, game_t *game, char **ptr)
         {"angle", update_angle},
         {"chapter", update_chapter},
         {"inventory", update_inv},
+        {"score", parse_score},
         {NULL, NULL}};
 
     for (int i = 0; token_funcs[i].token != NULL; i++) {

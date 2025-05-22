@@ -57,7 +57,6 @@ void init_game_variable(game_t *game)
     game->game_variable.window = init_window(game->game_variable.size_window.x,
         game->game_variable.size_window.y, "wolf3d");
     game->game_variable.event = (sfEvent){0};
-    game->game_variable.score = 0;
     game->game_variable.seconds = 0;
     game->transition.is_in_transition = false;
     game->transition.delay = 0.0f;

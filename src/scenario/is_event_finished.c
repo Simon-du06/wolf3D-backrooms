@@ -109,6 +109,7 @@ int is_event_5_is_finished(void *t)
         "The Pool Rooms.");
     sfText_setString(game->ui.pause_menu_ui.objective_ui.objective_text,
         "Kill 20 thung thung");
+    add_item_at(game, GUN, 2);
     return 1;
     }
     return 0;

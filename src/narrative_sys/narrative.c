@@ -42,20 +42,12 @@ void update_real_world(game_t *game)
 
 void update_scenario(game_t *game)
 {
-    switch (game->level) {
-        case REAL_WORLD:
-            update_real_world(game);
-            break;
-        case LEVEL_1:
-            update_level_1(game);
-            break;
-        case POOL_ROOMS:
-            update_pool_rooms(game);
-            break;
-        case RUN_LEVEL:
-            update_run_level(game);
-            break;
-        default:
-            break;
+    int value;
+
+    if (game->narrative.quest != NULL) {
+        value = game->narrative.quest->is_event_finished((void *)game);
+        if (value) {
+            game->narrative.quest = game->narrative.quest->next;
+        }
     }
 }

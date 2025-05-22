@@ -86,6 +86,17 @@ static void sixth_quest(game_t *game)
     add_node_at_end(&game->narrative.quest, quest);
 }
 
+static void seventh_quest(game_t *game)
+{
+    narrative_event_t *quest = malloc(sizeof(narrative_event_t));
+
+    quest->type = FIND_THE_ENGRENAGE_POOL;
+    quest->data = NULL;
+    quest->is_event_finished = is_event_7_is_finished;
+    quest->next = NULL;
+    add_node_at_end(&game->narrative.quest, quest);
+}
+
 void add_quest_to_narrative(game_t *game, int quest_id)
 {
     switch (quest_id) {
@@ -106,6 +117,9 @@ void add_quest_to_narrative(game_t *game, int quest_id)
         break;
     case 4:
         sixth_quest(game);
+        break;
+    case 5:
+        seventh_quest(game);
         break;
     }
 }

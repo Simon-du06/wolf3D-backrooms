@@ -336,7 +336,7 @@ bool is_visible(game_t *game, enemy_t *e)
     if (dist_to_enemy <= 30 && game->is_attacking) {
         create_and_add_event(game, (void *)&e->position, 0.0f,
         EVENT_DEL_ENEMY);
-        update_score(game);
+        update_score(game, e);
     }
     if (dist_to_enemy < dist_to_wall) {
         sfSprite_setScale(e->sprite,

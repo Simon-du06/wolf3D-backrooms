@@ -29,7 +29,7 @@
 
     #define PROJECTION_HEIGHT 1080.0f
     #define PROJECTION_DIST 1080.0f
-    #define MAX_QUESTS 6
+    #define MAX_QUESTS 7
     #define WINDOW_X 800
     #define WINDOW_Y 600
     #define TILE_SIZE 16
@@ -750,6 +750,7 @@ int is_event_3_is_finished(void *game);
 int is_event_4_is_finished(void *game);
 int is_event_5_is_finished(void *game);
 int is_event_6_is_finished(void *game);
+int is_event_7_is_finished(void *t);
 int *get_if_inspected(void);
 void screen_shake_event(game_t *game, float *params);
 void update_volume_values(game_t *game);
@@ -808,7 +809,7 @@ void move_all_enemies(game_t *game);
 void create_knife(game_t *game);
 void create_gun(game_t *game);
 void draw_weapon(game_t *game, weapon_t *weapon, float delay);
-void update_score(game_t *game);
+void update_score(game_t *game, enemy_t *e);
 
 void stop_or_resume_clock(game_t *game, int stop_or_resume);
 

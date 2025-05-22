@@ -19,6 +19,7 @@ int basic_init(game_t *game)
     game->player->y = 100;
     game->player->angle = 0.0f;
     game->narrative.chapter = 0;
+    game->game_variable.score = 0;
     return 0;
 }
 
@@ -34,6 +35,7 @@ void base_init(game_t *game)
     game->player->y = -1;
     game->player->angle = -1.0f;
     game->narrative.chapter = -1;
+    game->game_variable.score = -1;
     for (int i = 0; i < MAX_INVENTORY_ITEMS; i++) {
         game->ui.inventory_ui.ui_items[i].id = -1;
     }
@@ -57,6 +59,8 @@ static int get_wrong_player(game_t *game)
     if (game->player->angle == -1)
         return 1;
     if (game->narrative.chapter == -1)
+        return 1;
+    if (game->game_variable.score == -1)
         return 1;
     return 0;
 }
