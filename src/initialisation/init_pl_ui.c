@@ -41,6 +41,7 @@ void init_pl_ui(game_t *game)
         window_size.y - bar_height - window_size.y * 0.08f};
 
     init_healthbar(game, bar_height, bar_width, pos);
+    game->ui.pl_ui.timer = sfText_create();
     create_knife(game);
     create_gun(game);
 }

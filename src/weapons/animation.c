@@ -99,9 +99,12 @@ void update_score(game_t *game)
 void update_timer(game_t *game)
 {
     char timer[32];
+    sfFloatRect bounds = sfText_getLocalBounds(game->ui.pl_ui.timer);
 
     game->game_variable.seconds += 1;
     snprintf(timer, sizeof(timer), "Time: %d", game->game_variable.seconds);
-    // TODO change dunction:
-    create_screen_msg(game, timer, 0.999f);
+    sfText_setFont(game->ui.pl_ui.timer, game->ui.font);
+    sfText_setPosition(game->ui.pl_ui.timer,
+        VECT {game->game_variable.size_window.x - bounds.width - 10, 0});
+    sfText_setString(game->ui.pl_ui.timer, timer);
 }

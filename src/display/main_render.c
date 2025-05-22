@@ -26,6 +26,7 @@ void render_level(game_t *game)
     render_screen_msg(game);
     if (game->is_in_pause == true) {
         render_pause_menu(game);
+        sfClock_restart(game->game_variable.timer_clock);
     }
 }
 
@@ -78,6 +79,8 @@ static void render_pl_ui(game_t *game)
         game->ui.pl_ui.rect_heal, NULL);
     sfRenderWindow_drawSprite(game->game_variable.window,
         game->ui.pl_ui.healbar_sprite, NULL);
+    sfRenderWindow_drawText(game->game_variable.window,
+        game->ui.pl_ui.timer, NULL);
     if (game->ui.inventory_ui.is_visible)
         render_inv(game);
 }
