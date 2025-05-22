@@ -1,6 +1,7 @@
 uniform vec2 iResolution;
 uniform bool is_on;
 uniform float iTime;
+uniform int life;
 
 float hash(vec2 p){
     return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
@@ -79,6 +80,6 @@ void main() {
         }
     }
     uv = floor(uv * 500.0) / 500.0;
-    color.yz = color.yz - hash(uv+0.1) / pow(1.0, 1.5);
+    color.yz = color.yz - hash(uv + 0.1) * (pow(1.0/(float(life) * 0.075), 1.0) - 0.1);
     gl_FragColor = vec4(color * 1.2, 1.0);
 }

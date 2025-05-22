@@ -59,6 +59,8 @@ static sfVertexArray *prepare_flashlight(game_t *game)
     sfShader_setFloatUniform(game->flashlightShader, "iTime",
         sfClock_getElapsedTime(
             game->game_variable.flashlight_clock).microseconds / 5000000.0f);
+    sfShader_setIntUniform(game->flashlightShader,
+        "life", game->game_variable.health);
     return flashlight;
 }
 
