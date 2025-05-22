@@ -70,14 +70,14 @@ static void add_gun(game_t *game, int i)
     game->ui.inventory_ui.ui_items[i].id = 3;
     game->ui.inventory_ui.ui_items[i].texture = sfTexture_createFromFile(
         "./assets/sprites/pistol.png", NULL);
-    
     game->ui.inventory_ui.ui_items[i].icon = sfSprite_create();
     sfSprite_setTexture(game->ui.inventory_ui.ui_items[i].icon,
         game->ui.inventory_ui.ui_items[i].texture, sfTrue);
     sfSprite_setTextureRect(game->ui.inventory_ui.ui_items[i].icon,
         (sfIntRect) {555, 0, 60, 60});
     scale = setting_scale(game, i);
-    sfSprite_setScale(game->ui.inventory_ui.ui_items[i].icon, VECT {scale * 11, scale * 11});
+    sfSprite_setScale(game->ui.inventory_ui.ui_items[i].icon,
+        VECT {scale * 11, scale * 11});
     setting_pos(game, i);
 }
 
