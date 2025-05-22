@@ -16,19 +16,26 @@ void move_rect(sfIntRect *rect, int nb_frames)
         rect->left = 0;
 }
 
+static void animate_gun(game_t *game, weapon_t *weapon)
+{
+    if (weapon->type == GUN && weapon->rect.left == weapon->rect.width * 2) {
+        create_enemy(ENTITY_BULLET, game, 0.0f,
+            VECT {game->player->x, game->player->y});
+        sfMusic_play(game->sound_effects.gunshot);
+    }
+}
+
 void draw_weapon(game_t *game, weapon_t *weapon, float delay)
 {
     if (game->is_attacking &&
     is_clock_good(&game->game_variable.weapons_clock, delay)) {
         move_rect(&weapon->rect, weapon->nb_frames);
         sfSprite_setTextureRect(weapon->sprite, weapon->rect);
+        animate_gun(game, weapon);
         if (weapon->rect.left == 0) {
             move_rect(&weapon->rect, weapon->nb_frames);
             game->is_attacking = false;
         }
-        create_enemy(ENTITY_BULLET, game, 0.0f,
-            VECT {game->player->x, game->player->y});
-        sfMusic_play(game->sound_effects.gunshot);
     }
     sfRenderWindow_drawSprite(game->game_variable.window,
         weapon->sprite, NULL);
@@ -46,6 +53,7 @@ void create_knife(game_t *game)
     knife.scale = (sfVector2f) {0.6, 0.6};
     knife.sprite = sfSprite_create();
     knife.nb_frames = 4;
+    knife.type = KNIFE;
     sfSprite_setPosition(knife.sprite, knife.position);
     sfSprite_setScale(knife.sprite, knife.scale);
     sfSprite_setTexture(knife.sprite, knife.texture, sfTrue);
@@ -67,6 +75,7 @@ void create_gun(game_t *game)
     gun.scale = (sfVector2f) {2, 2};
     gun.sprite = sfSprite_create();
     gun.nb_frames = 5;
+    gun.type = GUN;
     sfSprite_setPosition(gun.sprite, gun.position);
     sfSprite_setScale(gun.sprite, gun.scale);
     sfSprite_setTexture(gun.sprite, gun.texture, sfTrue);

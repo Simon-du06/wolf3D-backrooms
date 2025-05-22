@@ -365,6 +365,7 @@ typedef struct weapon_s {
     sfVector2f scale;
     sfIntRect rect;
     sfVector2f target_position;
+    which_item_t type;
     int nb_frames;
 } weapon_t;
 
