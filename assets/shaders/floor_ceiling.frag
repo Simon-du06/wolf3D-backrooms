@@ -54,9 +54,9 @@ vec4 sampleTextureForSurface(bool isFloor, vec2 floor)
     );
     
     if (isFloor) {
-        return texture2D(floorTexture, texCoord / floorTexSize);
+        return texture2D(ceilingTexture, texCoord / floorTexSize);
     } else {
-        return texture2D(ceilingTexture, texCoord / ceilingTexSize);
+        return texture2D(floorTexture, texCoord / ceilingTexSize);
     }
 }
 
