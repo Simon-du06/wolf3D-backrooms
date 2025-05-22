@@ -7,6 +7,14 @@
 
 #include "game.h"
 
+void try_move_enemy(game_t *game, enemy_t *enemy, float new_x, float new_y)
+{
+    if (!is_wall(game->room_manager, new_x, enemy->position.y, game))
+        enemy->position.x = new_x;
+    if (!is_wall(game->room_manager, enemy->position.x, new_y, game))
+        enemy->position.y = new_y;
+}
+
 static void move_single_enemy(game_t *game, enemy_t *enemy)
 {
     float dx = game->player->x - enemy->position.x;
@@ -26,6 +34,7 @@ static void move_single_enemy(game_t *game, enemy_t *enemy)
         enemy->position.x = potential_pos.x;
         enemy->position.y = potential_pos.y;
     }
+    try_move_enemy(game, enemy, potential_pos.x, potential_pos.y);
 }
 
 void move_all_enemies(game_t *game)
