@@ -12,8 +12,9 @@ sfRenderWindow *init_window(unsigned int width,
 {
     sfRenderWindow *window;
     sfVideoMode video_mode = (sfVideoMode) {width, height, 32};
+    sfUint32 fullscreen = (width == 1920) ? sfFullscreen : NULL;
 
-    window = sfRenderWindow_create(video_mode, title, sfClose, NULL);
+    window = sfRenderWindow_create(video_mode, title, sfClose | fullscreen, NULL);
     sfRenderWindow_setFramerateLimit(window, 60);
     return window;
 }
