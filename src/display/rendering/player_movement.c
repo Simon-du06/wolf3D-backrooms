@@ -74,7 +74,7 @@ static void handle_rotation(player_t *player, float rotation_speed)
 void update_player(game_t *game, player_t *player)
 {
     int move_speed = 2;
-    float rotation_speed = 0.03;
+    float rotation_speed = 0.03 * game->settings.mouse_sensitivity;
 
     if (game->is_in_pause == true)
         return;

@@ -64,12 +64,9 @@ static void destroy_textures(game_t *game)
     sfTexture_destroy(game->bacteria_texture);
     sfTexture_destroy(game->tung_sahur_texture);
     sfTexture_destroy(game->bullet_texture);
-    if (game->flashlightShader)
-        sfShader_destroy(game->flashlightShader);
-    if (game->floor_ceiling_shader) {
-        sfShader_destroy(game->floor_ceiling_shader);
-        sfRectangleShape_destroy(game->floor_ceiling_rect);
-    }
+    sfShader_destroy(game->flashlightShader);
+    sfShader_destroy(game->floor_ceiling_shader);
+    sfRectangleShape_destroy(game->floor_ceiling_rect);
 }
 
 static void destroy_clock(game_t *game)
