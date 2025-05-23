@@ -112,8 +112,6 @@ static void init_level_info(game_t *game)
     game->info_level.is_player_is_in_sp_room = STANDARD;
     game->level = MAIN_MENU;
     game->info_level.enemies = NULL;
-    create_enemy(BACTERIA, game, 0, (sfVector2f) {15271, 15465});
-    create_enemy(BACTERIA, game, 0, (sfVector2f) {15488, 16014});
 }
 
 void init_enemy_textures(game_t *game)
@@ -135,10 +133,10 @@ static void init_all(game_t *game)
     load(game);
     init_game_variable(game);
     init_game_texture(game);
+    init_enemy_textures(game);
     init_narrative_manager(game);
     init_ui(game);
     update_volume_values(game);
-    init_enemy_textures(game);
     init_level_info(game);
     init_sound(game);
     init_floor_ceiling_shader(game);

@@ -195,3 +195,46 @@ void draw_enemy(game_t *game, float ray_angle, float wall_dist)
         }
     }
 }
+
+static int delete_head_enemy(game_t *game, ennemies_t type)
+{
+    enemy_t *current = game->info_level.enemies;
+
+    if (!current || !type)
+        return 0;
+    if (current->type == type) {
+        game->info_level.enemies = current->next;
+        sfSprite_destroy(current->sprite);
+        free(current);
+        return 1;
+    }
+    return 0;
+}
+
+static void delete_enemy_in_list(game_t *game, ennemies_t type)
+{
+    enemy_t *current = game->info_level.enemies;
+    enemy_t *prev = NULL;
+
+    if (!current || !type)
+        return;
+    prev = current;
+    current = current->next;
+    while (current) {
+        if (current->type == type) {
+            prev->next = current->next;
+            sfSprite_destroy(current->sprite);
+            free(current);
+            return;
+        }
+        prev = current;
+        current = current->next;
+    }
+}
+
+void delete_all_enemy_by(game_t *game, ennemies_t type)
+{
+    if (delete_head_enemy(game, type))
+        return;
+    delete_enemy_in_list(game, type);
+}

@@ -57,7 +57,6 @@ static void check_third_place(game_t *game)
         game->narrative.chapter = 4;
     }
     }
-    free(block_data);
 }
 
 static void check_second_place(game_t *game)

@@ -40,8 +40,8 @@
     #define NB_WALL_TYPES 14
 
     //minimap
-    #define MINIMAP_SIZE 200
-    #define VIEW_RANGE 9
+    #define MINIMAP_SIZE 100
+    #define VIEW_RANGE 7
 
     #define ROOM_PROBAB 7 // higher = less rooms
     #define ROOM_SIZE 16
@@ -810,6 +810,8 @@ void create_knife(game_t *game);
 void create_gun(game_t *game);
 void draw_weapon(game_t *game, weapon_t *weapon, float delay);
 void update_score(game_t *game, enemy_t *e);
+void delete_all_enemy_by(game_t *game, ennemies_t type);
+void create_all_thung(game_t *game);
 
 void stop_or_resume_clock(game_t *game, int stop_or_resume);
 
@@ -836,5 +838,6 @@ void render_wall_convex(sfRenderWindow *window, block_t *block,
 /* Player movement */
 void try_move_player(game_t *game, player_t *player, float new_x, float new_y);
 void update_player(game_t *game, player_t *player);
+void destroy_narrative(game_t *game);
 
 #endif /* _WOLF_ */

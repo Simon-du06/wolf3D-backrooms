@@ -74,7 +74,7 @@ static void destroy_clock(game_t *game)
     sfClock_destroy(game->screen_shake.shake_clock);
 }
 
-static void destroy_narrative(game_t *game)
+void destroy_narrative(game_t *game)
 {
     narrative_event_t *current = game->narrative.quest;
     narrative_event_t *next;

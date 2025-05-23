@@ -46,7 +46,7 @@ void update_scenario(game_t *game)
 
     if (game->narrative.quest != NULL) {
         value = game->narrative.quest->is_event_finished((void *)game);
-        if (value) {
+        if (value && game->narrative.quest) {
             game->narrative.quest = game->narrative.quest->next;
         }
     }

@@ -143,8 +143,10 @@ static void update_obj_label(game_t *game)
     }
     if (game->narrative.chapter >= 5) {
         game->narrative.current_chapter = strdup("The Pool Rooms.");
-        if (game->narrative.chapter == 5)
+        if (game->narrative.chapter == 5) {
+            create_all_thung(game);
             game->narrative.objectif = strdup("Kill 20 Thung Thung Sahur");
+        }
     }
 }
 
@@ -152,6 +154,7 @@ void init_narrative_manager(game_t *game)
 {
     game->events_manager = NULL;
     game->narrative.quest = NULL;
+    game->narrative.objectif = malloc(sizeof(char) * 64);
     update_obj_label(game);
     for (int i = game->narrative.chapter - 1; i < MAX_QUESTS; i++) {
         add_quest_to_narrative(game, i);

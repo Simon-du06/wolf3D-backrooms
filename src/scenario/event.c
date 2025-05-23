@@ -42,6 +42,8 @@ static void change_level_one(game_t *game)
     game->level = LEVEL_1;
     game->player->x = 16179;
     game->player->y = 16132;
+    create_enemy(BACTERIA, game, 0, (sfVector2f) {15271, 15465});
+    create_enemy(BACTERIA, game, 0, (sfVector2f) {15488, 16014});
     sfMusic_play(game->sound_effects.main_music);
     sfMusic_setLoop(game->sound_effects.main_music, sfTrue);
 }
@@ -57,9 +59,23 @@ static void change_real_world(game_t *game)
     sfMusic_setLoop(game->sound_effects.hotel_room, sfTrue);
 }
 
+void create_all_thung(game_t *game)
+{
+    create_enemy(TUNG_SAHUR, game, 0, (sfVector2f) {15956, 16040});
+    create_enemy(TUNG_SAHUR, game, 0, (sfVector2f) {15960, 16090.941406});
+    create_enemy(TUNG_SAHUR, game, 0, (sfVector2f) {15909.580078, 15996.214844});
+    create_enemy(TUNG_SAHUR, game, 0, (sfVector2f) {15709.221680, 15996.578125});
+    create_enemy(TUNG_SAHUR, game, 0, (sfVector2f) {15486.527344, 15912.317383});
+    create_enemy(TUNG_SAHUR, game, 0, (sfVector2f) {15365.431641, 15974.558594});
+    create_enemy(TUNG_SAHUR, game, 0, (sfVector2f) {15463.427734, 16054.176758});
+    create_enemy(TUNG_SAHUR, game, 0, (sfVector2f) {15471.820312, 16091.356445});
+}
+
 static void change_pool_room(game_t *game)
 {
     game->level = POOL_ROOMS;
+    delete_all_enemy_by(game, BACTERIA);
+    create_all_thung(game);
     sfMusic_play(game->sound_effects.pool_room);
     sfMusic_setLoop(game->sound_effects.pool_room, sfTrue);
 }
@@ -107,7 +123,8 @@ static void delete_block(game_t *game, int *data)
     }
     if (which_room == LEVEL_1 || which_room == POOL_ROOMS)
         game->room_manager->elevator[pos.x][pos.y] = which_block;
-    free(data);
+    if (data)
+        free(data);
 }
 
 static void new_switch(game_t *game)
