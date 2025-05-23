@@ -127,25 +127,25 @@ void add_quest_to_narrative(game_t *game, int quest_id)
 static void update_obj_label(game_t *game)
 {
     if (game->narrative.chapter == 0) {
-        game->narrative.current_chapter = strdup("THE HOTEL");
-        game->narrative.objectif = strdup("GO TO THE ELEVATOR");
+        strcpy(game->narrative.current_chapter, "THE HOTEL");
+        strcpy(game->narrative.objectif, "GO TO THE ELEVATOR");
     }
     if (game->narrative.chapter < 5) {
-        game->narrative.current_chapter = strdup("The Backrooms.");
+        strcpy(game->narrative.current_chapter, "The Backrooms.");
         if (game->narrative.chapter == 1)
-            game->narrative.objectif = strdup("Inspect the elevator");
+            strcpy(game->narrative.objectif, "Inspect the elevator");
         if (game->narrative.chapter == 2)
-            game->narrative.objectif = strdup("Find the book");
+            strcpy(game->narrative.objectif, "Find the book");
         if (game->narrative.chapter == 3)
-            game->narrative.objectif = strdup("Get back to the elevator");
+            strcpy(game->narrative.objectif, "Get back to the elevator");
         if (game->narrative.chapter == 4)
-            game->narrative.objectif = strdup("Find the engrenage");
+            strcpy(game->narrative.objectif, "Find the engrenage");
     }
     if (game->narrative.chapter >= 5) {
-        game->narrative.current_chapter = strdup("The Pool Rooms.");
+        strcpy(game->narrative.current_chapter, "The Pool Rooms.");
         if (game->narrative.chapter == 5) {
             create_all_thung(game);
-            game->narrative.objectif = strdup("Kill 20 Thung Thung Sahur");
+            strcpy(game->narrative.objectif, "Kill 20 Thung Thung Sahur");
         }
     }
 }
@@ -154,7 +154,10 @@ void init_narrative_manager(game_t *game)
 {
     game->events_manager = NULL;
     game->narrative.quest = NULL;
-    game->narrative.objectif = malloc(sizeof(char) * 64);
+    game->narrative.objectif = malloc(sizeof(char) * 70);
+    game->narrative.current_chapter = malloc(sizeof(char) * 70);
+    strcpy(game->narrative.objectif, "\0");
+    strcpy(game->narrative.current_chapter, "\0");
     update_obj_label(game);
     for (int i = game->narrative.chapter - 1; i < MAX_QUESTS; i++) {
         add_quest_to_narrative(game, i);

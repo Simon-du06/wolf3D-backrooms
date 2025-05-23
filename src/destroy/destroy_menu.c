@@ -49,8 +49,8 @@ void destroy_pause_menu(game_t *game)
     destroy_button(&pause_ui->objective);
     destroy_button(&pause_ui->settings);
     destroy_button(&pause_ui->quit);
-    sfRectangleShape_destroy(&pause_ui->panel);
-    sfText_destroy(&pause_ui->title);
+    sfRectangleShape_destroy(pause_ui->panel);
+    sfText_destroy(pause_ui->title);
     sfRectangleShape_destroy(obj->panel);
     sfText_destroy(obj->title);
     sfText_destroy(obj->chapter_text);

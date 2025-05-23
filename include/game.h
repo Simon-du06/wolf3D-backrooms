@@ -456,6 +456,8 @@ typedef struct {
 typedef struct {
     pause_menu_option_t selected;
     objective_ui_t objective_ui;
+    sfRectangleShape *panel;
+    sfText *title;
     button_t resume;
     button_t objective;
     button_t settings;

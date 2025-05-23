@@ -85,7 +85,6 @@ static void destroy_clock(game_t *game)
     sfClock_destroy(clock.weapons_clock);
     sfClock_destroy(clock.timer_clock);
     sfClock_destroy(clock.degat_clock);
-    sfClock_destroy(clock.event_clock);
     sfClock_destroy(game->screen_shake.shake_clock);
 }
 
@@ -134,7 +133,8 @@ void destroy_game(game_t *game)
     destroy_textures(game);
     destroy_music(game);
     destroy_clock(game);
-    free(game->player);
+    if (game->player)
+        free(game->player);
     sfFont_destroy(game->ui.font);
     sfRenderWindow_destroy(game->game_variable.window);
     free(game);
