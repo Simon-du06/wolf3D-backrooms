@@ -49,6 +49,8 @@ void destroy_pause_menu(game_t *game)
     destroy_button(&pause_ui->objective);
     destroy_button(&pause_ui->settings);
     destroy_button(&pause_ui->quit);
+    sfRectangleShape_destroy(&pause_ui->panel);
+    sfText_destroy(&pause_ui->title);
     sfRectangleShape_destroy(obj->panel);
     sfText_destroy(obj->title);
     sfText_destroy(obj->chapter_text);
@@ -127,18 +129,18 @@ static void destroy_sensitivity_menu(game_t *game)
 
 static void destroy_inventory_menu(game_t *game)
 {
-    inventory_ui_t *inv = &game->ui.inventory_ui;
-    int i;
-
-    if (inv->panel)
-        sfRectangleShape_destroy(inv->panel);
-    for (i = 0; i < MAX_INVENTORY_ITEMS; i++) {
-        if (inv->ui_items[i].icon)
-            sfSprite_destroy(inv->ui_items[i].icon);
-        if (inv->ui_items[i].texture)
-            sfTexture_destroy(inv->ui_items[i].texture);
-        destroy_button(&inv->all_inv[i]);
+    for (int i = 0; i < MAX_INVENTORY_ITEMS; i++) {
+        if (game->ui.inventory_ui.ui_items[i].icon)
+            sfSprite_destroy(game->ui.inventory_ui.ui_items[i].icon);
+        if (game->ui.inventory_ui.ui_items[i].texture)
+            sfTexture_destroy(game->ui.inventory_ui.ui_items[i].texture);
+        if (game->ui.inventory_ui.all_inv[i].rect)
+            sfRectangleShape_destroy(game->ui.inventory_ui.all_inv[i].rect);
+        if (game->ui.inventory_ui.all_inv[i].text)
+            sfText_destroy(game->ui.inventory_ui.all_inv[i].text);
     }
+    if (game->ui.inventory_ui.panel)
+        sfRectangleShape_destroy(game->ui.inventory_ui.panel);
 }
 
 void destroy_all_ui_menus(game_t *game)

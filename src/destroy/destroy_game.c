@@ -84,8 +84,9 @@ static void destroy_clock(game_t *game)
     sfClock_destroy(clock.flashlight_clock);
     sfClock_destroy(clock.weapons_clock);
     sfClock_destroy(clock.timer_clock);
-    sfClock_destroy(game->screen_shake.shake_clock);
     sfClock_destroy(clock.degat_clock);
+    sfClock_destroy(clock.event_clock);
+    sfClock_destroy(game->screen_shake.shake_clock);
 }
 
 static void destroy_narrative(game_t *game)
@@ -114,26 +115,10 @@ void destroy_pl_ui(game_t *game)
         sfRectangleShape_destroy(game->ui.pl_ui.rect_heal);
     if (game->ui.pl_ui.timer)
         sfText_destroy(game->ui.pl_ui.timer);
-    if (game->ui.knife.sprite)
-        sfSprite_destroy(game->ui.knife.sprite);
-    if (game->ui.gun.sprite)
-        sfSprite_destroy(game->ui.gun.sprite);
-}
-
-static void destroy_inventory_ui(game_t *game)
-{
-    for (int i = 0; i < MAX_INVENTORY_ITEMS; i++) {
-        if (game->ui.inventory_ui.ui_items[i].icon)
-            sfSprite_destroy(game->ui.inventory_ui.ui_items[i].icon);
-        if (game->ui.inventory_ui.ui_items[i].texture)
-            sfTexture_destroy(game->ui.inventory_ui.ui_items[i].texture);
-        if (game->ui.inventory_ui.all_inv[i].rect)
-            sfRectangleShape_destroy(game->ui.inventory_ui.all_inv[i].rect);
-        if (game->ui.inventory_ui.all_inv[i].text)
-            sfText_destroy(game->ui.inventory_ui.all_inv[i].text);
-    }
-    if (game->ui.inventory_ui.panel)
-        sfRectangleShape_destroy(game->ui.inventory_ui.panel);
+    sfSprite_destroy(game->ui.knife.sprite);
+    sfTexture_destroy(game->ui.knife.texture);
+    sfSprite_destroy(game->ui.gun.sprite);
+    sfTexture_destroy(game->ui.gun.texture);
 }
 
 void destroy_game(game_t *game)
@@ -142,7 +127,6 @@ void destroy_game(game_t *game)
         return;
     destroy_room_manager(game->room_manager);
     destroy_all_ui_menus(game);
-    destroy_inventory_ui(game);
     destroy_pl_ui(game);
     destroy_screen_msgs(game);
     destroy_sprite(game);
