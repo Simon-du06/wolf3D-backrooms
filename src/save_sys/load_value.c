@@ -154,9 +154,8 @@ int associate_value(char *token, game_t *game, char **ptr)
         {NULL, NULL}};
 
     for (int i = 0; token_funcs[i].token != NULL; i++) {
-        if (!strcmp(token, token_funcs[i].token)) {
+        if (!strcmp(token, token_funcs[i].token))
             return token_funcs[i].func(game, token, ptr);
-        }
     }
     return 84;
 }
