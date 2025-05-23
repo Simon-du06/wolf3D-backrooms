@@ -22,12 +22,6 @@ static int get_alpha(game_t *game, int which)
     }
 }
 
-static void destroy_transition(game_t *game)
-{
-    game->transition.is_in_transition = false;
-    sfRectangleShape_destroy(game->transition.rect);
-}
-
 void render_transition(game_t *game)
 {
     float delay = game->transition.delay;

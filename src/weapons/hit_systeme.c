@@ -49,8 +49,3 @@ void delete_enemy(game_t *game, sfVector2f *pos)
         return;
     delete_enemy_in_list(game, pos);
 }
-
-void damage_enemy(game_t *game)
-{
-    return;
-}

@@ -11,6 +11,8 @@ static void add_event_shake(game_t *game)
 {
     float *shake_params = malloc(sizeof(float) * 2);
 
+    if (!shake_params)
+        return;
     shake_params[0] = 40.0f;
     shake_params[1] = 1.2f;
     create_and_add_event(game, shake_params, 7.2f, EVENT_SCREEN_SHAKE);

@@ -114,7 +114,6 @@ static int update_chapter(game_t *game, char *token, char **ptr)
 
 static int update_inv(game_t *game, char *token, char **ptr)
 {
-    char *value = NULL;
     int id;
     int i = 0;
 

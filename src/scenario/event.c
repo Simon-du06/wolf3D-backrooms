@@ -142,7 +142,7 @@ static void do_event(game_t *game)
         create_screen_msg(game, (char *)game->events_manager->data, 5.0f);
         break;
     case EVENT_TRANSITION:
-        new_transition(game, (int)game->events_manager->data);
+        new_transition(game, *((int *)game->events_manager->data));
         break;
     default:
         new_switch(game);
