@@ -311,9 +311,6 @@ typedef struct {
 // ─────────────────────────────────────────────────────
 
 typedef struct all_sound_effect {
-    sfMusic *footsteps;
-    sfMusic *sizzling;
-    sfMusic *scream;
     sfMusic *gunshot;
     sfMusic *click;
     sfMusic *main_music;
