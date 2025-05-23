@@ -29,7 +29,7 @@ SRCS	+=	$(wildcard ./src/enemies/*.c)
 
 OBJS	=	$(SRCS:.c=.o)
 
-CFLAGS  =	-Wall -Wextra -Wno-unused -lcsfml-graphics -lcsfml-window \
+CFLAGS  =	-Wall -Wextra -Wno-unused -Wno-unused-result -lcsfml-graphics -lcsfml-window \
 		-lcsfml-system -lcsfml-audio -lm -I ./include -O3
 
 $(NAME)	:	$(OBJS)

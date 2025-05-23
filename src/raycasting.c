@@ -265,7 +265,7 @@ void cast_all_rays(game_t *game)
         cast_ray(&block, game, &ray_info, &material);
         if (i == game->game_variable.size_window.x / 2
             && block.distance2 < 50) {
-        game->info_level.what_block_looking.material = material;
+            game->info_level.what_block_looking.material = material;
         }
     }
     render_block(game, &block, material);

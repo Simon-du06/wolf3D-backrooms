@@ -234,7 +234,7 @@ typedef struct {
     float *ray_dir;
     int map_x;
     int map_y;
-    int i;
+    unsigned int i;
     float ray_angle;
 }ray_info_t;
 
