@@ -43,7 +43,9 @@ static void change_level_one(game_t *game)
     game->player->x = 16179;
     game->player->y = 16132;
     sfMusic_play(game->sound_effects.main_music);
+    sfMusic_play(game->sound_effects.buzzing);
     sfMusic_setLoop(game->sound_effects.main_music, sfTrue);
+    sfMusic_setLoop(game->sound_effects.buzzing, sfTrue);
 }
 
 static void change_real_world(game_t *game)
