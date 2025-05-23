@@ -311,7 +311,6 @@ typedef struct {
 // ─────────────────────────────────────────────────────
 
 typedef struct all_sound_effect {
-    sfMusic *scary_voice;
     sfMusic *footsteps;
     sfMusic *sizzling;
     sfMusic *scream;
@@ -321,6 +320,7 @@ typedef struct all_sound_effect {
     sfMusic *elevator;
     sfMusic *hotel_room;
     sfMusic *pool_room;
+    sfMusic *buzzing;
 } all_sound_effects_t;
 
 // ─────────────────────────────────────────────────────

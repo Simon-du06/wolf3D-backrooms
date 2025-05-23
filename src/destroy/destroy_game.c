@@ -41,6 +41,9 @@ static void destroy_music(game_t *game)
     sfMusic_destroy(game->sound_effects.main_music);
     sfMusic_destroy(game->sound_effects.elevator);
     sfMusic_destroy(game->sound_effects.click);
+    sfMusic_destroy(game->sound_effects.pool_room);
+    sfMusic_destroy(game->sound_effects.buzzing);
+    sfMusic_destroy(game->sound_effects.gunshot);
 }
 
 static void destroy_textures(game_t *game)

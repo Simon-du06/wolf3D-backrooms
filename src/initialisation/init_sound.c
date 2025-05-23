@@ -22,4 +22,6 @@ void init_sound(game_t *game)
     sfMusic_createFromFile("./assets/music/poolroom.mp3");
     game->sound_effects.gunshot =
     sfMusic_createFromFile("./assets/sound_effect/shot.mp3");
+    game->sound_effects.buzzing =
+    sfMusic_createFromFile("./assets/sound_effect/buzzing.mp3");
 }
