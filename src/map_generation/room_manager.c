@@ -69,7 +69,12 @@ void destroy_room_manager(room_manager_t *manager)
         for (int i = 0; i < manager->room_count; i++) {
             free_room_layout(manager->room_layouts[i]);
         }
+        free(manager->room_layouts);
     }
+    if (manager->elevator)
+        free_room_layout(manager->elevator);
+    if (manager->spawn)
+        free_room_layout(manager->spawn);
     free(manager);
 }
 

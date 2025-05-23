@@ -57,9 +57,19 @@ static void destroy_textures(game_t *game)
     sfTexture_destroy(text.elevator);
     sfTexture_destroy(text.hotel_wall_2);
     sfTexture_destroy(text.bookshelve);
+    sfTexture_destroy(text.hotel_floor);
+    sfTexture_destroy(text.pool_floor);
+    sfTexture_destroy(text.pool_wall);
+    sfTexture_destroy(text.hotel_ceil);
     sfTexture_destroy(game->bacteria_texture);
     sfTexture_destroy(game->tung_sahur_texture);
     sfTexture_destroy(game->bullet_texture);
+    if (game->flashlightShader)
+        sfShader_destroy(game->flashlightShader);
+    if (game->floor_ceiling_shader) {
+        sfShader_destroy(game->floor_ceiling_shader);
+        sfRectangleShape_destroy(game->floor_ceiling_rect);
+    }
 }
 
 static void destroy_clock(game_t *game)
@@ -74,6 +84,8 @@ static void destroy_clock(game_t *game)
     sfClock_destroy(clock.flashlight_clock);
     sfClock_destroy(clock.weapons_clock);
     sfClock_destroy(clock.timer_clock);
+    sfClock_destroy(clock.degat_clock);
+    sfClock_destroy(clock.event_clock);
     sfClock_destroy(game->screen_shake.shake_clock);
 }
 
@@ -93,12 +105,29 @@ static void destroy_narrative(game_t *game)
     }
 }
 
+void destroy_pl_ui(game_t *game)
+{
+    if (game->ui.pl_ui.healbar_sprite)
+        sfSprite_destroy(game->ui.pl_ui.healbar_sprite);
+    if (game->ui.pl_ui.healbar)
+        sfTexture_destroy(game->ui.pl_ui.healbar);
+    if (game->ui.pl_ui.rect_heal)
+        sfRectangleShape_destroy(game->ui.pl_ui.rect_heal);
+    if (game->ui.pl_ui.timer)
+        sfText_destroy(game->ui.pl_ui.timer);
+    sfSprite_destroy(game->ui.knife.sprite);
+    sfTexture_destroy(game->ui.knife.texture);
+    sfSprite_destroy(game->ui.gun.sprite);
+    sfTexture_destroy(game->ui.gun.texture);
+}
+
 void destroy_game(game_t *game)
 {
     if (!game)
         return;
     destroy_room_manager(game->room_manager);
     destroy_all_ui_menus(game);
+    destroy_pl_ui(game);
     destroy_screen_msgs(game);
     destroy_sprite(game);
     destroy_narrative(game);
