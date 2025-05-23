@@ -69,7 +69,6 @@ int click_on_button_sensitivity(game_t *game)
     button_t *buttons[] = {&game->ui.sensitivity_ui.plus,
         &game->ui.sensitivity_ui.minus, &game->ui.sensitivity_ui.back, NULL};
     sfFloatRect button_bounds;
-    char buffer[8];
 
     for (int i = 0; buttons[i]; i++) {
         button_bounds = sfRectangleShape_getGlobalBounds(buttons[i]->rect);

@@ -45,8 +45,7 @@ static void init_dda_params(player_t *player, float *ray_dir,
     check_ray1(params, ray_dir, player);
 }
 
-static void get_side(dda_params_t *params, int *side,
-    room_manager_t *room_manager)
+static void get_side(dda_params_t *params, int *side)
 {
     if (params->side_dist_x < params->side_dist_y) {
         params->side_dist_x += params->delta_dist_x;
@@ -66,7 +65,7 @@ static int perform_dda(room_manager_t *room_manager, dda_params_t *params,
     int material_type = 0;
 
     while (hit == 0) {
-        get_side(params, side, room_manager);
+        get_side(params, side);
         hit = is_wall(room_manager, params->map_x * TILE_SIZE,
             params->map_y * TILE_SIZE, game);
         if (hit) {
@@ -111,7 +110,6 @@ float cast_single_ray(game_t *game, float ray_angle,
     player_t *player = game->player;
     float ray_dir[2] = {cos(ray_angle), sin(ray_angle)};
     dda_params_t params;
-    float distance;
 
     ray_info->ray_dir = ray_dir;
     init_dda_params(player, ray_dir, &params);
@@ -134,7 +132,7 @@ static void calculate_wall_rendering(float distance, float *wall_height,
 }
 
 static void render_shape_by_material(game_t *game, block_t *block,
-    int color, int material)
+    int material)
 {
     render_wall_convex(game->game_variable.window, block, material, game);
 }
@@ -154,7 +152,7 @@ static void init_block(block_t *block)
 }
 
 static int check_if_same_block(block_t *block, float distance,
-    player_t *player, ray_info_t *ray_info)
+    ray_info_t *ray_info)
 {
     float angle_diff;
 
@@ -177,20 +175,7 @@ static void render_block(game_t *game, block_t *block, int material)
             &color, game);
         calculate_wall_rendering(block->distance2, &block->wall_height2,
             &color, game);
-        render_shape_by_material(game, block, color, material);
-    }
-}
-
-static void finalize_last_block(game_t *game, block_t *block,
-    int last_material)
-{
-    if (block->distance1 != -1) {
-        if (block->distance2 == -1) {
-            block->distance2 = block->distance1;
-            block->ray_angle2 = block->ray_angle1;
-            block->side2 = block->side1;
-        }
-        render_block(game, block, last_material);
+        render_shape_by_material(game, block, material);
     }
 }
 
@@ -240,7 +225,7 @@ static float calculate_ray(game_t *game, ray_info_t *ray_info,
     distance = cast_single_ray(game, ray_info->ray_angle, material, ray_info);
     if (distance <= 30 &&
         ray_info->i == game->game_variable.size_window.x / 2) {
-        game->info_level.what_block_looking.material = material;
+        game->info_level.what_block_looking.material = *material;
         game->info_level.what_block_looking.pos =
         VECT {block->map_x2, block->map_y2};
     }
@@ -254,7 +239,7 @@ void cast_ray(block_t *block, game_t *game,
     float distance = calculate_ray(game, ray_info, &material, block);
 
     if (ray_info->i == 0 || !check_if_same_block(block, distance,
-        game->player, ray_info) || *last_material != material) {
+        ray_info) || *last_material != material) {
         if (ray_info->i > 0) {
             render_block(game, block, *last_material);
         }
@@ -275,12 +260,12 @@ void cast_all_rays(game_t *game)
 
     game->info_level.what_block_looking.material = 0;
     init_block(&block);
-    for (int i = 0; i < game->game_variable.size_window.x; i++) {
+    for (unsigned int i = 0; i < game->game_variable.size_window.x; i++) {
         ray_info.i = i;
         cast_ray(&block, game, &ray_info, &material);
         if (i == game->game_variable.size_window.x / 2
             && block.distance2 < 50) {
-        game->info_level.what_block_looking.material = material;
+            game->info_level.what_block_looking.material = material;
         }
     }
     render_block(game, &block, material);

@@ -29,11 +29,6 @@ static void open_resolution_menu(game_t *game)
     game->ui.settings_ui.selected_option = SETTINGS_RESOLUTION;
 }
 
-static void back_to_settings_menu(game_t *game)
-{
-    game->ui.settings_ui.selected_option = SETTINGS_IN;
-}
-
 int click_on_button_settings(game_t *game)
 {
     sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(

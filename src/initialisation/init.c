@@ -67,7 +67,7 @@ void init_game_variable(game_t *game)
     game->screen_shake.is_active = false;
 }
 
-static init_other_text(game_t *game)
+static void init_other_text(game_t *game)
 {
     game->all_text.bookshelve =
     sfTexture_createFromFile("./assets/textures/bookshelf.png", NULL);
@@ -104,9 +104,6 @@ void init_game_texture(game_t *game)
 
 static void init_level_info(game_t *game)
 {
-    float x;
-    float y;
-
     game->info_level.what_block_looking.material = 0;
     game->info_level.what_block_looking.pos = (sfVector2f){0, 0};
     game->info_level.is_player_is_in_sp_room = STANDARD;

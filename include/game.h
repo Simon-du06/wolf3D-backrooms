@@ -234,7 +234,7 @@ typedef struct {
     float *ray_dir;
     int map_x;
     int map_y;
-    int i;
+    unsigned int i;
     float ray_angle;
 }ray_info_t;
 
@@ -311,16 +311,13 @@ typedef struct {
 // ─────────────────────────────────────────────────────
 
 typedef struct all_sound_effect {
-    sfMusic *scary_voice;
-    sfMusic *footsteps;
-    sfMusic *sizzling;
-    sfMusic *scream;
     sfMusic *gunshot;
     sfMusic *click;
     sfMusic *main_music;
     sfMusic *elevator;
     sfMusic *hotel_room;
     sfMusic *pool_room;
+    sfMusic *buzzing;
 } all_sound_effects_t;
 
 // ─────────────────────────────────────────────────────

@@ -11,6 +11,8 @@ static void add_event_shake(game_t *game)
 {
     float *shake_params = malloc(sizeof(float) * 2);
 
+    if (!shake_params)
+        return;
     shake_params[0] = 40.0f;
     shake_params[1] = 1.2f;
     create_and_add_event(game, shake_params, 7.2f, EVENT_SCREEN_SHAKE);
@@ -102,15 +104,16 @@ int is_event_5_is_finished(void *t)
 
     if (game->player->x > 16217 && game->player->x < 16251
     && game->player->y > 16118 && game->player->y < 16156) {
-    game->narrative.chapter = 5;
-    sfMusic_stop(game->sound_effects.main_music);
-    add_all_event(game);
-    sfText_setString(game->ui.pause_menu_ui.objective_ui.chapter_text,
-        "The Pool Rooms.");
-    sfText_setString(game->ui.pause_menu_ui.objective_ui.objective_text,
-        "Kill 20 thung thung");
-    add_item_at(game, GUN, 2);
-    return 1;
+        game->narrative.chapter = 5;
+        sfMusic_stop(game->sound_effects.main_music);
+        sfMusic_stop(game->sound_effects.buzzing);
+        add_all_event(game);
+        sfText_setString(game->ui.pause_menu_ui.objective_ui.chapter_text,
+            "The Pool Rooms.");
+        sfText_setString(game->ui.pause_menu_ui.objective_ui.objective_text,
+            "Kill 20 thung thung");
+        add_item_at(game, GUN, 2);
+        return 1;
     }
     return 0;
 }

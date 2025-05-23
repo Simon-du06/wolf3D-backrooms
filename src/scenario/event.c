@@ -45,7 +45,9 @@ static void change_level_one(game_t *game)
     create_enemy(BACTERIA, game, 0, (sfVector2f) {15271, 15465});
     create_enemy(BACTERIA, game, 0, (sfVector2f) {15488, 16014});
     sfMusic_play(game->sound_effects.main_music);
+    sfMusic_play(game->sound_effects.buzzing);
     sfMusic_setLoop(game->sound_effects.main_music, sfTrue);
+    sfMusic_setLoop(game->sound_effects.buzzing, sfTrue);
 }
 
 static void change_real_world(game_t *game)

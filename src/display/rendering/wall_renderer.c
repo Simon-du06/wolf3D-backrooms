@@ -33,7 +33,7 @@ static void calculate_vertices(sfVector2u size, block_t *block,
         ((size.y - block->wall_height1) / 2)};
 }
 
-static void calculate_texture_coords(block_t *block, game_t *game)
+static void calculate_texture_coords(block_t *block)
 {
     if (block->side1 == 0) {
         block->tex_u1 = fmodf(block->hit_point1.y, TILE_SIZE) / TILE_SIZE;
@@ -72,7 +72,7 @@ static sfVertexArray *create_quad(sfVector2f vertices[4], block_t *block,
     sfVertex v3 = {.position = vertices[2], .color = sfWhite};
     sfVertex v4 = {.position = vertices[3], .color = sfWhite};
 
-    calculate_texture_coords(block, game);
+    calculate_texture_coords(block);
     sfVertexArray_setPrimitiveType(quad, sfQuads);
     init_vertex(&v1, &v2, block, texture_size);
     v3.texCoords = (sfVector2f){block->tex_u2 * texture_size.x, 0};
