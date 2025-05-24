@@ -91,16 +91,13 @@ void destroy_narrative(game_t *game)
     narrative_event_t *current = game->narrative.quest;
     narrative_event_t *next;
 
-    if (game->narrative.current_chapter)
-        free(game->narrative.current_chapter);
-    if (game->narrative.objectif)
-        free(game->narrative.objectif);
     while (current) {
         next = current->next;
         if (current && game->narrative.chapter < 7)
             free(current);
         current = next;
     }
+    game->narrative.quest = NULL;
 }
 
 void destroy_pl_ui(game_t *game)
