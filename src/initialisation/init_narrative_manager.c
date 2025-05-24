@@ -115,8 +115,6 @@ void init_narrative_manager(game_t *game)
 {
     game->events_manager = NULL;
     game->narrative.quest = NULL;
-    game->narrative.objectif = malloc(sizeof(char) * 70);
-    game->narrative.current_chapter = malloc(sizeof(char) * 70);
     strcpy(game->narrative.objectif, "\0");
     strcpy(game->narrative.current_chapter, "\0");
     update_obj_label(game);

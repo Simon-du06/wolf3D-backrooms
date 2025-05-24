@@ -536,8 +536,8 @@ typedef struct narrative_event {
 
 typedef struct {
     narrative_event_t *quest;
-    char *current_chapter;
-    char *objectif;
+    char current_chapter[70];
+    char objectif[70];
     int chapter;
 } narrative_manager_t;
 

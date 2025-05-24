@@ -22,7 +22,6 @@ static void change_level_one(game_t *game)
 
 static void change_real_world(game_t *game)
 {
-    printf("cicici\n");
     game->level = REAL_WORLD;
     game->info_level.is_player_is_in_sp_room = HOTEL;
     game->player->x = 100;
