@@ -7,16 +7,6 @@
 
 #include "game.h"
 
-static char *create_room_filename(int room_number)
-{
-    char *filename = malloc(100 * sizeof(char));
-
-    if (filename == NULL)
-        return NULL;
-    sprintf(filename, "assets/rooms/room%d", room_number);
-    return filename;
-}
-
 static int read_room_dimensions(FILE *file, int *width, int *height)
 {
     if (fscanf(file, "%d %d", width, height) != 2)
@@ -62,7 +52,7 @@ int is_valid_room_size(int width, int height)
     return (width == ROOM_SIZE && height == ROOM_SIZE);
 }
 
-FILE *open_room_file(int room_number)
+static FILE *open_room_file(int room_number)
 {
     char *filename = create_room_filename(room_number);
     FILE *file = NULL;

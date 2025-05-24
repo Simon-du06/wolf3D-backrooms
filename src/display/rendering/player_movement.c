@@ -76,6 +76,8 @@ void update_player(game_t *game, player_t *player)
     int move_speed = 2;
     float rotation_speed = 0.03 * game->settings.mouse_sensitivity;
 
+    if (!is_clock_good(&game->game_variable.mouvement, 0.01))
+        return;
     if (game->is_in_pause == true)
         return;
     if (sfKeyboard_isKeyPressed(sfKeyZ) ||

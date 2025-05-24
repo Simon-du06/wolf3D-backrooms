@@ -7,22 +7,10 @@
 
 #include "game.h"
 
-static void add_event_shake(game_t *game)
-{
-    float *shake_params = malloc(sizeof(float) * 2);
-
-    if (!shake_params)
-        return;
-    shake_params[0] = 40.0f;
-    shake_params[1] = 1.2f;
-    create_and_add_event(game, shake_params, 7.2f, EVENT_SCREEN_SHAKE);
-}
-
 static void create_event_1(game_t *game)
 {
     create_and_add_event(game, (void *)game->sound_effects.elevator,
     0.0f, EVENT_PLAY_SOUND);
-    // add_event_shake(game);
     create_and_add_event(game,
     "You feel strange,this elevator \ntakes so long...", 5.0f, EVENT_MESSAGE);
     create_and_add_event(game, (void *)6, 16.0f, EVENT_TRANSITION);

@@ -96,7 +96,8 @@ void destroy_narrative(game_t *game)
         free(game->narrative.objectif);
     while (current) {
         next = current->next;
-        free(current);
+        if (current && game->narrative.chapter < 7)
+            free(current);
         current = next;
     }
 }

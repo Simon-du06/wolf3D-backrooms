@@ -7,24 +7,6 @@
 
 #include "game.h"
 
-static void init_volume_minus_button(volume_ui_t *vol_ui, game_t *game,
-    panel_info_t *info, float btn_y)
-{
-    float btn_width = info->width * 0.18f;
-    float btn_height = info->height * 0.16f;
-    float btn_minus_x = info->x + info->width * 0.18f;
-
-    vol_ui->minus = create_button((sfVector2i){0, 0},
-        (sfVector2i){0, 0}, "-", game);
-    sfRectangleShape_setSize(vol_ui->minus.rect,
-        (sfVector2f){btn_width, btn_height});
-    sfRectangleShape_setPosition(vol_ui->minus.rect,
-        (sfVector2f){btn_minus_x, btn_y});
-    sfText_setCharacterSize(vol_ui->minus.text, btn_height * 0.7f);
-    sfText_setPosition(vol_ui->minus.text,
-        (sfVector2f){btn_minus_x + btn_width / 4, btn_y});
-}
-
 static void init_volume_plus_button(volume_ui_t *vol_ui, game_t *game,
     panel_info_t *info, float btn_y)
 {
@@ -105,7 +87,7 @@ static void init_volume_sfx_plus_button(volume_ui_t *vol_ui, game_t *game,
         (sfVector2f){btn_plus_x + btn_width / 4, sfx_btn_y});
 }
 
-static void init_volume_sfx_value(volume_ui_t *vol_ui,
+void init_volume_sfx_value(volume_ui_t *vol_ui,
     panel_info_t *info, float sfx_btn_y)
 {
     float btn_height = info->height * 0.16f;
@@ -123,7 +105,7 @@ static void init_volume_sfx_value(volume_ui_t *vol_ui,
         (sfVector2f){sfx_val_x, sfx_val_y});
 }
 
-static void init_sfx_label(volume_ui_t *vol_ui, panel_info_t *info,
+void init_sfx_label(volume_ui_t *vol_ui, panel_info_t *info,
     float sfx_label_y, sfFloatRect *bounds)
 {
     float btn_height = info->height * 0.16f;
@@ -138,7 +120,7 @@ static void init_sfx_label(volume_ui_t *vol_ui, panel_info_t *info,
         (sfVector2f){sfx_label_x, sfx_label_y});
 }
 
-static void init_volume_sfx_controls(volume_ui_t *vol_ui, game_t *game,
+void init_volume_sfx_controls(volume_ui_t *vol_ui, game_t *game,
     panel_info_t *info, float sfx_btn_y)
 {
     init_volume_sfx_minus_button(vol_ui, game, info, sfx_btn_y);
@@ -155,24 +137,6 @@ static void init_volume_back_button(volume_ui_t *vol_ui,
         (sfVector2i){0, 0}, "Back", game);
     sfText_setCharacterSize(vol_ui->back.text, btn_height * 0.5f);
     center_button_rect(game->game_variable.window, &vol_ui->back, back_y);
-}
-
-static void init_sfx(game_t *game, panel_info_t *panel_info)
-{
-    volume_ui_t *vol_ui = &game->ui.volume_ui;
-    sfFloatRect sfx_label_bounds;
-    float sfx_btn_y;
-    float btn_height = (*panel_info).height * 0.16f;
-    float btn_y = (*panel_info).title_y + (*panel_info).title_size
-    + (*panel_info).height * 0.05f;
-    float val_y = btn_y + btn_height * 0.1f;
-    float sfx_label_y = val_y + btn_height + (*panel_info).height * 0.04f;
-
-    init_sfx_label(vol_ui, panel_info, sfx_label_y, &sfx_label_bounds);
-    sfx_btn_y = sfx_label_y + sfx_label_bounds.height +
-    (*panel_info).height * 0.06f;
-    init_volume_sfx_controls(vol_ui, game, panel_info, sfx_btn_y);
-    init_volume_sfx_value(vol_ui, panel_info, sfx_btn_y);
 }
 
 void init_volume_menu(game_t *game)

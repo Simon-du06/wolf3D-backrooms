@@ -28,6 +28,19 @@ int is_event_6_is_finished(void *t)
     return 0;
 }
 
+static void create_all_event(game_t *game, int *block_data)
+{
+    create_and_add_event(game, (void *)game->sound_effects.elevator, 0.0f,
+    EVENT_PLAY_SOUND);
+    create_and_add_event(game,
+    "You feel strange,this elevator \ntakes so long...", 5.0f, EVENT_MESSAGE);
+    create_and_add_event(game, (void *)6, 16.0f, EVENT_TRANSITION);
+    create_and_add_event(game, (void *)REAL_WORLD, 19.0f, EVENT_CHANGE_LEVEL);
+    create_and_add_event(game, "Congrat, you finish the game.", 23.0f,
+        EVENT_MESSAGE);
+    create_and_add_event(game, (void *)(block_data), 19.0f, EVENT_SUPPR_BLOCK);
+}
+
 int is_event_7_is_finished(void *t)
 {
     game_t *game = (game_t *)t;
@@ -38,17 +51,7 @@ int is_event_7_is_finished(void *t)
         game->narrative.chapter = 7;
         game->room_manager->elevator[7][11] = 5;
         sfMusic_stop(game->sound_effects.pool_room);
-        create_and_add_event(game, (void *)game->sound_effects.elevator, 0.0f,
-        EVENT_PLAY_SOUND);
-        create_and_add_event(game,
-        "You feel strange,this elevator \ntakes so long...", 5.0f, EVENT_MESSAGE);
-        create_and_add_event(game, (void *)6, 16.0f, EVENT_TRANSITION);
-        create_and_add_event(game, (void *)REAL_WORLD, 19.0f, EVENT_CHANGE_LEVEL);
-        create_and_add_event(game, "Ahh, I should go home now", 23.0f,
-            EVENT_MESSAGE);
-        create_and_add_event(game, "New objetif : Go to the elevator",
-            26.0f, EVENT_MESSAGE);
-        create_and_add_event(game, (void *)(block_data), 19.0f, EVENT_SUPPR_BLOCK);
+        create_all_event(game, block_data);
         return 1;
     }
     free(block_data);

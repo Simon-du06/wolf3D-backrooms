@@ -7,7 +7,7 @@
 
 #include "game.h"
 
-void move_rect(sfIntRect *rect, int nb_frames)
+static void move_rect(sfIntRect *rect, int nb_frames)
 {
     int max_rect = rect->width * nb_frames;
 
@@ -87,14 +87,17 @@ void create_gun(game_t *game)
 
 void update_score(game_t *game, enemy_t *e)
 {
+    char *buffer = malloc(sizeof(char) * 65);
+
     if (e->type != TUNG_SAHUR)
         return;
     game->game_variable.score += 1;
     if (game->narrative.chapter == 5) {
-        snprintf(game->narrative.objectif, 64,
+        snprintf(buffer, 64,
             "Kill %d/20 Thung Thung Sahur", game->game_variable.score);
         sfText_setString(game->ui.pause_menu_ui.objective_ui.objective_text,
-            game->narrative.objectif);
+            buffer);
+        free(buffer);
     }
 }
 

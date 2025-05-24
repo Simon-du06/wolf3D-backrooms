@@ -107,3 +107,21 @@ void init_inventory_menu(game_t *game)
     fill_item(game);
     inv->is_visible = false;
 }
+
+void init_volume_minus_button(volume_ui_t *vol_ui, game_t *game,
+    panel_info_t *info, float btn_y)
+{
+    float btn_width = info->width * 0.18f;
+    float btn_height = info->height * 0.16f;
+    float btn_minus_x = info->x + info->width * 0.18f;
+
+    vol_ui->minus = create_button((sfVector2i){0, 0},
+        (sfVector2i){0, 0}, "-", game);
+    sfRectangleShape_setSize(vol_ui->minus.rect,
+        (sfVector2f){btn_width, btn_height});
+    sfRectangleShape_setPosition(vol_ui->minus.rect,
+        (sfVector2f){btn_minus_x, btn_y});
+    sfText_setCharacterSize(vol_ui->minus.text, btn_height * 0.7f);
+    sfText_setPosition(vol_ui->minus.text,
+        (sfVector2f){btn_minus_x + btn_width / 4, btn_y});
+}

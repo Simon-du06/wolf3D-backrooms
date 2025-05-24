@@ -12,25 +12,12 @@ sfRenderWindow *init_window(unsigned int width,
 {
     sfRenderWindow *window;
     sfVideoMode video_mode = (sfVideoMode) {width, height, 32};
-    sfUint32 fullscreen = (width == 1920) ? sfFullscreen : NULL;
+    sfUint32 fullscreen = (width == 1920) ? sfFullscreen : sfNone;
 
-    window = sfRenderWindow_create(video_mode, title, sfClose | fullscreen, NULL);
+    window = sfRenderWindow_create(video_mode, title,
+        sfClose | fullscreen, NULL);
     sfRenderWindow_setFramerateLimit(window, 60);
     return window;
-}
-
-void init_ui(game_t *game)
-{
-    init_main_menu(game);
-    init_pause_menu(game);
-    init_resolution_menu(game);
-    init_volume_menu(game);
-    init_sensitivity_menu(game);
-    init_inventory_menu(game);
-    game->transition.rect = sfRectangleShape_create();
-    sfRectangleShape_setSize(game->transition.rect, (sfVector2f){
-        game->game_variable.size_window.x, game->game_variable.size_window.y});
-    init_pl_ui(game);
 }
 
 static void create_clock(game_t *game)
@@ -46,6 +33,7 @@ static void create_clock(game_t *game)
     game->game_variable.timer_clock = sfClock_create();
     game->screen_shake.shake_clock = sfClock_create();
     game->game_variable.degat_clock = sfClock_create();
+    game->game_variable.mouvement = sfClock_create();
 }
 
 void init_game_variable(game_t *game)

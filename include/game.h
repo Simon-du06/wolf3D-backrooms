@@ -201,6 +201,7 @@ typedef struct game_variable {
     sfClock *weapons_clock;
     sfClock *timer_clock;
     sfClock *degat_clock;
+    sfClock *mouvement;
 } game_variable_t;
 
 typedef struct block_s {
@@ -693,6 +694,7 @@ void setup_panel(sfRectangleShape **panel, panel_info_t *info);
 void setup_title(sfText **title, panel_info_t *info);
 panel_info_t create_panel_info(game_t *game, sfVector2f ratio,
     const char *title_text, unsigned int size_div);
+float cast_sprite_ray(game_t *game, float ray_angle, int *material);
 
 /* Menu initialization functions */
 void init_resolution_menu(game_t *game);
@@ -766,7 +768,6 @@ void update_floor_ceiling_rect(game_t *game);
 // Step 07 - Destroy
 
 void destroy_all_ui_menus(game_t *game);
-void update_player(game_t *game, player_t *player);
 
 int get_map_material(room_manager_t *manager, int map_y,
     int map_x, game_t *game);
@@ -795,6 +796,22 @@ void init_floor_ceiling_shader(game_t *game);
 
 // From minimap.c
 void display_minimap(game_t *game);
+void create_tung_sahur(game_t *game, float delay, sfVector2f pos);
+
+void create_bacteria(game_t *game, float delay,
+    sfVector2f pos);
+void create_bullet(game_t *game, sfVector2f pos);
+void init_sfx(game_t *game, panel_info_t *panel_info);
+
+int update_sfx(game_t *game, char *token, char **ptr);
+int update_stam(game_t *game, char *token, char **ptr);
+int update_h(game_t *game, char *token, char **ptr);
+void init_volume_minus_button(volume_ui_t *vol_ui, game_t *game,
+    panel_info_t *info, float btn_y);
+void change_level(game_t *game);
+int update_sens(game_t *game, char *token, char **ptr);
+
+int update_music(game_t *game, char *token, char **ptr);
 
 // From enemies.c
 enemy_t *init_ennemy(char *path, sfIntRect rect, sfVector2f scale);
@@ -811,6 +828,7 @@ void draw_weapon(game_t *game, weapon_t *weapon, float delay);
 void update_score(game_t *game, enemy_t *e);
 void delete_all_enemy_by(game_t *game, ennemies_t type);
 void create_all_thung(game_t *game);
+void update_obj_label(game_t *game);
 
 void stop_or_resume_clock(game_t *game, int stop_or_resume);
 
@@ -833,10 +851,19 @@ void draw_floor_and_ceiling(sfRenderWindow *window, game_t *game);
 /* Wall rendering */
 void render_wall_convex(sfRenderWindow *window, block_t *block,
     int material, game_t *game);
+float cast_single_ray(game_t *game, float ray_angle,
+    int *material, ray_info_t *ray_info);
 
 /* Player movement */
 void try_move_player(game_t *game, player_t *player, float new_x, float new_y);
 void update_player(game_t *game, player_t *player);
 void destroy_narrative(game_t *game);
+void init_sfx_label(volume_ui_t *vol_ui, panel_info_t *info,
+    float sfx_label_y, sfFloatRect *bounds);
+void init_volume_sfx_controls(volume_ui_t *vol_ui, game_t *game,
+    panel_info_t *info, float sfx_btn_y);
+void init_volume_sfx_value(volume_ui_t *vol_ui,
+    panel_info_t *info, float sfx_btn_y);
+char *create_room_filename(int room_number);
 
 #endif /* _WOLF_ */

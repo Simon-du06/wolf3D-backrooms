@@ -99,53 +99,14 @@ static void seventh_quest(game_t *game)
 
 void add_quest_to_narrative(game_t *game, int quest_id)
 {
-    switch (quest_id) {
-    case -1:
-        first_quest(game);
-        break;
-    case 0:
-        second_quest(game);
-        break;
-    case 1:
-        third_quest(game);
-        break;
-    case 2:
-        fourth_quest(game);
-        break;
-    case 3:
-        fifth_quest(game);
-        break;
-    case 4:
-        sixth_quest(game);
-        break;
-    case 5:
-        seventh_quest(game);
-        break;
-    }
-}
+    int quest_ids[7] = {-1, 0, 1, 2, 3, 4, 5};
+    void (*quest_functions[7])(game_t *) = {first_quest, second_quest,
+    third_quest, fourth_quest, fifth_quest, sixth_quest, seventh_quest};
 
-static void update_obj_label(game_t *game)
-{
-    if (game->narrative.chapter == 0) {
-        strcpy(game->narrative.current_chapter, "THE HOTEL");
-        strcpy(game->narrative.objectif, "GO TO THE ELEVATOR");
-    }
-    if (game->narrative.chapter < 5) {
-        strcpy(game->narrative.current_chapter, "The Backrooms.");
-        if (game->narrative.chapter == 1)
-            strcpy(game->narrative.objectif, "Inspect the elevator");
-        if (game->narrative.chapter == 2)
-            strcpy(game->narrative.objectif, "Find the book");
-        if (game->narrative.chapter == 3)
-            strcpy(game->narrative.objectif, "Get back to the elevator");
-        if (game->narrative.chapter == 4)
-            strcpy(game->narrative.objectif, "Find the engrenage");
-    }
-    if (game->narrative.chapter >= 5) {
-        strcpy(game->narrative.current_chapter, "The Pool Rooms.");
-        if (game->narrative.chapter == 5) {
-            create_all_thung(game);
-            strcpy(game->narrative.objectif, "Kill 20 Thung Thung Sahur");
+    for (int i = 0; i < 7; i++) {
+        if (quest_id == quest_ids[i]) {
+            quest_functions[i](game);
+            return;
         }
     }
 }

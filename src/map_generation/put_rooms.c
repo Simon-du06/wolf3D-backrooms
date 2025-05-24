@@ -57,6 +57,14 @@ int add_room(room_manager_t *manager, float u, float v)
     int local_u = (int) u % ROOM_SIZE;
     int local_v = (int) v % ROOM_SIZE;
 
+    if (local_u < 0)
+        local_u = 0;
+    if (local_v < 0)
+        local_v = 0;
+    if (local_u >= ROOM_SIZE)
+        local_u = ROOM_SIZE - 1;
+    if (local_v >= ROOM_SIZE)
+        local_v = ROOM_SIZE - 1;
     srand(cell_x * 200000 + cell_y);
     if (rand() % ROOM_PROBAB == 0) {
         return choose_room(manager, local_u, local_v, rand());
