@@ -38,6 +38,8 @@
     #define MAX_RAY_DISTANCE 2048
     #define MAX_INVENTORY_ITEMS 15
     #define NB_WALL_TYPES 14
+    #define SPAWN_X 16179
+    #define SPAWN_Y 16132
 
     //minimap
     #define MINIMAP_SIZE 100

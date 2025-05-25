@@ -73,12 +73,12 @@ void respawn_player(game_t *game)
     game->game_variable.health = 100;
     switch (game->level) {
         case LEVEL_1:
-            game->player->x = 16179;
-            game->player->y = 16132;
+            game->player->x = SPAWN_X;
+            game->player->y = SPAWN_Y;
             break;
         case POOL_ROOMS:
-            game->player->x = 16179;
-            game->player->y = 16132;
+            game->player->x = SPAWN_X;
+            game->player->y = SPAWN_Y;
             break;
         default:
             break;
