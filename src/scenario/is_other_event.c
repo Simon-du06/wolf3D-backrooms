@@ -18,7 +18,7 @@ int is_event_6_is_finished(void *t)
 {
     game_t *game = (game_t *)t;
 
-    if (game->game_variable.score >= 20) {
+    if (game->game_variable.score >= 10) {
         game->room_manager->elevator[7][11] = 0;
         create_and_add_event(game, (void *)"Escape the Backrooms",
         0.0f, EVENT_MESSAGE);

@@ -33,7 +33,7 @@ void update_obj_label(game_t *game)
         strcpy(game->narrative.current_chapter, "The Pool Rooms.");
         if (game->narrative.chapter == 5) {
             create_all_thung(game);
-            strcpy(game->narrative.objectif, "Kill 20 Thung Thung Sahur");
+            strcpy(game->narrative.objectif, "Kill 10 Thung Thung Sahur");
         }
     }
 }

@@ -81,8 +81,8 @@ static void add_all_event(game_t *game)
     create_and_add_event(game, (void *)6, 16.0f, EVENT_TRANSITION);
     create_and_add_event(game, (void *)POOL_ROOMS, 19.0f, EVENT_CHANGE_LEVEL);
     create_and_add_event(game, (void *)(block_data), 19.0f, EVENT_SUPPR_BLOCK);
-    game->narrative.objectif = "Kill 20 thung thung";
-    create_and_add_event(game, "New objctif : Kill 20 Thung thung", 19.0f,
+    game->narrative.objectif = "Kill 10 thung thung";
+    create_and_add_event(game, "New objctif : Kill 10 Thung thung", 19.0f,
         EVENT_MESSAGE);
 }
 
@@ -99,7 +99,7 @@ int is_event_5_is_finished(void *t)
         sfText_setString(game->ui.pause_menu_ui.objective_ui.chapter_text,
             "The Pool Rooms.");
         sfText_setString(game->ui.pause_menu_ui.objective_ui.objective_text,
-            "Kill 20 thung thung");
+            "Kill 10 thung thung");
         add_item_at(game, GUN, 2);
         return 1;
     }
