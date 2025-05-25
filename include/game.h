@@ -38,6 +38,8 @@
     #define MAX_RAY_DISTANCE 2048
     #define MAX_INVENTORY_ITEMS 15
     #define NB_WALL_TYPES 14
+    #define SPAWN_X 16179
+    #define SPAWN_Y 16132
 
     //minimap
     #define MINIMAP_SIZE 100
@@ -105,7 +107,8 @@ typedef enum {
     EVENT_SUPPR_BLOCK,
     EVENT_TRANSITION,
     EVENT_SCREEN_SHAKE,
-    EVENT_ADD_ITEM
+    EVENT_ADD_ITEM,
+    EVENT_RESPAWN_PLAYER
 } event_type_t;
 
 typedef enum {
@@ -536,8 +539,8 @@ typedef struct narrative_event {
 
 typedef struct {
     narrative_event_t *quest;
-    char *current_chapter;
-    char *objectif;
+    char current_chapter[70];
+    char objectif[70];
     int chapter;
 } narrative_manager_t;
 
@@ -820,6 +823,7 @@ void set_sprite_x(game_t *game, enemy_t *e, float angle_to_enemy);
 void draw_enemy(game_t *game, float ray_angle, float wall_dist);
 void delete_enemy(game_t *game, sfVector2f *pos);
 void move_all_enemies(game_t *game);
+void handle_player_death(game_t *game);
 
 // From weapons feature
 void create_knife(game_t *game);

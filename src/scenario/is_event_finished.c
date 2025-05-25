@@ -12,12 +12,12 @@ static void create_event_1(game_t *game)
     create_and_add_event(game, (void *)game->sound_effects.elevator,
     0.0f, EVENT_PLAY_SOUND);
     create_and_add_event(game,
-    "You feel strange,this elevator \ntakes so long...", 5.0f, EVENT_MESSAGE);
+    "It feels strange,this elevator \ntakes so long...", 5.0f, EVENT_MESSAGE);
     create_and_add_event(game, (void *)6, 16.0f, EVENT_TRANSITION);
     create_and_add_event(game, (void *)LEVEL_1, 19.0f, EVENT_CHANGE_LEVEL);
-    create_and_add_event(game, "New objctif : Inspect the elevator", 19.0f,
+    create_and_add_event(game, "New objectif : Inspect the elevator", 19.0f,
     EVENT_MESSAGE);
-    game->narrative.objectif = "Inspect the elevator...";
+    strcpy(game->narrative.objectif, "Inspect the elevator...");
     sfText_setString(game->ui.pause_menu_ui.objective_ui.chapter_text,
         "The Backrooms.");
     sfText_setString(game->ui.pause_menu_ui.objective_ui.objective_text,
@@ -77,7 +77,7 @@ static void add_all_event(game_t *game)
     EVENT_PLAY_SOUND);
     game->room_manager->elevator[7][11] = 5;
     create_and_add_event(game,
-    "You feel strange,this elevator \ntakes so long...", 5.0f, EVENT_MESSAGE);
+    "It feels strange,this elevator \ntakes so long...", 5.0f, EVENT_MESSAGE);
     create_and_add_event(game, (void *)6, 16.0f, EVENT_TRANSITION);
     create_and_add_event(game, (void *)POOL_ROOMS, 19.0f, EVENT_CHANGE_LEVEL);
     create_and_add_event(game, (void *)(block_data), 19.0f, EVENT_SUPPR_BLOCK);

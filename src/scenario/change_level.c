@@ -10,8 +10,8 @@
 static void change_level_one(game_t *game)
 {
     game->level = LEVEL_1;
-    game->player->x = 16179;
-    game->player->y = 16132;
+    game->player->x = SPAWN_X;
+    game->player->y = SPAWN_Y;
     create_enemy(BACTERIA, game, 0, (sfVector2f) {15271, 15465});
     create_enemy(BACTERIA, game, 0, (sfVector2f) {15488, 16014});
     sfMusic_play(game->sound_effects.main_music);
@@ -22,7 +22,6 @@ static void change_level_one(game_t *game)
 
 static void change_real_world(game_t *game)
 {
-    printf("cicici\n");
     game->level = REAL_WORLD;
     game->info_level.is_player_is_in_sp_room = HOTEL;
     game->player->x = 100;

@@ -82,6 +82,7 @@ static void destroy_clock(game_t *game)
     sfClock_destroy(clock.weapons_clock);
     sfClock_destroy(clock.timer_clock);
     sfClock_destroy(clock.degat_clock);
+    sfClock_destroy(clock.mouvement);
     sfClock_destroy(game->screen_shake.shake_clock);
 }
 
@@ -90,16 +91,13 @@ void destroy_narrative(game_t *game)
     narrative_event_t *current = game->narrative.quest;
     narrative_event_t *next;
 
-    if (game->narrative.current_chapter)
-        free(game->narrative.current_chapter);
-    if (game->narrative.objectif)
-        free(game->narrative.objectif);
     while (current) {
         next = current->next;
         if (current && game->narrative.chapter < 7)
             free(current);
         current = next;
     }
+    game->narrative.quest = NULL;
 }
 
 void destroy_pl_ui(game_t *game)
