@@ -77,3 +77,9 @@ bool is_visible(game_t *game, enemy_t *e)
     } else
         return false;
 }
+
+void handle_player_death(game_t *game)
+{
+    create_and_add_event(game, (void *)3, 0.0f, EVENT_TRANSITION);
+    create_and_add_event(game, NULL, 4.0f, EVENT_RESPAWN_PLAYER);
+}
