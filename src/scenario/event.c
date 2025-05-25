@@ -68,6 +68,24 @@ static void delete_block(game_t *game, int *data)
         free(data);
 }
 
+void respawn_player(game_t *game)
+{
+    game->game_variable.health = 100;
+    switch (game->level) {
+        case LEVEL_1:
+            game->player->x = SPAWN_X;
+            game->player->y = SPAWN_Y;
+            break;
+        case POOL_ROOMS:
+            game->player->x = SPAWN_X;
+            game->player->y = SPAWN_Y;
+            break;
+        default:
+            break;
+    }
+    create_screen_msg(game, "You have been revived at the elevator", 4.0f);
+}
+
 static void new_switch(game_t *game)
 {
     switch (game->events_manager->type) {
@@ -101,6 +119,9 @@ static void do_event(game_t *game)
         break;
     case EVENT_TRANSITION:
         new_transition(game, (int)game->events_manager->data);
+        break;
+    case EVENT_RESPAWN_PLAYER:
+        respawn_player(game);
         break;
     default:
         new_switch(game);

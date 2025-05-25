@@ -33,7 +33,7 @@ static void create_all_event(game_t *game, int *block_data)
     create_and_add_event(game, (void *)game->sound_effects.elevator, 0.0f,
     EVENT_PLAY_SOUND);
     create_and_add_event(game,
-    "You feel strange,this elevator \ntakes so long...", 5.0f, EVENT_MESSAGE);
+    "It feels strange,this elevator \ntakes so long...", 5.0f, EVENT_MESSAGE);
     create_and_add_event(game, (void *)6, 16.0f, EVENT_TRANSITION);
     create_and_add_event(game, (void *)REAL_WORLD, 19.0f, EVENT_CHANGE_LEVEL);
     create_and_add_event(game, "Congrats, you finish the game.", 23.0f,

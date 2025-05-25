@@ -88,6 +88,9 @@ static void check_if_degat(game_t *game, enemy_t *e)
     !game->is_in_pause) {
         if (game->game_variable.health != 0 && e->type != ENTITY_BULLET)
             game->game_variable.health -= 10;
+        if (game->game_variable.health <= 0) {
+            handle_player_death(game);
+        }
     }
 }
 
