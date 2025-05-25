@@ -12,8 +12,9 @@ static void del_block(sfVector2f map_pos, game_t *game)
     int xi = (int)map_pos.x;
     int yi = (int)map_pos.y;
 
-    if (xi < 0 || xi >= ROOM_SIZE || yi < 0 || yi >= ROOM_SIZE)
+    if (xi < 1 || xi >= ROOM_SIZE || yi < 1 || yi >= ROOM_SIZE)
         return;
+    printf("%d, %d\n", xi, yi);
     game->room_manager->spawn[xi - 1][yi - 1] = 0;
 }
 
@@ -23,6 +24,7 @@ static void check_sp_place_r(game_t *game)
         && game->narrative.chapter == 0) {
         create_screen_msg(game, "Press E to open elevator", 0.5f);
         if (sfKeyboard_isKeyPressed(sfKeyE)) {
+        printf("%f, %f\n", game->info_level.what_block_looking.pos.x, game->info_level.what_block_looking.pos.y);
             del_block(game->info_level.what_block_looking.pos, game);
         }
     }
