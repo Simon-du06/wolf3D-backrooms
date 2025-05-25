@@ -114,7 +114,7 @@ static float calculate_ray(game_t *game, ray_info_t *ray_info,
         ray_info->i == game->game_variable.size_window.x / 2) {
         game->info_level.what_block_looking.material = *material;
         game->info_level.what_block_looking.pos =
-        VECT {block->map_x1, block->map_y1};
+        VECT {block->map_x2, block->map_y2};
     }
     return distance;
 }

@@ -4,9 +4,9 @@ sfx;100
 health;10
 stamina;100
 sanity;100
-px;137
-py;148
-angle;20.4301
-chapter;0
-inventory;2;3;3;-1;-1;-1;-1;-1;-1;-1;-1;-1;-1;-1;-1
-score;13
+px;16180
+py;16116
+angle;33.0003
+chapter;1
+inventory;2;3;3;1;1;-1;-1;-1;-1;-1;-1;-1;-1;-1;-1
+score;0

@@ -24,8 +24,10 @@ static void change_real_world(game_t *game)
 {
     game->level = REAL_WORLD;
     game->info_level.is_player_is_in_sp_room = HOTEL;
-    game->player->x = 100;
-    game->player->y = 100;
+    if (game->player->x > 300)
+        game->player->x = 100;
+    if (game->player->y > 300)
+        game->player->y = 100;
     game->narrative.chapter = 0;
     sfMusic_play(game->sound_effects.hotel_room);
     sfMusic_setLoop(game->sound_effects.hotel_room, sfTrue);
