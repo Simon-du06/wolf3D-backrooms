@@ -1,0 +1,55 @@
+name: Project Checker
+run-name: by @${{ github.actor }}
+
+env:
+  EXECUTABLES: wolf3d
+
+on: 
+  push:
+    branches-ignore:
+      - 'ga-ignore-**'
+  pull_request:
+    branches-ignore:
+      - 'ga-ignore-**'
+
+jobs:
+  check_coding_style:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/epitech/coding-style-checker:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: coding style checker
+        run: |
+          check.sh $(pwd) $(pwd)
+          if [ -f "coding-style-reports.log" ] && [ -s "coding-style-reports.log" ]; then
+            while read line; do
+              file=$(echo $line | cut -d: -f1)
+              line_num=$(echo $line | cut -d: -f2)
+              gravity=$(echo $line | cut -d: -f3)
+              message=$(echo $line | cut -d: -f4)
+              echo "::error title=$gravity coding style error,file=$file,line=$line_num::$message"
+            done < coding-style-reports.log
+            exit 84
+          fi
+
+  check_program_compilation:
+    needs: check_coding_style
+    runs-on: ubuntu-latest
+    container:
+      image: epitechcontent/epitest-docker:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: check program compilation
+        timeout-minutes: 2
+        run: make
+      - name: clean repository
+        run: make clean
+      - name: check binary
+        run: |
+          for exec in "${{ env.EXECUTABLES }}"; do
+            if [ ! -x "$exec" ]; then
+              echo "::error file=$exec::Executable doesn't exist or isn't executable"
+              exit 84
+            fi
+          done
