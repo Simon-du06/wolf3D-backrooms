@@ -13,6 +13,7 @@ static void create_event_1(game_t *game)
     0.0f, EVENT_PLAY_SOUND);
     create_and_add_event(game,
     "It feels strange,this elevator \ntakes so long...", 5.0f, EVENT_MESSAGE);
+    create_and_add_event(game, (void *)3, 14.0f, EVENT_SCREEN_SHAKE);
     create_and_add_event(game, (void *)6, 16.0f, EVENT_TRANSITION);
     create_and_add_event(game, (void *)LEVEL_1, 19.0f, EVENT_CHANGE_LEVEL);
     create_and_add_event(game, "New objectif : Inspect the elevator", 19.0f,
