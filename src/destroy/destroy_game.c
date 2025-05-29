@@ -132,6 +132,7 @@ void destroy_game(game_t *game)
     if (game->player)
         free(game->player);
     sfFont_destroy(game->ui.font);
+    sfView_destroy(game->game_variable.view);
     sfRenderWindow_destroy(game->game_variable.window);
     free(game);
 }

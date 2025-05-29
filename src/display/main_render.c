@@ -43,17 +43,20 @@ void update_screen_shake(game_t *game)
 {
     sfVector2f offset;
     sfVector2u center = game->game_variable.size_window;
+    screen_shake_t *shake = &game->screen_shake;
+    int curr_intensity = 0;
 
-    if (game->screen_shake.is_active && is_clock_good(&game->screen_shake.shake_clock, 0.1)) {
-        game->screen_shake.time_left -= 0.1f;
-        if (game->screen_shake.time_left <= 0) {
-            game->screen_shake.is_active = false;
-            sfView_setCenter(game->game_variable.view, 
+    if (shake->is_active && is_clock_good(&shake->shake_clock, 0.1)) {
+        shake->time_left -= 0.1f;
+        if (shake->time_left <= 0) {
+            shake->is_active = false;
+            sfView_setCenter(game->game_variable.view,
                 (sfVector2f){center.x / 2.0f, center.y / 2.0f});
         } else {
-            offset.x = game->screen_shake.intensity * sin(game->screen_shake.time_left * 30.0f);
-            offset.y = game->screen_shake.intensity * cos(game->screen_shake.time_left* 25.0f);
-            sfView_setCenter(game->game_variable.view, 
+            curr_intensity = shake->intensity * (1.0f - shake->time_left / shake->duration);
+            offset.x = curr_intensity * sin(shake->time_left * 30.0f);
+            offset.y = curr_intensity * cos(shake->time_left* 25.0f);
+            sfView_setCenter(game->game_variable.view,
                 (sfVector2f){center.x / 2.0f + offset.x, center.y / 2.0f + offset.y});
         }
     }
