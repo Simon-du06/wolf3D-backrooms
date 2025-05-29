@@ -18,6 +18,7 @@ static void apply_resolution(game_t *game, sfVector2u new_size, int i)
     else if (i == 1)
         new_size = (sfVector2u){800, 600};
     sfRenderWindow_destroy(game->game_variable.window);
+    sfView_destroy(game->game_variable.view);
     game->game_variable.window = init_window(new_size.x, new_size.y, "wolf3d");
     game->game_variable.size_window = sfRenderWindow_getSize(
         game->game_variable.window);

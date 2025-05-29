@@ -42,7 +42,8 @@ void which_render(game_t *game)
 void update_screen_shake(game_t *game)
 {
     sfVector2f offset;
-    sfVector2u center = game->game_variable.size_window;
+    sfVector2f center = VECT {game->game_variable.size_window.x / 2.0f,
+        game->game_variable.size_window.y / 2.0f};
     screen_shake_t *shake = &game->screen_shake;
     int curr_intensity = 0;
 
@@ -50,18 +51,17 @@ void update_screen_shake(game_t *game)
         shake->time_left -= 0.1f;
         if (shake->time_left <= 0) {
             shake->is_active = false;
-            sfView_setCenter(game->game_variable.view,
-                (sfVector2f){center.x / 2.0f, center.y / 2.0f});
+            sfView_setCenter(game->game_variable.view, center);
         } else {
-            curr_intensity = shake->intensity * (1.0f - shake->time_left / shake->duration);
+            curr_intensity = shake->intensity *
+                (1.0f - shake->time_left / shake->duration);
             offset.x = curr_intensity * sin(shake->time_left * 30.0f);
             offset.y = curr_intensity * cos(shake->time_left* 25.0f);
             sfView_setCenter(game->game_variable.view,
-                (sfVector2f){center.x / 2.0f + offset.x, center.y / 2.0f + offset.y});
+                VECT {center.x + offset.x, center.y + offset.y});
         }
     }
     sfRenderWindow_setView(game->game_variable.window, game->game_variable.view);
-    return;
 }
 
 static void render_inv(game_t *game)
