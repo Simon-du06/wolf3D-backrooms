@@ -45,12 +45,14 @@ void init_game_variable(game_t *game)
     game->game_variable.size_window = (sfVector2u){WINDOW_X, WINDOW_Y};
     game->game_variable.window = init_window(game->game_variable.size_window.x,
         game->game_variable.size_window.y, "wolf3d");
+    game->game_variable.view = sfView_createFromRect((sfFloatRect){0, 0,
+    game->game_variable.size_window.x, game->game_variable.size_window.y});
     game->game_variable.event = (sfEvent){0};
     game->game_variable.seconds = 0;
     game->transition.is_in_transition = false;
     game->transition.delay = 0.0f;
     game->transition.alpha = 0;
-    game->screen_shake.intensity = 0.0f;
+    game->screen_shake.intensity = 10.0f;
     game->screen_shake.duration = 0.0f;
     game->screen_shake.time_left = 0.0f;
     game->screen_shake.is_active = false;

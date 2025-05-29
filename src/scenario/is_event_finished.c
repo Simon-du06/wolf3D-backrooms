@@ -13,6 +13,7 @@ static void create_event_1(game_t *game)
     0.0f, EVENT_PLAY_SOUND);
     create_and_add_event(game,
     "It feels strange,this elevator \ntakes so long...", 5.0f, EVENT_MESSAGE);
+    create_and_add_event(game, (void *)8, 10.0f, EVENT_SCREEN_SHAKE);
     create_and_add_event(game, (void *)6, 16.0f, EVENT_TRANSITION);
     create_and_add_event(game, (void *)LEVEL_1, 19.0f, EVENT_CHANGE_LEVEL);
     create_and_add_event(game, "New objectif : Inspect the elevator", 19.0f,
@@ -78,11 +79,12 @@ static void add_all_event(game_t *game)
     game->room_manager->elevator[7][11] = 5;
     create_and_add_event(game,
     "It feels strange,this elevator \ntakes so long...", 5.0f, EVENT_MESSAGE);
+    create_and_add_event(game, (void *)8, 10.0f, EVENT_SCREEN_SHAKE);
     create_and_add_event(game, (void *)6, 16.0f, EVENT_TRANSITION);
     create_and_add_event(game, (void *)POOL_ROOMS, 19.0f, EVENT_CHANGE_LEVEL);
     create_and_add_event(game, (void *)(block_data), 19.0f, EVENT_SUPPR_BLOCK);
     strcpy(game->narrative.objectif, "Kill 10 thung thung");
-    create_and_add_event(game, "New objctif : Kill 10 Thung thung", 19.0f,
+    create_and_add_event(game, "New objectif : Kill 10 Thung thung", 19.0f,
         EVENT_MESSAGE);
 }
 

@@ -45,8 +45,11 @@ static void new_transition(game_t *game, int delay)
     game->transition.color = sfBlack;
 }
 
-void screen_shake_event(game_t *game, float *params)
+void screen_shake_event(game_t *game, int params)
 {
+    game->screen_shake.is_active = true;
+    game->screen_shake.duration = params;
+    game->screen_shake.time_left = params;
     return;
 }
 
@@ -93,7 +96,7 @@ static void new_switch(game_t *game)
         sfMusic_play((sfMusic *)game->events_manager->data);
         break;
     case EVENT_SCREEN_SHAKE:
-        screen_shake_event(game, (float *)game->events_manager->data);
+        screen_shake_event(game, (int)game->events_manager->data);
         break;
     case EVENT_SUPPR_BLOCK:
         delete_block(game, (int *)game->events_manager->data);

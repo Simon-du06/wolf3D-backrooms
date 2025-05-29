@@ -192,6 +192,7 @@ typedef struct game_variable {
     int stamina;
     int seconds;
     sfRenderWindow *window;
+    sfView *view;
     sfVector2u size_window;
     sfEvent event;
     sfClock *click_clock;
@@ -756,7 +757,7 @@ int is_event_5_is_finished(void *game);
 int is_event_6_is_finished(void *game);
 int is_event_7_is_finished(void *t);
 int *get_if_inspected(void);
-void screen_shake_event(game_t *game, float *params);
+void screen_shake_event(game_t *game, int params);
 void update_volume_values(game_t *game);
 
 // Step 06 - User interaction
