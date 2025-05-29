@@ -45,7 +45,7 @@ void update_screen_shake(game_t *game)
     sfVector2f center = VECT {game->game_variable.size_window.x / 2.0f,
         game->game_variable.size_window.y / 2.0f};
     screen_shake_t *shake = &game->screen_shake;
-    int curr_intensity = 0;
+    float curr_intensity = 0;
 
     if (shake->is_active && is_clock_good(&shake->shake_clock, 0.1)) {
         shake->time_left -= 0.1f;
