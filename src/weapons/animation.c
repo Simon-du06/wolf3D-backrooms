@@ -29,13 +29,13 @@ void gun_shoot(game_t *game, weapon_t *weapon)
 {
     if (weapon->type == GUN && weapon->nb_bullets == 0) {
         sfMusic_play(game->sound_effects.empty);
+        game->is_attacking = false;
         return;
     }
     move_rect(&weapon->rect, weapon->nb_frames);
     sfSprite_setTextureRect(weapon->sprite, weapon->rect);
     animate_gun(game, weapon);
     if (weapon->rect.left == 0) {
-        // move_rect(&weapon->rect, weapon->nb_frames);
         game->is_attacking = false;
         if (weapon->type == GUN)
             weapon->nb_bullets -= 1;
@@ -61,9 +61,11 @@ bool gun_reload(game_t *game, weapon_t *weapon)
 
 void draw_weapon(game_t *game, weapon_t *weapon, float delay)
 {
-    if ((game->is_attacking || game->is_reloading) &&
+    bool can_reload = (game->is_reloading && weapon->type == GUN);
+
+    if ((game->is_attacking || can_reload) &&
     is_clock_good(&game->game_variable.weapons_clock,
-    (game->is_reloading) ? delay * 2.0 : delay)) {
+    (can_reload) ? delay * 2.0 : delay)) {
         if (!gun_reload(game, weapon))
             gun_shoot(game, weapon);
     }
