@@ -25,7 +25,7 @@ static void animate_gun(game_t *game, weapon_t *weapon)
     }
 }
 
-void gun_shoot(game_t *game, weapon_t *weapon)
+static void gun_shoot(game_t *game, weapon_t *weapon)
 {
     if (weapon->type == GUN && weapon->nb_bullets == 0) {
         sfMusic_play(game->sound_effects.empty);
@@ -42,7 +42,7 @@ void gun_shoot(game_t *game, weapon_t *weapon)
     }
 }
 
-bool gun_reload(game_t *game, weapon_t *weapon)
+static bool gun_reload(game_t *game, weapon_t *weapon)
 {
     if (game->is_reloading == false || weapon->type != GUN)
         return false;

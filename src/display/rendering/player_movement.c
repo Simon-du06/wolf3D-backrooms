@@ -35,7 +35,7 @@ static float get_backward_position_y(player_t *player, int move_speed)
     return player->y - move_speed * sin(player->angle);
 }
 
-static float calculate_head_bobbing(game_t *game)
+static void calculate_head_bobbing(game_t *game)
 {
     float elapsed = sfTime_asSeconds(
         sfClock_getElapsedTime(game->game_variable.timer_clock));
