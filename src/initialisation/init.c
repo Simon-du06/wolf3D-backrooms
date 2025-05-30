@@ -56,10 +56,6 @@ void init_game_variable(game_t *game)
     game->screen_shake.duration = 0.0f;
     game->screen_shake.time_left = 0.0f;
     game->screen_shake.is_active = false;
-    game->head.head_bob_time = 0.0f;
-    game->head.is_moving = false;
-    game->head.bob_intensity = 3.0f;
-    game->head.offset = 0.0f;
 }
 
 static void init_other_text(game_t *game)
@@ -134,6 +130,11 @@ static void init_all(game_t *game)
     init_floor_ceiling_shader(game);
     game->flashlightShader = load_flashlight_shader();
     game->settings.flashlight_on = true;
+    game->head.head_bob_time = 0.0f;
+    game->head.is_moving = false;
+    game->head.bob_intensity = 3.3f;
+    game->head.offset = 0.0f;
+    game->is_running = false;
 }
 
 static int check_error_room(game_t *game)

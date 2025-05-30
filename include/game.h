@@ -585,6 +585,7 @@ typedef struct {
     room_manager_t *room_manager;
     bool is_in_pause;
     bool is_attacking;
+    bool is_running;
     transition_t transition;
     screen_shake_t screen_shake;
     head_bob_t head;

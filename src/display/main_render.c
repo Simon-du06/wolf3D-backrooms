@@ -39,7 +39,8 @@ void which_render(game_t *game)
     }
 }
 
-void update_screen_shake(game_t *game, game_variable_t *var, screen_shake_t *shake)
+void update_screen_shake(game_t *game, game_variable_t *var,
+    screen_shake_t *shake)
 {
     sfVector2f offset;
     sfVector2f center = VECT {var->size_window.x / 2.0f,
