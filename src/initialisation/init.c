@@ -110,6 +110,7 @@ void init_enemy_textures(game_t *game)
         "assets/sprites/bacteria_walk.png", NULL);
     game->bullet_texture = sfTexture_createFromFile(
         "assets/sprites/bullet.png", NULL);
+    game->is_reloading = false;
 }
 
 static void init_all(game_t *game)

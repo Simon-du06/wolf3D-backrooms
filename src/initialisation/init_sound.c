@@ -24,6 +24,10 @@ void init_sound(game_t *game)
     sfMusic_createFromFile("./assets/sound_effect/shot.mp3");
     game->sound_effects.buzzing =
     sfMusic_createFromFile("./assets/sound_effect/buzzing.mp3");
+    game->sound_effects.reload =
+    sfMusic_createFromFile("./assets/sound_effect/reload.mp3");
+    game->sound_effects.empty =
+    sfMusic_createFromFile("./assets/sound_effect/empty_gun.mp3");
 }
 
 void init_sfx(game_t *game, panel_info_t *panel_info)
