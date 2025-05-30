@@ -39,7 +39,7 @@ void which_render(game_t *game)
     }
 }
 
-void update_screen_shake(game_variable_t *var, screen_shake_t *shake)
+void update_screen_shake(game_t *game, game_variable_t *var, screen_shake_t *shake)
 {
     sfVector2f offset;
     sfVector2f center = VECT {var->size_window.x / 2.0f,
@@ -59,7 +59,8 @@ void update_screen_shake(game_variable_t *var, screen_shake_t *shake)
             sfView_setCenter(var->view,
                 VECT {center.x + offset.x, center.y + offset.y});
         }
-    }
+    } else if (game->head.is_moving && is_clock_good(&shake->shake_clock, 0.1))
+        sfView_setCenter(var->view, VECT {center.x, center.y + game->head.offset});
     sfRenderWindow_setView(var->window, var->view);
 }
 
@@ -107,7 +108,7 @@ static void render_pl_ui(game_t *game)
 void render(game_t *game)
 {
     sfRenderWindow_clear(game->game_variable.window, sfBlack);
-    update_screen_shake(&game->game_variable, &game->screen_shake);
+    update_screen_shake(game, &game->game_variable, &game->screen_shake);
     which_render(game);
     render_pl_ui(game);
     render_transition(game);

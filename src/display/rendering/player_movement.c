@@ -71,11 +71,28 @@ static void handle_rotation(player_t *player, float rotation_speed)
         player->angle += rotation_speed;
 }
 
+static float calculate_head_bobbing(game_t *game)
+{
+    float elapsed = sfTime_asSeconds(sfClock_getElapsedTime(game->game_variable.timer_clock));
+    float bob_offset = 0.0f;
+
+    if (!game->head.is_moving) {
+        game->head.head_bob_time *= 0.9f;
+        if (fabs(game->head.head_bob_time) < 0.01f)
+            game->head.head_bob_time = 0.0f;
+        return 0.0f;
+    }
+    game->head.head_bob_time += elapsed * 8.0f;
+    bob_offset = sin(game->head.head_bob_time) * game->head.bob_intensity;
+    game->head.offset = bob_offset;
+}
+
 void update_player(game_t *game, player_t *player)
 {
     int move_speed = 2;
     float rotation_speed = 0.03 * game->settings.mouse_sensitivity;
-
+    
+    game->head.is_moving = false;
     if (!is_clock_good(&game->game_variable.mouvement, 0.01))
         return;
     if (game->is_in_pause == true)
@@ -83,6 +100,8 @@ void update_player(game_t *game, player_t *player)
     if (sfKeyboard_isKeyPressed(sfKeyZ) ||
         sfKeyboard_isKeyPressed(sfKeyUp)) {
         handle_forward_movement(game, player, move_speed);
+        game->head.is_moving = true;
+        calculate_head_bobbing(game);
     }
     if (sfKeyboard_isKeyPressed(sfKeyS) ||
         sfKeyboard_isKeyPressed(sfKeyDown)) {

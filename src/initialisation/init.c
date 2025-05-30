@@ -56,6 +56,10 @@ void init_game_variable(game_t *game)
     game->screen_shake.duration = 0.0f;
     game->screen_shake.time_left = 0.0f;
     game->screen_shake.is_active = false;
+    game->head.head_bob_time = 0.0f;
+    game->head.is_moving = false;
+    game->head.bob_intensity = 3.0f;
+    game->head.offset = 0.0f;
 }
 
 static void init_other_text(game_t *game)

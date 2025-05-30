@@ -555,6 +555,13 @@ typedef struct {
 } transition_t;
 
 typedef struct {
+    float head_bob_time;
+    bool is_moving;
+    float bob_intensity;
+    float offset;
+} head_bob_t;
+
+typedef struct {
     float intensity;
     float duration;
     float time_left;
@@ -580,6 +587,7 @@ typedef struct {
     bool is_attacking;
     transition_t transition;
     screen_shake_t screen_shake;
+    head_bob_t head;
     sfShader *flashlightShader;
     sfTexture *tung_sahur_texture;
     sfTexture *bacteria_texture;
