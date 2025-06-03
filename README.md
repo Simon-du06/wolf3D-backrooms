@@ -84,7 +84,7 @@ Your goal is simple: survive and find a way back to reality. But beware - you're
 - **Procedural Rooms**: Randomly generated room layouts
 - **Save System**: Progress is automatically saved
 - **Multiple Levels**: Hotel, Backrooms, and Pool Rooms environments
-- **Entity**: Different enemy types
+- **Entity**: Different enemy types animated by myself
 - **Inventory System**: Collect and manage items
 - **Audio System**: Atmospheric music and sound effects
 
