@@ -110,6 +110,7 @@ void init_enemy_textures(game_t *game)
         "assets/sprites/bacteria_walk.png", NULL);
     game->bullet_texture = sfTexture_createFromFile(
         "assets/sprites/bullet.png", NULL);
+    game->is_reloading = false;
 }
 
 static void init_all(game_t *game)
@@ -130,6 +131,11 @@ static void init_all(game_t *game)
     init_floor_ceiling_shader(game);
     game->flashlightShader = load_flashlight_shader();
     game->settings.flashlight_on = true;
+    game->head.head_bob_time = 0.0f;
+    game->head.is_moving = false;
+    game->head.bob_intensity = 3.3f;
+    game->head.offset = 0.0f;
+    game->is_running = false;
 }
 
 static int check_error_room(game_t *game)

@@ -42,9 +42,11 @@ static void check_input(game_t *game, sfEvent *event)
     if (game->all_msg != NULL &&
     is_clock_good(&game->game_variable.screen_clock, 0.1))
         check_screen_msg(game);
-    if (sfKeyboard_isKeyPressed(sfKeyR) &&
+    if (sfKeyboard_isKeyPressed(sfKeyTab) &&
     is_clock_good(&game->game_variable.escape_clock, 0.5f))
         game->ui.inventory_ui.is_visible = !(game->ui.inventory_ui.is_visible);
+    if (sfKeyboard_isKeyPressed(sfKeyR))
+        game->is_reloading = true;
 }
 
 void analyse_events(sfRenderWindow *window, sfEvent *event, game_t *game)

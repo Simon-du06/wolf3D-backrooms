@@ -323,6 +323,8 @@ typedef struct all_sound_effect {
     sfMusic *hotel_room;
     sfMusic *pool_room;
     sfMusic *buzzing;
+    sfMusic *reload;
+    sfMusic *empty;
 } all_sound_effects_t;
 
 // ─────────────────────────────────────────────────────
@@ -369,6 +371,7 @@ typedef struct weapon_s {
     sfVector2f target_position;
     which_item_t type;
     int nb_frames;
+    int nb_bullets;
 } weapon_t;
 
 typedef struct {
@@ -555,6 +558,13 @@ typedef struct {
 } transition_t;
 
 typedef struct {
+    float head_bob_time;
+    bool is_moving;
+    float bob_intensity;
+    float offset;
+} head_bob_t;
+
+typedef struct {
     float intensity;
     float duration;
     float time_left;
@@ -578,8 +588,11 @@ typedef struct {
     room_manager_t *room_manager;
     bool is_in_pause;
     bool is_attacking;
+    bool is_reloading;
+    bool is_running;
     transition_t transition;
     screen_shake_t screen_shake;
+    head_bob_t head;
     sfShader *flashlightShader;
     sfTexture *tung_sahur_texture;
     sfTexture *bacteria_texture;

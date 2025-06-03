@@ -25,17 +25,49 @@ static void animate_gun(game_t *game, weapon_t *weapon)
     }
 }
 
+static void gun_shoot(game_t *game, weapon_t *weapon)
+{
+    if (weapon->type == GUN && weapon->nb_bullets == 0) {
+        sfMusic_play(game->sound_effects.empty);
+        game->is_attacking = false;
+        return;
+    }
+    move_rect(&weapon->rect, weapon->nb_frames);
+    sfSprite_setTextureRect(weapon->sprite, weapon->rect);
+    animate_gun(game, weapon);
+    if (weapon->rect.left == 0) {
+        game->is_attacking = false;
+        if (weapon->type == GUN)
+            weapon->nb_bullets -= 1;
+    }
+}
+
+static bool gun_reload(game_t *game, weapon_t *weapon)
+{
+    if (game->is_reloading == false || weapon->type != GUN)
+        return false;
+    if (weapon->rect.left == 0)
+        sfMusic_play(game->sound_effects.reload);
+    weapon->rect.top = weapon->rect.height;
+    move_rect(&weapon->rect, weapon->nb_frames);
+    sfSprite_setTextureRect(weapon->sprite, weapon->rect);
+    if (weapon->rect.left == 0) {
+        weapon->nb_bullets = 6;
+        weapon->rect.top = 0;
+        game->is_reloading = false;
+    }
+    return true;
+}
+
 void draw_weapon(game_t *game, weapon_t *weapon, float delay)
 {
-    if (game->is_attacking &&
-    is_clock_good(&game->game_variable.weapons_clock, delay)) {
-        move_rect(&weapon->rect, weapon->nb_frames);
-        sfSprite_setTextureRect(weapon->sprite, weapon->rect);
-        animate_gun(game, weapon);
-        if (weapon->rect.left == 0) {
-            move_rect(&weapon->rect, weapon->nb_frames);
-            game->is_attacking = false;
-        }
+    bool can_reload = (game->is_reloading && weapon->type == GUN);
+
+    if ((game->is_attacking || can_reload) &&
+    is_clock_good(&game->game_variable.weapons_clock,
+    (can_reload) ? delay * 2.0 : delay)) {
+        if (!gun_reload(game, weapon))
+            gun_shoot(game, weapon);
     }
     sfRenderWindow_drawSprite(game->game_variable.window,
         weapon->sprite, NULL);
@@ -69,12 +101,13 @@ void create_gun(game_t *game)
 
     gun.texture = sfTexture_createFromFile(
     "assets/sprites/pistol.png", NULL);
-    gun.rect = (sfIntRect) {0, 0, 110, 169};
+    gun.rect = (sfIntRect) {0, 0, 110, 183};
     gun.position = VECT {game->game_variable.size_window.x / 2,
         game->game_variable.size_window.y};
     gun.scale = (sfVector2f) {2, 2};
     gun.sprite = sfSprite_create();
     gun.nb_frames = 5;
+    gun.nb_bullets = 6;
     gun.type = GUN;
     sfSprite_setPosition(gun.sprite, gun.position);
     sfSprite_setScale(gun.sprite, gun.scale);
