@@ -2,7 +2,7 @@
 ![Wolf3d](https://i.imgur.com/GbraP7X.png)
 A horror-themed 3D raycasting game inspired by the Backrooms concept, built with CSFML.
 
-## 📋 Table des Matières
+## 📋 Summary
 
 - [🎮 Story](#-story)
 - [🎯 Objectives](#-objectives)
@@ -84,7 +84,7 @@ Your goal is simple: survive and find a way back to reality. But beware - you're
 - **Procedural Rooms**: Randomly generated room layouts
 - **Save System**: Progress is automatically saved
 - **Multiple Levels**: Hotel, Backrooms, and Pool Rooms environments
-- **Entity AI**: Different enemy types with varying behaviors
+- **Entity**: Different enemy types
 - **Inventory System**: Collect and manage items
 - **Audio System**: Atmospheric music and sound effects
 
@@ -100,8 +100,6 @@ Access the settings menu to customize:
 The game features atmospheric audio including:
 - Ambient music for each level
 - Sound effects for interactions and combat
-- Audio cues for important events
-- Spatial audio for immersive experience
 
 ## 💾 Save System
 
