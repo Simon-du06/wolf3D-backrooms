@@ -45,6 +45,7 @@ static void calculate_head_bobbing(game_t *game)
         game->head.head_bob_time *= 0.9f;
         if (fabs(game->head.head_bob_time) < 0.01f)
             game->head.head_bob_time = 0.0f;
+        return;
     }
     game->head.head_bob_time += elapsed * 8.0f;
     bob_offset = sin(game->head.head_bob_time) * game->head.bob_intensity;
