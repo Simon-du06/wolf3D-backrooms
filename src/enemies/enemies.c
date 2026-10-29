@@ -59,13 +59,13 @@ static void update_bullet(game_t *game, enemy_t *e)
 
 static void update_sprite(game_t *game, enemy_t *e)
 {
-    int max_value = e->rect.width * e->nb_frames;
+    int max_value = e->rect.size.x * e->nb_frames;
 
     if (!is_clock_good(&game->game_variable.sprite_clock, 0.1))
         return;
-    e->rect.left += e->rect.width;
-    if (max_value <= e->rect.left)
-        e->rect.left = 0;
+    e->rect.position.x += e->rect.size.x;
+    if (max_value <= e->rect.position.x)
+        e->rect.position.x = 0;
     sfSprite_setTextureRect(e->sprite, e->rect);
 }
 

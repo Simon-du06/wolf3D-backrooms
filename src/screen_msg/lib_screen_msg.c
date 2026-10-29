@@ -18,8 +18,8 @@ static void update_pos(screen_msg_t *current,
     float y_start = window_size.y * 0.05f;
     float y_pos = y_start + index * spacing;
     sfFloatRect text_bounds = sfText_getLocalBounds(current->text);
-    float x_pos = (window_size.x - text_bounds.width) / 2.0f
-        - text_bounds.left;
+    float x_pos = (window_size.x - text_bounds.size.x) / 2.0f
+        - text_bounds.position.x;
 
     sfText_setPosition(current->text, (sfVector2f){x_pos, y_pos});
 }
@@ -90,8 +90,7 @@ void create_screen_msg(game_t *game, char const *text, float time_appear)
         check_screen_msg_exist(game, text, time_appear))
         return;
     new = malloc(sizeof(screen_msg_t));
-    new->text = sfText_create();
-    sfText_setFont(new->text, game->ui.font);
+    new->text = sfText_create(game->ui.font);
     sfText_setString(new->text, text);
     new->time_appear = time_appear;
     new->next = NULL;

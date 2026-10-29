@@ -42,7 +42,7 @@ void init_sfx(game_t *game, panel_info_t *panel_info)
     float sfx_label_y = val_y + btn_height + (*panel_info).height * 0.04f;
 
     init_sfx_label(vol_ui, panel_info, sfx_label_y, &sfx_label_bounds);
-    sfx_btn_y = sfx_label_y + sfx_label_bounds.height +
+    sfx_btn_y = sfx_label_y + sfx_label_bounds.size.y +
     (*panel_info).height * 0.06f;
     init_volume_sfx_controls(vol_ui, game, panel_info, sfx_btn_y);
     init_volume_sfx_value(vol_ui, panel_info, sfx_btn_y);

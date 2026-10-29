@@ -45,8 +45,8 @@ static void init_volume_music_value(volume_ui_t *vol_ui, panel_info_t *info)
     init_text(&vol_ui->value_text, "100", info->font);
     sfText_setCharacterSize(vol_ui->value_text, btn_height * 0.7f);
     val_bounds = sfText_getLocalBounds(vol_ui->value_text);
-    val_x = info->x + (info->width - val_bounds.width) / 2.0f
-    - val_bounds.left;
+    val_x = info->x + (info->width - val_bounds.size.x) / 2.0f
+    - val_bounds.position.x;
     val_y = btn_y + btn_height * 0.1f;
     sfText_setPosition(vol_ui->value_text, (sfVector2f){val_x, val_y});
 }
@@ -98,8 +98,8 @@ void init_volume_sfx_value(volume_ui_t *vol_ui,
     init_text(&vol_ui->sfx_value_text, "100", info->font);
     sfText_setCharacterSize(vol_ui->sfx_value_text, btn_height * 0.7f);
     sfx_val_bounds = sfText_getLocalBounds(vol_ui->sfx_value_text);
-    sfx_val_x = info->x + (info->width - sfx_val_bounds.width) / 2.0f
-    - sfx_val_bounds.left;
+    sfx_val_x = info->x + (info->width - sfx_val_bounds.size.x) / 2.0f
+    - sfx_val_bounds.position.x;
     sfx_val_y = sfx_btn_y + btn_height * 0.1f;
     sfText_setPosition(vol_ui->sfx_value_text,
         (sfVector2f){sfx_val_x, sfx_val_y});
@@ -114,8 +114,8 @@ void init_sfx_label(volume_ui_t *vol_ui, panel_info_t *info,
     init_text(&vol_ui->sfx_label, "Volume SFX", info->font);
     sfText_setCharacterSize(vol_ui->sfx_label, btn_height * 0.5f);
     *bounds = sfText_getLocalBounds(vol_ui->sfx_label);
-    sfx_label_x = info->x + (info->width - bounds->width) / 2.0f -
-        bounds->left;
+    sfx_label_x = info->x + (info->width - bounds->size.x) / 2.0f -
+        bounds->position.x;
     sfText_setPosition(vol_ui->sfx_label,
         (sfVector2f){sfx_label_x, sfx_label_y});
 }

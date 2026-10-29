@@ -38,17 +38,16 @@ void create_bacteria(game_t *game, float delay,
         return;
     bacteria->position = pos;
     bacteria->texture = game->bacteria_texture;
-    bacteria->rect = (sfIntRect) {0, 0, 512, 768};
+    bacteria->rect = (sfIntRect) {{0, 0}, {512, 768}};
     bacteria->scale = (sfVector2f) {15, 15};
-    bacteria->sprite = sfSprite_create();
+    bacteria->sprite = sfSprite_create(bacteria->texture);
     bacteria->nb_frames = 4;
     bacteria->type = BACTERIA;
     bacteria->speed = 0.8f;
     sfSprite_setScale(bacteria->sprite, bacteria->scale);
-    sfSprite_setTexture(bacteria->sprite, bacteria->texture, sfTrue);
     sfSprite_setTextureRect(bacteria->sprite, bacteria->rect);
-    sfSprite_setOrigin(bacteria->sprite, VECT {bacteria->rect.width / 2.0f,
-    bacteria->rect.height / 2.0f});
+    sfSprite_setOrigin(bacteria->sprite, VECT {bacteria->rect.size.x / 2.0f,
+    bacteria->rect.size.y / 2.0f});
     add_linkedlist(game, bacteria);
 }
 
@@ -60,18 +59,17 @@ void create_tung_sahur(game_t *game, float delay, sfVector2f pos)
         return;
     tung_sahur->position = pos;
     tung_sahur->texture = game->tung_sahur_texture;
-    tung_sahur->rect = (sfIntRect) {0, 1024, 1024, 1024};
+    tung_sahur->rect = (sfIntRect) {{0, 1024}, {1024, 1024}};
     tung_sahur->scale = (sfVector2f) {20, 20};
-    tung_sahur->sprite = sfSprite_create();
+    tung_sahur->sprite = sfSprite_create(tung_sahur->texture);
     tung_sahur->lost_timer = delay;
     tung_sahur->nb_frames = 8;
     tung_sahur->type = TUNG_SAHUR;
     tung_sahur->speed = 0.75f;
     sfSprite_setScale(tung_sahur->sprite, tung_sahur->scale);
-    sfSprite_setTexture(tung_sahur->sprite, tung_sahur->texture, sfTrue);
     sfSprite_setTextureRect(tung_sahur->sprite, tung_sahur->rect);
-    sfSprite_setOrigin(tung_sahur->sprite, VECT {tung_sahur->rect.width / 2.0f,
-    tung_sahur->rect.height / 2.0f});
+    sfSprite_setOrigin(tung_sahur->sprite, VECT {tung_sahur->rect.size.x / 2.0f,
+    tung_sahur->rect.size.y / 2.0f});
     add_linkedlist(game, tung_sahur);
 }
 
@@ -96,15 +94,14 @@ void create_bullet(game_t *game, sfVector2f pos)
     bullet->position = pos;
     bullet->scale = (sfVector2f) {5, 5};
     bullet->texture = game->bullet_texture;
-    bullet->rect = (sfIntRect) {0, 30, 30, 30};
+    bullet->rect = (sfIntRect) {{0, 30}, {30, 30}};
     bullet->scale = (sfVector2f) {4, 4};
-    bullet->sprite = sfSprite_create();
+    bullet->sprite = sfSprite_create(bullet->texture);
     bullet->nb_frames = 8;
     bullet->target_position = VECT {cos(game->player->angle),
         sin(game->player->angle)};
     bullet->type = ENTITY_BULLET;
     init_other(bullet);
     sfSprite_setScale(bullet->sprite, bullet->scale);
-    sfSprite_setTexture(bullet->sprite, bullet->texture, sfTrue);
     add_linkedlist(game, bullet);
 }

@@ -9,16 +9,16 @@
 
 static void move_rect(sfIntRect *rect, int nb_frames)
 {
-    int max_rect = rect->width * nb_frames;
+    int max_rect = rect->size.x * nb_frames;
 
-    rect->left += rect->width;
-    if (max_rect <= rect->left)
-        rect->left = 0;
+    rect->position.x += rect->size.x;
+    if (max_rect <= rect->position.x)
+        rect->position.x = 0;
 }
 
 static void animate_gun(game_t *game, weapon_t *weapon)
 {
-    if (weapon->type == GUN && weapon->rect.left == 0) {
+    if (weapon->type == GUN && weapon->rect.position.x == 0) {
         sfMusic_play(game->sound_effects.gunshot);
         create_enemy(ENTITY_BULLET, game, 0.0f,
         VECT {game->player->x, game->player->y});
@@ -35,7 +35,7 @@ static void gun_shoot(game_t *game, weapon_t *weapon)
     move_rect(&weapon->rect, weapon->nb_frames);
     sfSprite_setTextureRect(weapon->sprite, weapon->rect);
     animate_gun(game, weapon);
-    if (weapon->rect.left == 0) {
+    if (weapon->rect.position.x == 0) {
         game->is_attacking = false;
         if (weapon->type == GUN)
             weapon->nb_bullets -= 1;
@@ -46,14 +46,14 @@ static bool gun_reload(game_t *game, weapon_t *weapon)
 {
     if (game->is_reloading == false || weapon->type != GUN)
         return false;
-    if (weapon->rect.left == 0)
+    if (weapon->rect.position.x == 0)
         sfMusic_play(game->sound_effects.reload);
-    weapon->rect.top = weapon->rect.height;
+    weapon->rect.position.y = weapon->rect.size.y;
     move_rect(&weapon->rect, weapon->nb_frames);
     sfSprite_setTextureRect(weapon->sprite, weapon->rect);
-    if (weapon->rect.left == 0) {
+    if (weapon->rect.position.x == 0) {
         weapon->nb_bullets = 6;
-        weapon->rect.top = 0;
+        weapon->rect.position.y = 0;
         game->is_reloading = false;
     }
     return true;
@@ -79,19 +79,18 @@ void create_knife(game_t *game)
 
     knife.texture = sfTexture_createFromFile(
     "assets/sprites/knife.png", NULL);
-    knife.rect = (sfIntRect) {0, 0, 408, 612};
+    knife.rect = (sfIntRect) {{0, 0}, {408, 612}};
     knife.position = VECT {game->game_variable.size_window.x / 2,
         game->game_variable.size_window.y};
     knife.scale = (sfVector2f) {0.6, 0.6};
-    knife.sprite = sfSprite_create();
+    knife.sprite = sfSprite_create(knife.texture);
     knife.nb_frames = 4;
     knife.type = KNIFE;
     sfSprite_setPosition(knife.sprite, knife.position);
     sfSprite_setScale(knife.sprite, knife.scale);
-    sfSprite_setTexture(knife.sprite, knife.texture, sfTrue);
     sfSprite_setTextureRect(knife.sprite, knife.rect);
-    sfSprite_setOrigin(knife.sprite, VECT {knife.rect.width / 2.0f,
-    knife.rect.height});
+    sfSprite_setOrigin(knife.sprite, VECT {knife.rect.size.x / 2.0f,
+    knife.rect.size.y});
     game->ui.knife = knife;
 }
 
@@ -101,20 +100,19 @@ void create_gun(game_t *game)
 
     gun.texture = sfTexture_createFromFile(
     "assets/sprites/pistol.png", NULL);
-    gun.rect = (sfIntRect) {0, 0, 110, 183};
+    gun.rect = (sfIntRect) {{0, 0}, {110, 183}};
     gun.position = VECT {game->game_variable.size_window.x / 2,
         game->game_variable.size_window.y};
     gun.scale = (sfVector2f) {2, 2};
-    gun.sprite = sfSprite_create();
+    gun.sprite = sfSprite_create(gun.texture);
     gun.nb_frames = 5;
     gun.nb_bullets = 6;
     gun.type = GUN;
     sfSprite_setPosition(gun.sprite, gun.position);
     sfSprite_setScale(gun.sprite, gun.scale);
-    sfSprite_setTexture(gun.sprite, gun.texture, sfTrue);
     sfSprite_setTextureRect(gun.sprite, gun.rect);
-    sfSprite_setOrigin(gun.sprite, VECT {gun.rect.width / 2.0f - 75,
-    gun.rect.height});
+    sfSprite_setOrigin(gun.sprite, VECT {gun.rect.size.x / 2.0f - 75,
+    gun.rect.size.y});
     game->ui.gun = gun;
 }
 
@@ -145,5 +143,5 @@ void update_timer(game_t *game)
     sfText_setString(game->ui.pl_ui.timer, timer);
     bounds = sfText_getLocalBounds(game->ui.pl_ui.timer);
     sfText_setPosition(game->ui.pl_ui.timer,
-        VECT {game->game_variable.size_window.x - bounds.width - 10, 0});
+        VECT {game->game_variable.size_window.x - bounds.size.x - 10, 0});
 }

@@ -77,11 +77,13 @@ static void set_floor_ceiling_vertices(fc_params_t p,
 static void render_floor_ceiling_row(sfRenderWindow *window, game_t *game,
     vertex_arrays_t *vertices, floor_ceiling_params_t *params)
 {
-    sfRenderStates floor_states = {sfBlendAlpha, sfTransform_Identity,
-        get_floor_tex_from_lev(game), NULL};
-    sfRenderStates ceiling_states = {sfBlendAlpha, sfTransform_Identity,
-        get_ceil_text_from_lev(game), NULL};
+    sfRenderStates floor_states = sfRenderStates_default;
+    sfRenderStates ceiling_states = sfRenderStates_default;
 
+    floor_states.coordinateType = sfCoordinateTypePixels;
+    floor_states.texture = get_floor_tex_from_lev(game);
+    ceiling_states.coordinateType = sfCoordinateTypePixels;
+    ceiling_states.texture = get_ceil_text_from_lev(game);
     if (game->level == REAL_WORLD)
         floor_states.texture = game->all_text.hotel_floor;
     sfRenderWindow_drawPrimitives(window, vertices->floor,

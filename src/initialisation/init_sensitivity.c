@@ -64,8 +64,8 @@ static void init_sensitivity_value(sensitivity_ui_t *sens_ui,
     init_text(&sens_ui->value_text, "1.0", info->font);
     sfText_setCharacterSize(sens_ui->value_text, btn_height * 0.5f);
     val_bounds = sfText_getLocalBounds(sens_ui->value_text);
-    val_x = info->x + (info->width - val_bounds.width) / 2.0f
-        - val_bounds.left;
+    val_x = info->x + (info->width - val_bounds.size.x) / 2.0f
+        - val_bounds.position.x;
     val_y = btn_y + btn_height * 0.1f;
     sfText_setPosition(sens_ui->value_text, (sfVector2f){val_x, val_y});
 }

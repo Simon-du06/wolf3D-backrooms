@@ -11,11 +11,10 @@ sfRenderWindow *init_window(unsigned int width,
     unsigned int height, const char *title)
 {
     sfRenderWindow *window;
-    sfVideoMode video_mode = (sfVideoMode) {width, height, 32};
-    sfUint32 fullscreen = (width == 1920) ? sfFullscreen : sfNone;
+    sfVideoMode video_mode = (sfVideoMode) {{width, height}, 32};
+    sfWindowState state = (width == 1920) ? sfFullscreen : sfWindowed;
 
-    window = sfRenderWindow_create(video_mode, title,
-        sfClose | fullscreen, NULL);
+    window = sfRenderWindow_create(video_mode, title, sfClose, state, NULL);
     sfRenderWindow_setFramerateLimit(window, 60);
     return window;
 }
@@ -45,8 +44,8 @@ void init_game_variable(game_t *game)
     game->game_variable.size_window = (sfVector2u){WINDOW_X, WINDOW_Y};
     game->game_variable.window = init_window(game->game_variable.size_window.x,
         game->game_variable.size_window.y, "wolf3d");
-    game->game_variable.view = sfView_createFromRect((sfFloatRect){0, 0,
-    game->game_variable.size_window.x, game->game_variable.size_window.y});
+    game->game_variable.view = sfView_createFromRect((sfFloatRect){{0, 0},
+    {game->game_variable.size_window.x, game->game_variable.size_window.y}});
     game->game_variable.event = (sfEvent){0};
     game->game_variable.seconds = 0;
     game->transition.is_in_transition = false;
@@ -89,8 +88,8 @@ void init_game_texture(game_t *game)
     init_other_text(game);
     game->is_in_pause = false;
     game->all_msg = NULL;
-    sfTexture_setRepeated(game->all_text.level1_floor, sfTrue);
-    sfTexture_setRepeated(game->all_text.level1_ceiling, sfTrue);
+    sfTexture_setRepeated(game->all_text.level1_floor, true);
+    sfTexture_setRepeated(game->all_text.level1_ceiling, true);
 }
 
 static void init_level_info(game_t *game)

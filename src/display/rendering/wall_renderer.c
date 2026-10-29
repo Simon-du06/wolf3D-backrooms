@@ -73,7 +73,7 @@ static sfVertexArray *create_quad(sfVector2f vertices[4], block_t *block,
     sfVertex v4 = {.position = vertices[3], .color = sfWhite};
 
     calculate_texture_coords(block);
-    sfVertexArray_setPrimitiveType(quad, sfQuads);
+    sfVertexArray_setPrimitiveType(quad, sfTriangleFan);
     init_vertex(&v1, &v2, block, texture_size);
     v3.texCoords = (sfVector2f){block->tex_u2 * texture_size.x, 0};
     v4.texCoords = (sfVector2f){block->tex_u1 * texture_size.x, 0};
@@ -93,10 +93,10 @@ void render_wall_convex(sfRenderWindow *window, block_t *block,
     float second_col;
     sfVector2f vertices[4];
     sfVertexArray *trapez;
-    sfRenderStates states = {.blendMode = sfBlendAlpha,
-        .transform = sfTransform_Identity,
-        .texture = texture};
+    sfRenderStates states = sfRenderStates_default;
 
+    states.coordinateType = sfCoordinateTypePixels;
+    states.texture = texture;
     size = sfRenderWindow_getSize(window);
     calculate_columns(block, game, &first_col, &second_col);
     calculate_vertices(size, block, (float[2]){first_col, second_col},

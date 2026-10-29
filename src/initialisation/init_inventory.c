@@ -21,11 +21,10 @@ void set_text(game_t *game, inventory_ui_t *inv, inv_params_t p, int i)
         sfColor_fromRGBA(100, 100, 120, 255));
     inv->ui_items[i].icon = NULL;
     inv->ui_items[i].texture = NULL;
-    inv->all_inv[i].text = sfText_create();
-    sfText_setFont(inv->all_inv[i].text, game->ui.font);
+    inv->all_inv[i].text = sfText_create(game->ui.font);
     sfText_setString(inv->all_inv[i].text, "");
     sfText_setCharacterSize(inv->all_inv[i].text, text_size);
-    sfText_setColor(inv->all_inv[i].text,
+    sfText_setFillColor(inv->all_inv[i].text,
         sfColor_fromRGBA(200, 200, 200, 255));
 }
 
@@ -41,8 +40,8 @@ void fill_each_item(game_t *game, int i, inv_params_t p)
     set_text(game, inv, p, i);
     textBounds = sfText_getLocalBounds(inv->all_inv[i].text);
     sfText_setPosition(inv->all_inv[i].text, (sfVector2f){
-        x + (p.slot_size - textBounds.width) / 2,
-        y + (p.slot_size - textBounds.height) / 2 - textBounds.top / 2});
+        x + (p.slot_size - textBounds.size.x) / 2,
+        y + (p.slot_size - textBounds.size.y) / 2 - textBounds.position.y / 2});
 }
 
 void init_all_rect(game_t *game, sfVector2u window_size)

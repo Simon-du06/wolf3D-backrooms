@@ -22,8 +22,8 @@ static void apply_resolution(game_t *game, sfVector2u new_size, int i)
     game->game_variable.window = init_window(new_size.x, new_size.y, "wolf3d");
     game->game_variable.size_window = sfRenderWindow_getSize(
         game->game_variable.window);
-    game->game_variable.view = sfView_createFromRect((sfFloatRect){0, 0,
-    game->game_variable.size_window.x, game->game_variable.size_window.y});
+    game->game_variable.view = sfView_createFromRect((sfFloatRect){{0, 0},
+    {game->game_variable.size_window.x, game->game_variable.size_window.y}});
     destroy_all_ui_menus(game);
     init_ui(game);
     update_floor_ceiling_rect(game);
@@ -40,7 +40,8 @@ int click_on_button_resolution(game_t *game)
 
     for (int i = 0; buttons[i]; i++) {
         button_bounds = sfRectangleShape_getGlobalBounds(buttons[i]->rect);
-        if (sfFloatRect_contains(&button_bounds, mouse_pos.x, mouse_pos.y)) {
+        if (sfFloatRect_contains(&button_bounds,
+            (sfVector2f){mouse_pos.x, mouse_pos.y})) {
             apply_resolution(game, new_size, i);
             sfMusic_play(game->sound_effects.click);
             return 1;
@@ -75,7 +76,8 @@ int click_on_button_sensitivity(game_t *game)
 
     for (int i = 0; buttons[i]; i++) {
         button_bounds = sfRectangleShape_getGlobalBounds(buttons[i]->rect);
-        if (sfFloatRect_contains(&button_bounds, mouse_pos.x, mouse_pos.y)) {
+        if (sfFloatRect_contains(&button_bounds,
+            (sfVector2f){mouse_pos.x, mouse_pos.y})) {
             update_sensitivity_value(game, i);
             sfMusic_play(game->sound_effects.click);
             return 1;
@@ -123,7 +125,8 @@ int click_on_button_volume(game_t *game)
 
     for (i = 0; buttons[i]; i++) {
         button_bounds = sfRectangleShape_getGlobalBounds(buttons[i]->rect);
-        if (sfFloatRect_contains(&button_bounds, mouse_pos.x, mouse_pos.y)) {
+        if (sfFloatRect_contains(&button_bounds,
+            (sfVector2f){mouse_pos.x, mouse_pos.y})) {
             update_volume(game, i);
             sfMusic_play(game->sound_effects.click);
             return 1;

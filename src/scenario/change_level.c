@@ -16,8 +16,8 @@ static void change_level_one(game_t *game)
     create_enemy(BACTERIA, game, 0, (sfVector2f) {15488, 16014});
     sfMusic_play(game->sound_effects.main_music);
     sfMusic_play(game->sound_effects.buzzing);
-    sfMusic_setLoop(game->sound_effects.main_music, sfTrue);
-    sfMusic_setLoop(game->sound_effects.buzzing, sfTrue);
+    sfMusic_setLooping(game->sound_effects.main_music, true);
+    sfMusic_setLooping(game->sound_effects.buzzing, true);
 }
 
 static void change_real_world(game_t *game)
@@ -30,7 +30,7 @@ static void change_real_world(game_t *game)
         game->player->y = 100;
     game->narrative.chapter = 0;
     sfMusic_play(game->sound_effects.hotel_room);
-    sfMusic_setLoop(game->sound_effects.hotel_room, sfTrue);
+    sfMusic_setLooping(game->sound_effects.hotel_room, true);
 }
 
 void create_all_thung(game_t *game)
@@ -51,7 +51,7 @@ static void change_pool_room(game_t *game)
     delete_all_enemy_by(game, BACTERIA);
     create_all_thung(game);
     sfMusic_play(game->sound_effects.pool_room);
-    sfMusic_setLoop(game->sound_effects.pool_room, sfTrue);
+    sfMusic_setLooping(game->sound_effects.pool_room, true);
 }
 
 void change_level(game_t *game)

@@ -19,10 +19,9 @@ sfVector2f get_central_pos(sfRenderWindow *window,
 
 void init_text(sfText **text, const char *string, sfFont *font)
 {
-    *text = sfText_create();
+    *text = sfText_create(font);
     sfText_setString(*text, string);
-    sfText_setFont(*text, font);
-    sfText_setColor(*text, sfWhite);
+    sfText_setFillColor(*text, sfWhite);
 }
 
 int size_scaled(sfRenderWindow *window)
@@ -46,8 +45,8 @@ void center_button_rect(sfRenderWindow *window, button_t *button, float y)
 {
     sfVector2u win_size = sfRenderWindow_getSize(window);
     sfFloatRect text_bounds = sfText_getLocalBounds(button->text);
-    float rect_width = text_bounds.width * 1.5f + 40;
-    float rect_height = text_bounds.height * 2.0f + 20;
+    float rect_width = text_bounds.size.x * 1.5f + 40;
+    float rect_height = text_bounds.size.y * 2.0f + 20;
     float x = (win_size.x - rect_width) / 2.0f;
     float text_x;
     float text_y;
@@ -55,7 +54,9 @@ void center_button_rect(sfRenderWindow *window, button_t *button, float y)
     sfRectangleShape_setSize(button->rect,
         (sfVector2f){rect_width, rect_height});
     sfRectangleShape_setPosition(button->rect, (sfVector2f){x, y});
-    text_x = x + (rect_width - text_bounds.width) / 2.0f - text_bounds.left;
-    text_y = y + (rect_height - text_bounds.height) / 2.0f - text_bounds.top;
+    text_x = x + (rect_width - text_bounds.size.x) / 2.0f
+        - text_bounds.position.x;
+    text_y = y + (rect_height - text_bounds.size.y) / 2.0f
+        - text_bounds.position.y;
     sfText_setPosition(button->text, (sfVector2f){text_x, text_y});
 }

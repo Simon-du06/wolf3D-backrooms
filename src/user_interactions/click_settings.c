@@ -42,7 +42,8 @@ int click_on_button_settings(game_t *game)
 
     for (int i = 0; buttons[i]; i++) {
         button_bounds = sfRectangleShape_getGlobalBounds(buttons[i]->rect);
-        if (sfFloatRect_contains(&button_bounds, mouse_pos.x, mouse_pos.y)) {
+        if (sfFloatRect_contains(&button_bounds,
+            (sfVector2f){mouse_pos.x, mouse_pos.y})) {
             sfMusic_play(game->sound_effects.click);
             ptr[i](game);
             return 1;

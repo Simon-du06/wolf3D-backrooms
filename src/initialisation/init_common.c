@@ -31,15 +31,14 @@ button_t create_button(sfVector2i pos, sfVector2i vector, char *msg,
     game_t *game)
 {
     sfRectangleShape *button = sfRectangleShape_create();
-    sfText *text = sfText_create();
+    sfText *text = sfText_create(game->ui.font);
 
     sfRectangleShape_setPosition(button, (sfVector2f) {pos.x, pos.y});
     sfRectangleShape_setSize(button, (sfVector2f) {vector.x, vector.y});
     sfRectangleShape_setFillColor(button, sfBlue);
     sfText_setPosition(text, (sfVector2f) {pos.x + 13, pos.y});
     sfText_setString(text, msg);
-    sfText_setFont(text, game->ui.font);
-    sfText_setColor(text, sfBlack);
+    sfText_setFillColor(text, sfBlack);
     return (button_t) {button, text, sfBlue, NULL, NULL, 0};
 }
 
@@ -64,7 +63,7 @@ void setup_title(sfText **title, panel_info_t *info)
     init_text(title, info->title_text, info->font);
     sfText_setCharacterSize(*title, info->title_size);
     title_bounds = sfText_getLocalBounds(*title);
-    title_x = info->x + (info->width - title_bounds.width) / 2.0f
-        - title_bounds.left;
+    title_x = info->x + (info->width - title_bounds.size.x) / 2.0f
+        - title_bounds.position.x;
     sfText_setPosition(*title, (sfVector2f){title_x, info->title_y});
 }

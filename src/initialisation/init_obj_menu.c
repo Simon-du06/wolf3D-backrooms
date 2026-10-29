@@ -17,8 +17,8 @@ static void set_pos_to_text(objective_ui_t *obj_ui,
     panel_info_t *info, float text_y)
 {
     sfFloatRect text_bounds = sfText_getLocalBounds(obj_ui->chapter_text);
-    float text_x = info->x + (info->width - text_bounds.width) / 2.0f
-        - text_bounds.left;
+    float text_x = info->x + (info->width - text_bounds.size.x) / 2.0f
+        - text_bounds.position.x;
 
     sfText_setPosition(obj_ui->chapter_text, (sfVector2f){text_x, text_y});
 }
@@ -48,8 +48,8 @@ static void init_obj_label(objective_ui_t *obj_ui,
 
     init_text(&obj_ui->objective_label, "CURRENT OBJECTIVE:", info->font);
     label_bounds = sfText_getLocalBounds(obj_ui->objective_label);
-    label_x = (info->x / 2) + (info->width - label_bounds.width) / 2.0f
-        - label_bounds.left;
+    label_x = (info->x / 2) + (info->width - label_bounds.size.x) / 2.0f
+        - label_bounds.position.x;
     sfText_setCharacterSize(obj_ui->objective_label, info->title_size * 0.7f);
     sfText_setPosition(obj_ui->objective_label,
         (sfVector2f){label_x, label_y});
@@ -69,8 +69,8 @@ static void init_objective_text(objective_ui_t *obj_ui,
     init_text(&obj_ui->objective_text, game->narrative.objectif, info->font);
     sfText_setCharacterSize(obj_ui->objective_text, info->title_size * 0.7f);
     text_bounds = sfText_getLocalBounds(obj_ui->objective_text);
-    text_x = info->x + (info->width - text_bounds.width) / 2.0f
-        - text_bounds.left;
+    text_x = info->x + (info->width - text_bounds.size.x) / 2.0f
+        - text_bounds.position.x;
     sfText_setPosition(obj_ui->objective_text, (sfVector2f){text_x, value_y});
 }
 

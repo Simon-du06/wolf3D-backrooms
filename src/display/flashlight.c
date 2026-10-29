@@ -29,7 +29,7 @@ sfVertexArray *create_flashlight(sfVector2f pos, sfVector2u size,
         .position = {pos.x + size.x, pos.y + size.y}, .color = color};
     sfVertex v4 = {.position = {pos.x, pos.y + size.y}, .color = color};
 
-    sfVertexArray_setPrimitiveType(flashlight, sfQuads);
+    sfVertexArray_setPrimitiveType(flashlight, sfTriangleFan);
     sfVertexArray_append(flashlight, v1);
     sfVertexArray_append(flashlight, v2);
     sfVertexArray_append(flashlight, v3);
@@ -66,14 +66,11 @@ static sfVertexArray *prepare_flashlight(game_t *game)
 
 void draw_flashlight(game_t *game)
 {
-    sfRenderStates state = {
-        .blendMode = sfBlendMultiply,
-        .transform = sfTransform_Identity,
-        .texture = NULL,
-        .shader = game->flashlightShader
-    };
+    sfRenderStates state = sfRenderStates_default;
     sfVertexArray *flashlight;
 
+    state.blendMode = sfBlendMultiply;
+    state.shader = game->flashlightShader;
     flashlight = prepare_flashlight(game);
     sfRenderWindow_drawVertexArray(game->game_variable.window,
         flashlight, &state);

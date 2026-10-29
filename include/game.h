@@ -12,8 +12,8 @@
 // ▶ Includes
 // ─────────────────────────────────────────────────────
 
-    #include <SFML/Graphics.h>
-    #include <SFML/Audio.h>
+    #include <CSFML/Graphics.h>
+    #include <CSFML/Audio.h>
     #include <math.h>
     #include <stdbool.h>
     #include <stdlib.h>

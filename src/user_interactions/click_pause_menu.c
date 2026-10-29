@@ -35,7 +35,8 @@ void check_click_from_pause(game_t *game)
 
     for (int i = 0; buttons[i]; i++) {
         button_bounds = sfRectangleShape_getGlobalBounds(buttons[i]->rect);
-        if (sfFloatRect_contains(&button_bounds, mouse_pos.x, mouse_pos.y)) {
+        if (sfFloatRect_contains(&button_bounds,
+            (sfVector2f){mouse_pos.x, mouse_pos.y})) {
             sfMusic_play(game->sound_effects.click);
             ptr[i](game);
             return;
@@ -51,7 +52,8 @@ void check_click_from_obj(game_t *game)
     sfFloatRect button_bounds = sfRectangleShape_getGlobalBounds
     (game->ui.pause_menu_ui.objective_ui.back.rect);
 
-    if (sfFloatRect_contains(&button_bounds, mouse_pos.x, mouse_pos.y)) {
+    if (sfFloatRect_contains(&button_bounds,
+        (sfVector2f){mouse_pos.x, mouse_pos.y})) {
         sfMusic_play(game->sound_effects.click);
         game->ui.pause_menu_ui.selected = PAUSE_NORMAL;
     }
@@ -66,7 +68,8 @@ static void check_click_from_inv(game_t *game)
     for (int i = 0; i < 15; i++) {
         button_bounds = sfRectangleShape_getGlobalBounds(
             game->ui.inventory_ui.all_inv[i].rect);
-        if (sfFloatRect_contains(&button_bounds, mouse_pos.x, mouse_pos.y)) {
+        if (sfFloatRect_contains(&button_bounds,
+            (sfVector2f){mouse_pos.x, mouse_pos.y})) {
             sfMusic_play(game->sound_effects.click);
             game->ui.inventory_ui.selected_id
             = game->ui.inventory_ui.ui_items[i].id;

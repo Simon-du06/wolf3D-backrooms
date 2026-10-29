@@ -72,14 +72,11 @@ void draw_floor_and_ceiling_shader(sfRenderWindow *window, game_t *game)
 {
     sfTexture *floor_texture = get_floor_texture(game);
     sfTexture *ceiling_texture = get_ceiling_texture(game);
-    sfRenderStates states;
+    sfRenderStates states = sfRenderStates_default;
 
     update_floor_ceiling_rect(game);
     set_texture_uniforms(game, floor_texture, ceiling_texture);
     set_view_uniforms(game);
-    states.blendMode = sfBlendAlpha;
-    states.transform = sfTransform_Identity;
-    states.texture = NULL;
     states.shader = game->floor_ceiling_shader;
     sfRenderWindow_drawRectangleShape(window,
         game->floor_ceiling_rect, &states);
