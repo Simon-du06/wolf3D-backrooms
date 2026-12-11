@@ -36,6 +36,7 @@ jobs:
           cmake -S "$RUNNER_TEMP/sfml-src" -B "$RUNNER_TEMP/sfml-build" \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/sfml" \
+            -DCMAKE_INSTALL_RPATH='$ORIGIN' \
             -DBUILD_SHARED_LIBS=ON \
             -DSFML_USE_SYSTEM_DEPS=OFF \
             -DSFML_BUILD_EXAMPLES=OFF \
@@ -51,6 +52,7 @@ jobs:
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/sfml" \
             -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/csfml-install" \
+            -DCMAKE_INSTALL_RPATH='$ORIGIN' \
             -DCSFML_LINK_SFML_STATICALLY=OFF \
             -DBUILD_SHARED_LIBS=ON
           cmake --build "$RUNNER_TEMP/csfml-build" --parallel
@@ -64,6 +66,7 @@ jobs:
             -I./include -I"$RUNNER_TEMP/csfml-install/include" \
             $SRCS \
             -L"$RUNNER_TEMP/csfml-install/lib" -L"$RUNNER_TEMP/sfml/lib" \
+            -Wl,--disable-new-dtags \
             -Wl,-rpath,'$ORIGIN/lib' \
             -Wl,-rpath-link,"$RUNNER_TEMP/sfml/lib" \
             -lcsfml-graphics -lcsfml-window -lcsfml-system -lcsfml-audio -lm \
