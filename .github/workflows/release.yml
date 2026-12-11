@@ -1,0 +1,209 @@
+name: Release Linux & Windows
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v2.0.0)'
+        required: true
+        default: 'v2.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-linux:
+    name: Build Linux (x86_64)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake curl git \
+            libgl1-mesa-dev libx11-dev libxrandr-dev libxcursor-dev \
+            libxi-dev libudev-dev libfreetype-dev libflac-dev libvorbis-dev
+
+      - name: Download SFML 3.0.2 (Linux)
+        run: |
+          mkdir -p "$RUNNER_TEMP/sfml"
+          curl -fSL "https://github.com/SFML/SFML/releases/download/3.0.2/SFML-3.0.2-Linux.GCC.tar.gz" \
+            -o "$RUNNER_TEMP/sfml.tar.gz"
+          tar -xzf "$RUNNER_TEMP/sfml.tar.gz" -C "$RUNNER_TEMP/sfml" --strip-components=1
+          ls -la "$RUNNER_TEMP/sfml" "$RUNNER_TEMP/sfml/lib"
+
+      - name: Build and install CSFML 3.0.0
+        run: |
+          git clone --depth 1 --branch 3.0.0 https://github.com/SFML/CSFML.git "$RUNNER_TEMP/csfml-src"
+          cmake -S "$RUNNER_TEMP/csfml-src" -B "$RUNNER_TEMP/csfml-build" \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/sfml" \
+            -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/csfml-install" \
+            -DCSFML_LINK_SFML_STATICALLY=OFF \
+            -DBUILD_SHARED_LIBS=ON
+          cmake --build "$RUNNER_TEMP/csfml-build" --parallel
+          cmake --install "$RUNNER_TEMP/csfml-build"
+          ls -la "$RUNNER_TEMP/csfml-install/include/CSFML" "$RUNNER_TEMP/csfml-install/lib"
+
+      - name: Build wolf3d (Linux)
+        run: |
+          SRCS=$(find src -name '*.c' ! -path 'src/tests/*' | sort)
+          gcc -Wall -Wextra -Wno-unused -Wno-unused-result -O3 \
+            -I./include -I"$RUNNER_TEMP/csfml-install/include" \
+            $SRCS \
+            -L"$RUNNER_TEMP/csfml-install/lib" -L"$RUNNER_TEMP/sfml/lib" \
+            -Wl,-rpath,'$ORIGIN/lib' \
+            -Wl,-rpath-link,"$RUNNER_TEMP/sfml/lib" \
+            -lcsfml-graphics -lcsfml-window -lcsfml-system -lcsfml-audio -lm \
+            -o wolf3d
+
+      - name: Package Linux release
+        run: |
+          STAGE="$RUNNER_TEMP/wolf3d-linux"
+          mkdir -p "$STAGE/lib"
+          cp wolf3d "$STAGE/"
+          cp -a "$RUNNER_TEMP/csfml-install/lib"/libcsfml-*.so* "$STAGE/lib/"
+          cp -a "$RUNNER_TEMP/sfml/lib"/libsfml-*.so* "$STAGE/lib/"
+          cp -r assets "$STAGE/assets"
+          rm -f "$STAGE/assets/save/backroom.save"
+          mkdir -p "$STAGE/assets/save"
+          echo "--- ldd verification ---"
+          ldd "$STAGE/wolf3d"
+          tar -czf "$RUNNER_TEMP/linux-release.tar.gz" -C "$RUNNER_TEMP" wolf3d-linux
+          ls -lh "$RUNNER_TEMP/linux-release.tar.gz"
+
+      - name: Upload Linux artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-release
+          path: ${{ runner.temp }}/linux-release.tar.gz
+
+  build-windows:
+    name: Build Windows (x64)
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup MSYS2 (UCRT64 GCC)
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: false
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
+            unzip
+            zip
+
+      - name: Download CSFML 3.0.0 & SFML 3.0.2 (Windows x64)
+        run: |
+          TEMP_DIR="$(cygpath -u "$RUNNER_TEMP")"
+          mkdir -p "$TEMP_DIR/csfml" "$TEMP_DIR/sfml"
+          curl -fSL "https://github.com/SFML/CSFML/releases/download/3.0.0/CSFML-windows-64-bit.zip" \
+            -o "$TEMP_DIR/csfml.zip"
+          unzip -q "$TEMP_DIR/csfml.zip" -d "$TEMP_DIR/csfml"
+          curl -fSL "https://github.com/SFML/SFML/releases/download/3.0.2/SFML-3.0.2-Windows.VS2022.x64.zip" \
+            -o "$TEMP_DIR/sfml.zip"
+          unzip -q "$TEMP_DIR/sfml.zip" -d "$TEMP_DIR/sfml"
+          ls -la "$TEMP_DIR/csfml" "$TEMP_DIR/sfml"
+
+      - name: Build wolf3d.exe (Windows)
+        run: |
+          TEMP_DIR="$(cygpath -u "$RUNNER_TEMP")"
+          CSFML_DIR="$TEMP_DIR/csfml"
+          SRCS=$(find src -name '*.c' ! -path 'src/tests/*' | sort)
+          gcc -Wall -Wextra -Wno-unused -Wno-unused-result -O3 \
+            -I./include -I"$CSFML_DIR/include" \
+            $SRCS \
+            -L"$CSFML_DIR/lib/gcc" \
+            -lcsfml-graphics -lcsfml-window -lcsfml-system -lcsfml-audio -lm \
+            -static-libgcc \
+            -o wolf3d.exe
+          ls -lh wolf3d.exe
+
+      - name: Package Windows release
+        run: |
+          TEMP_DIR="$(cygpath -u "$RUNNER_TEMP")"
+          STAGE="$TEMP_DIR/wolf3d-windows"
+          mkdir -p "$STAGE"
+          cp wolf3d.exe "$STAGE/"
+          cp "$TEMP_DIR/csfml/bin"/csfml-graphics-3.dll "$STAGE/"
+          cp "$TEMP_DIR/csfml/bin"/csfml-window-3.dll "$STAGE/"
+          cp "$TEMP_DIR/csfml/bin"/csfml-system-3.dll "$STAGE/"
+          cp "$TEMP_DIR/csfml/bin"/csfml-audio-3.dll "$STAGE/"
+          find "$TEMP_DIR/sfml" -type f \( \
+            -name 'sfml-graphics-3.dll' -o \
+            -name 'sfml-window-3.dll' -o \
+            -name 'sfml-system-3.dll' -o \
+            -name 'sfml-audio-3.dll' \) -exec cp {} "$STAGE/" \;
+          cp -r assets "$STAGE/assets"
+          rm -f "$STAGE/assets/save/backroom.save"
+          mkdir -p "$STAGE/assets/save"
+          ls -la "$STAGE"
+          (cd "$TEMP_DIR" && zip -qr "$TEMP_DIR/windows-release.zip" wolf3d-windows)
+          ls -lh "$TEMP_DIR/windows-release.zip"
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-release
+          path: ${{ runner.temp }}/windows-release.zip
+
+  release:
+    name: Publish GitHub Release
+    needs: [build-linux, build-windows]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: List release assets
+        run: ls -lh artifacts/
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          cat << 'EOF' > release-notes.md
+          Wolf3D Backrooms — CSFML 3.0 release for Linux and Windows.
+
+          ### Linux (`linux-release.tar.gz`)
+          Self-contained build with bundled CSFML 3.0 and SFML 3.0.2 shared libraries.
+          ```bash
+          tar -xzf linux-release.tar.gz
+          cd wolf3d-linux
+          ./wolf3d
+          ```
+
+          ### Windows (`windows-release.zip`)
+          Self-contained 64-bit build with bundled CSFML 3.0 and SFML 3.0.2 DLLs (audio works out of the box via SFML 3 miniaudio — no OpenAL installation needed).
+          Extract the archive and run `wolf3d.exe`.
+          *(Requires the Microsoft Visual C++ 2015–2022 Redistributable x64 if not already installed.)*
+
+          ### Reset Save
+          To restart the game from scratch, remove `assets/save/backroom.save`.
+          EOF
+
+          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "$TAG" artifacts/linux-release.tar.gz artifacts/windows-release.zip \
+              --repo "${{ github.repository }}" --clobber
+            gh release edit "$TAG" --repo "${{ github.repository }}" --notes-file release-notes.md
+          else
+            gh release create "$TAG" artifacts/linux-release.tar.gz artifacts/windows-release.zip \
+              --repo "${{ github.repository }}" \
+              --title "Wolf3D $TAG" \
+              --notes-file release-notes.md
+          fi
