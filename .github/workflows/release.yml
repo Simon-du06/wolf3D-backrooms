@@ -17,7 +17,7 @@ permissions:
 jobs:
   build-linux:
     name: Build Linux (x86_64)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -28,14 +28,20 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             build-essential cmake curl git \
             libgl1-mesa-dev libx11-dev libxrandr-dev libxcursor-dev \
-            libxi-dev libudev-dev libfreetype-dev libflac-dev libvorbis-dev
+            libxi-dev libudev-dev
 
-      - name: Download SFML 3.0.2 (Linux)
+      - name: Build and install SFML 3.0.2 (Linux)
         run: |
-          mkdir -p "$RUNNER_TEMP/sfml"
-          curl -fSL "https://github.com/SFML/SFML/releases/download/3.0.2/SFML-3.0.2-Linux.GCC.tar.gz" \
-            -o "$RUNNER_TEMP/sfml.tar.gz"
-          tar -xzf "$RUNNER_TEMP/sfml.tar.gz" -C "$RUNNER_TEMP/sfml" --strip-components=1
+          git clone --depth 1 --branch 3.0.2 https://github.com/SFML/SFML.git "$RUNNER_TEMP/sfml-src"
+          cmake -S "$RUNNER_TEMP/sfml-src" -B "$RUNNER_TEMP/sfml-build" \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/sfml" \
+            -DBUILD_SHARED_LIBS=ON \
+            -DSFML_USE_SYSTEM_DEPS=OFF \
+            -DSFML_BUILD_EXAMPLES=OFF \
+            -DSFML_BUILD_TEST_SUITE=OFF
+          cmake --build "$RUNNER_TEMP/sfml-build" --parallel
+          cmake --install "$RUNNER_TEMP/sfml-build"
           ls -la "$RUNNER_TEMP/sfml" "$RUNNER_TEMP/sfml/lib"
 
       - name: Build and install CSFML 3.0.0
